@@ -171,6 +171,11 @@ extension Defaults.Keys {
     static let autoRemoveShelfItems = Key<Bool>("autoRemoveShelfItems", default: false)
     static let expandedDragDetection = Key<Bool>("expandedDragDetection", default: true)
     static let convertFolderBookmarks = Key<[Data]>("convertFolderBookmarks", default: [])
+
+    // MARK: Claude Code
+    static let claudeIntegration = Key<Bool>("claudeIntegration", default: true)
+    static let claudeSounds = Key<Bool>("claudeSounds", default: true)
+    static let claudeHookToken = Key<String>("claudeHookToken", default: "")
     
     // MARK: Calendar
     static let calendarSelectionState = Key<CalendarSelectionState>("calendarSelectionState", default: .all)

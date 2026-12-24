@@ -1801,6 +1801,16 @@
         }
       }
     },
+    "Add it to ~/.claude/settings.json, then restart your Claude Code sessions." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione a ~/.claude/settings.json e reinicie suas sessões do Claude Code."
+          }
+        }
+      }
+    },
     "Add manually" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2818,6 +2828,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "外观"
+          }
+        }
+      }
+    },
+    "Approve %@?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprovar %@?"
           }
         }
       }
@@ -5222,6 +5242,46 @@
         }
       }
     },
+    "Claude" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude"
+          }
+        }
+      }
+    },
+    "Claude finished" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Claude terminou"
+          }
+        }
+      }
+    },
+    "Claude is working" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Claude está trabalhando"
+          }
+        }
+      }
+    },
+    "Claude needs your approval" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Claude precisa da sua aprovação"
+          }
+        }
+      }
+    },
     "Clear slot" : {
       "localizations" : {
         "ar" : {
@@ -6018,6 +6078,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "继续"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
+          }
+        }
+      }
+    },
+    "Copy hook configuration" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar configuração dos hooks"
           }
         }
       }
@@ -9634,6 +9714,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "完成"
+          }
+        }
+      }
+    },
+    "Finished" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluído"
           }
         }
       }
@@ -14439,6 +14529,36 @@
         }
       }
     },
+    "Needs approval" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa de aprovação"
+          }
+        }
+      }
+    },
+    "Needs your approval" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa da sua aprovação"
+          }
+        }
+      }
+    },
+    "Needs your approval: %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa da sua aprovação: %@"
+          }
+        }
+      }
+    },
     "Never hide" : {
       "localizations" : {
         "ar" : {
@@ -14535,6 +14655,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "永不隐藏"
+          }
+        }
+      }
+    },
+    "No Claude Code sessions" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma sessão do Claude Code"
           }
         }
       }
@@ -15540,6 +15670,16 @@
         }
       }
     },
+    "Off" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desligado"
+          }
+        }
+      }
+    },
     "Open Calendar Settings" : {
       "localizations" : {
         "ar" : {
@@ -16240,6 +16380,16 @@
         }
       }
     },
+    "Play a sound when Claude finishes or needs approval" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocar um som quando o Claude terminar ou precisar de aprovação"
+          }
+        }
+      }
+    },
     "Plugged In" : {
       "localizations" : {
         "ar" : {
@@ -16936,6 +17086,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "退出应用"
+          }
+        }
+      }
+    },
+    "Ready" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronto"
           }
         }
       }
@@ -18442,6 +18602,26 @@
         }
       }
     },
+    "Session names and status stay on this Mac and are not saved. The notch never approves anything for you." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os nomes e o status das sessões ficam neste Mac e não são salvos. O notch nunca aprova nada por você."
+          }
+        }
+      }
+    },
+    "Set it up in Settings › Claude" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configure em Ajustes › Claude"
+          }
+        }
+      }
+    },
     "Settings" : {
       "localizations" : {
         "ar" : {
@@ -19038,6 +19218,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "显示日历"
+          }
+        }
+      }
+    },
+    "Show Claude Code sessions" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar sessões do Claude Code"
           }
         }
       }
@@ -20838,6 +21028,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "方形"
+          }
+        }
+      }
+    },
+    "Status" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
           }
         }
       }
@@ -22845,6 +23045,16 @@
         }
       }
     },
+    "Waiting for a prompt" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguardando um pedido"
+          }
+        }
+      }
+    },
     "Welcome" : {
       "localizations" : {
         "ar" : {
@@ -23241,6 +23451,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Window Behavior"
+          }
+        }
+      }
+    },
+    "Working…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trabalhando…"
           }
         }
       }

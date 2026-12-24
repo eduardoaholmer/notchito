@@ -56,6 +56,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     let vm: BoringViewModel = .init()
     @ObservedObject var coordinator = BoringViewCoordinator.shared
     var quickShareService = QuickShareService.shared
+    private var claudeIntegrationCancellable: AnyCancellable?
     var whatsNewWindow: NSWindow?
     var timer: Timer?
     var closeNotchTask: Task<Void, Never>?
@@ -279,6 +280,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        claudeIntegrationCancellable = Defaults.publisher(.claudeIntegration)
+            .receive(on: RunLoop.main)
+            .sink { change in
+                Task { @MainActor in
+                    if change.newValue { ClaudeMonitor.shared.start() } else { ClaudeMonitor.shared.stop() }
+                }
+            }
 
         NotificationCenter.default.addObserver(
             self,
