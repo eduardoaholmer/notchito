@@ -2302,6 +2302,16 @@
         }
       }
     },
+    "Allow" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        }
+      }
+    },
     "Allow Access" : {
       "localizations" : {
         "ar" : {
@@ -2398,6 +2408,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "允许访问"
+          }
+        }
+      }
+    },
+    "Allow saving converted files in this folder. You only need to do this once per folder." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita salvar os arquivos convertidos nesta pasta. Você só precisa fazer isso uma vez por pasta."
           }
         }
       }
@@ -7902,6 +7922,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "拖放文件到这里"
+          }
+        }
+      }
+    },
+    "Drop images or PDFs here to convert them to %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solte imagens ou PDFs aqui para converter em %@"
           }
         }
       }

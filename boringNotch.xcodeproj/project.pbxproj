@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		ED0A0CA52F00000000C0DE02 /* WebPImageEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0A0CA52F00000000C0DE01 /* WebPImageEncoder.swift */; };
+		ED0A0CB12F00000000C0DE03 /* libwebp in Frameworks */ = {isa = PBXBuildFile; productRef = ED0A0CB12F00000000C0DE02 /* libwebp */; };
+		ED0A0CA32F00000000C0DE02 /* QuickConvertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0A0CA32F00000000C0DE01 /* QuickConvertView.swift */; };
+		ED0A0CA22F00000000C0DE02 /* QuickConvertService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0A0CA22F00000000C0DE01 /* QuickConvertService.swift */; };
+		ED0A0CA12F00000000C0DE02 /* ImageFileConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0A0CA12F00000000C0DE01 /* ImageFileConverter.swift */; };
 		1100290C2E847E2800035A57 /* NSItemProvider+LoadHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1100290B2E847E2800035A57 /* NSItemProvider+LoadHelpers.swift */; };
 		110029272E84FD4C00035A57 /* TemporaryFileStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110029262E84FD4C00035A57 /* TemporaryFileStorageService.swift */; };
 		1100292A2E8691B400035A57 /* FileShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110029292E8691B400035A57 /* FileShareView.swift */; };
@@ -181,6 +186,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		ED0A0CA52F00000000C0DE01 /* WebPImageEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebPImageEncoder.swift; sourceTree = "<group>"; };
+		ED0A0CA32F00000000C0DE01 /* QuickConvertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickConvertView.swift; sourceTree = "<group>"; };
+		ED0A0CA22F00000000C0DE01 /* QuickConvertService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickConvertService.swift; sourceTree = "<group>"; };
+		ED0A0CA12F00000000C0DE01 /* ImageFileConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageFileConverter.swift; sourceTree = "<group>"; };
 		1100290B2E847E2800035A57 /* NSItemProvider+LoadHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSItemProvider+LoadHelpers.swift"; sourceTree = "<group>"; };
 		110029262E84FD4C00035A57 /* TemporaryFileStorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemporaryFileStorageService.swift; sourceTree = "<group>"; };
 		110029292E8691B400035A57 /* FileShareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileShareView.swift; sourceTree = "<group>"; };
@@ -341,6 +350,7 @@
 				111BEA5F2ED07A340079DD4E /* MacroVisionKit in Frameworks */,
 				9A987A102C73CA8D005CA465 /* Collections in Frameworks */,
 				1194E8852EA57D23009C82D6 /* SkyLightWindow in Frameworks */,
+				ED0A0CB12F00000000C0DE03 /* libwebp in Frameworks */,
 				112B0EBB2E30DD5000562D6C /* MediaRemoteAdapter.framework in Frameworks */,
 				14D0321D2C68F3350096E6A1 /* Sparkle in Frameworks */,
 				111BEA6F2ED166E20079DD4E /* MacroVisionKit in Frameworks */,
@@ -370,6 +380,9 @@
 			isa = PBXGroup;
 			children = (
 				1194E87B2EA19E09009C82D6 /* ImageProcessingService.swift */,
+				ED0A0CA52F00000000C0DE01 /* WebPImageEncoder.swift */,
+				ED0A0CA22F00000000C0DE01 /* QuickConvertService.swift */,
+				ED0A0CA12F00000000C0DE01 /* ImageFileConverter.swift */,
 				118EBE282E946B3F00D54B5A /* ShareServiceFinder.swift */,
 				1100292D2E86940F00035A57 /* QuickShareService.swift */,
 				110029262E84FD4C00035A57 /* TemporaryFileStorageService.swift */,
@@ -399,6 +412,7 @@
 				110029292E8691B400035A57 /* FileShareView.swift */,
 				1113ABC32E80E27000EC13B2 /* ShelfItemView.swift */,
 				9A987A032C73CA66005CA465 /* ShelfView.swift */,
+				ED0A0CA32F00000000C0DE01 /* QuickConvertView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -809,6 +823,7 @@
 				B19016212CC15B3D00E3F12E /* Defaults */,
 				B1628B912CC260C0003D8DF3 /* SwiftUIIntrospect */,
 				1194E8842EA57D23009C82D6 /* SkyLightWindow */,
+				ED0A0CB12F00000000C0DE02 /* libwebp */,
 				11F748722EC9DA9300F841DB /* Lottie */,
 				111BE95C2ECD71E10079DD4E /* AsyncXPCConnection */,
 				111BEA502ECFBF7F0079DD4E /* MacroVisionKit */,
@@ -856,6 +871,7 @@
 				B19016202CC15B3D00E3F12E /* XCRemoteSwiftPackageReference "Defaults" */,
 				B1628B902CC260C0003D8DF3 /* XCRemoteSwiftPackageReference "swiftui-introspect" */,
 				1194E8832EA57D23009C82D6 /* XCRemoteSwiftPackageReference "SkyLightWindow" */,
+				ED0A0CB12F00000000C0DE01 /* XCRemoteSwiftPackageReference "libwebp-Xcode" */,
 				11F748712EC9DA9300F841DB /* XCRemoteSwiftPackageReference "lottie-spm" */,
 				111BE95B2ECD71E10079DD4E /* XCRemoteSwiftPackageReference "AsyncXPCConnection" */,
 				111BEA6D2ED166E20079DD4E /* XCRemoteSwiftPackageReference "MacroVisionKit" */,
@@ -921,6 +937,10 @@
 				111BE9952ECF2DF40079DD4E /* DragDetector.swift in Sources */,
 				B1D365D02C6A9A6C0047BDBC /* SystemEventIndicatorModifier.swift in Sources */,
 				1194E87C2EA19E09009C82D6 /* ImageProcessingService.swift in Sources */,
+				ED0A0CA52F00000000C0DE02 /* WebPImageEncoder.swift in Sources */,
+				ED0A0CA32F00000000C0DE02 /* QuickConvertView.swift in Sources */,
+				ED0A0CA22F00000000C0DE02 /* QuickConvertService.swift in Sources */,
+				ED0A0CA12F00000000C0DE02 /* ImageFileConverter.swift in Sources */,
 				1194E8872EA6DDA7009C82D6 /* BoringNotchSkyLightWindow.swift in Sources */,
 				14D570CB2C5F4B2C0011E668 /* BatteryStatusViewModel.swift in Sources */,
 				9A0887322C7A693000C160EA /* TabButton.swift in Sources */,
@@ -1350,6 +1370,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		ED0A0CB12F00000000C0DE01 /* XCRemoteSwiftPackageReference "libwebp-Xcode" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SDWebImage/libwebp-Xcode";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.6.0;
+			};
+		};
 		111BE95B2ECD71E10079DD4E /* XCRemoteSwiftPackageReference "AsyncXPCConnection" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ChimeHQ/AsyncXPCConnection";
@@ -1441,6 +1469,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		ED0A0CB12F00000000C0DE02 /* libwebp */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0A0CB12F00000000C0DE01 /* XCRemoteSwiftPackageReference "libwebp-Xcode" */;
+			productName = libwebp;
+		};
 		111BE95C2ECD71E10079DD4E /* AsyncXPCConnection */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 111BE95B2ECD71E10079DD4E /* XCRemoteSwiftPackageReference "AsyncXPCConnection" */;
