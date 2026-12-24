@@ -29,11 +29,11 @@ class MusicManager: ObservableObject {
     private var activeController: (any MediaControllerProtocol)?
 
     // Published properties for UI
-    @Published var songTitle: String = "I'm Handsome"
-    @Published var artistName: String = "Me"
+    @Published var songTitle: String = String(localized: "I'm Handsome")
+    @Published var artistName: String = String(localized: "Me")
     @Published var albumArt: NSImage = defaultImage
     @Published var isPlaying = false
-    @Published var album: String = "Self Love"
+    @Published var album: String = String(localized: "Self Love")
     @Published var isPlayerIdle: Bool = true
     @Published var animations: BoringAnimations = .init()
     @Published var avgColor: NSColor = .white
@@ -57,9 +57,9 @@ class MusicManager: ObservableObject {
     private var artworkData: Data? = nil
 
     // Store last values at the time artwork was changed
-    private var lastArtworkTitle: String = "I'm Handsome"
-    private var lastArtworkArtist: String = "Me"
-    private var lastArtworkAlbum: String = "Self Love"
+    private var lastArtworkTitle: String = String(localized: "I'm Handsome")
+    private var lastArtworkArtist: String = String(localized: "Me")
+    private var lastArtworkAlbum: String = String(localized: "Self Love")
     private var lastArtworkBundleIdentifier: String? = nil
 
     @Published var isFlipping: Bool = false

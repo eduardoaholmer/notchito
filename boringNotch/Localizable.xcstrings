@@ -71,7 +71,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : ""
           }
         },
@@ -97,6 +97,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : ""
+          }
+        }
+      }
+    },
+    "(default)" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(padrão)"
           }
         }
       }
@@ -171,7 +181,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : " – %lld"
           }
         },
@@ -271,8 +281,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "'Tocando agora' era a única opção em versões anteriores e funciona em todos os aplicativos de mídia."
+            "state" : "translated",
+            "value" : "“Tocando Agora” era a única opção nas versões anteriores e funciona com todos os apps de mídia."
           }
         },
         "ru" : {
@@ -371,7 +381,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "(%@)"
           }
         },
@@ -471,7 +481,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%.0f segundos"
           }
         },
@@ -571,7 +581,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%.1fs"
           }
         },
@@ -671,7 +681,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@"
           }
         },
@@ -771,7 +781,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%d%%"
           }
         },
@@ -871,7 +881,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%lld"
           }
         },
@@ -991,7 +1001,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%lld%%"
           }
         },
@@ -1091,8 +1101,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Correções de bugs"
+            "state" : "translated",
+            "value" : "• Correções de erros"
           }
         },
         "ru" : {
@@ -1191,8 +1201,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Desempenho melhorado"
+            "state" : "translated",
+            "value" : "• Desempenho melhorado"
           }
         },
         "ru" : {
@@ -1291,8 +1301,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Novo recurso 1"
+            "state" : "translated",
+            "value" : "• Novo recurso 1"
           }
         },
         "ru" : {
@@ -1391,7 +1401,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Sobre"
           }
         },
@@ -1491,7 +1501,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Cor de destaque"
           }
         },
@@ -1591,8 +1601,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Acesso Negado"
+            "state" : "translated",
+            "value" : "Acesso negado"
           }
         },
         "ru" : {
@@ -1617,6 +1627,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "访问被拒绝"
+          }
+        }
+      }
+    },
+    "Accessibility access is required to replace system notifications with the Notchito HUD. This allows the app to intercept media and brightness events to display custom HUD overlays." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O acesso de Acessibilidade é necessário para trocar os avisos do sistema pelo HUD do Notchito. Com ele, o app intercepta os eventos de mídia e de brilho para mostrar os próprios avisos."
           }
         }
       }
@@ -1691,8 +1711,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Accessibility access is required to replace the system HUD."
+            "state" : "translated",
+            "value" : "O acesso de Acessibilidade é necessário para substituir o HUD do sistema."
           }
         },
         "ru" : {
@@ -1717,6 +1737,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Accessibility access is required to replace the system HUD."
+          }
+        }
+      }
+    },
+    "Accessibility access is used only to improve media and brightness notifications. No data is collected or shared." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O acesso de Acessibilidade só é usado para melhorar os avisos de mídia e de brilho. Nenhum dado é coletado ou compartilhado."
+          }
+        }
+      }
+    },
+    "Actual Size" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho original"
           }
         }
       }
@@ -1791,7 +1831,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Adicionar"
           }
         },
@@ -1902,7 +1942,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Adicionar manualmente"
           }
         },
@@ -2002,7 +2042,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Adicionar novo visualizador"
           }
         },
@@ -2102,7 +2142,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Recursos adicionais"
           }
         },
@@ -2202,8 +2242,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Advanced"
+            "state" : "translated",
+            "value" : "Avançado"
           }
         },
         "ru" : {
@@ -2228,6 +2268,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Advanced"
+          }
+        }
+      }
+    },
+    "All Applications" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os aplicativos"
           }
         }
       }
@@ -2302,7 +2352,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Dia inteiro"
           }
         },
@@ -2412,7 +2462,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Permitir acesso"
           }
         },
@@ -2458,6 +2508,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permita salvar os arquivos convertidos nesta pasta. Você só precisa fazer isso uma vez por pasta."
+          }
+        }
+      }
+    },
+    "Always Open With" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sempre abrir com"
           }
         }
       }
@@ -2532,8 +2592,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Always show full event titles"
+            "state" : "translated",
+            "value" : "Sempre mostrar o título completo dos eventos"
           }
         },
         "ru" : {
@@ -2632,8 +2692,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Permitir mostrar guias"
+            "state" : "translated",
+            "value" : "Sempre mostrar as abas"
           }
         },
         "ru" : {
@@ -2742,8 +2802,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ícone do App"
+            "state" : "translated",
+            "value" : "Ícone do app"
           }
         },
         "ru" : {
@@ -2842,7 +2902,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Aparência"
           }
         },
@@ -2878,6 +2938,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aprovar %@?"
+          }
+        }
+      }
+    },
+    "Archive" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivos"
           }
         }
       }
@@ -2952,8 +3022,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Auto-scroll to next event"
+            "state" : "translated",
+            "value" : "Rolar automaticamente até o próximo evento"
           }
         },
         "ru" : {
@@ -3052,8 +3122,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Procurar por atualizações automaticamente"
+            "state" : "translated",
+            "value" : "Buscar atualizações automaticamente"
           }
         },
         "ru" : {
@@ -3152,7 +3222,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Baixar atualizações automaticamente"
           }
         },
@@ -3252,8 +3322,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Trocar telas automaticamente"
+            "state" : "translated",
+            "value" : "Trocar de tela automaticamente"
           }
         },
         "ru" : {
@@ -3278,6 +3348,36 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "自动切换显示器"
+          }
+        }
+      }
+    },
+    "Background Removal Failed" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível remover o fundo"
+          }
+        }
+      }
+    },
+    "Backlight" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teclado"
+          }
+        }
+      }
+    },
+    "Backward 15s" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar 15 s"
           }
         }
       }
@@ -3352,7 +3452,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Bateria"
           }
         },
@@ -3452,8 +3552,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Informações da Bateria"
+            "state" : "translated",
+            "value" : "Informações da bateria"
           }
         },
         "ru" : {
@@ -3552,8 +3652,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Configurações da Bateria"
+            "state" : "translated",
+            "value" : "Ajustes da bateria"
           }
         },
         "ru" : {
@@ -3652,7 +3752,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Status da bateria"
           }
         },
@@ -3678,6 +3778,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "电池状态"
+          }
+        }
+      }
+    },
+    "Beta" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beta"
           }
         }
       }
@@ -3752,8 +3862,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aumente sua produtividade com o Clipboard Manager"
+            "state" : "translated",
+            "value" : "Aumente sua produtividade com o gerenciador da área de transferência"
           }
         },
         "ru" : {
@@ -3808,6 +3918,543 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fim da pausa"
+          }
+        }
+      }
+    },
+    "Brightness" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brilho"
+          }
+        }
+      }
+    },
+    "Camera Access Required" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acesso à câmera necessário"
+          }
+        }
+      }
+    },
+    "Charging battery" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando"
+          }
+        }
+      }
+    },
+    "Choose an application to open the document “%@”." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha um aplicativo para abrir o documento “%@”."
+          }
+        }
+      }
+    },
+    "Choose Application" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher aplicativo"
+          }
+        }
+      }
+    },
+    "Choose files to share via %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha os arquivos para compartilhar por %@"
+          }
+        }
+      }
+    },
+    "Compression:" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compressão:"
+          }
+        }
+      }
+    },
+    "Connects directly to the Apple Music app." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta direto ao app Apple Music."
+          }
+        }
+      }
+    },
+    "Connects directly to the Spotify app." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta direto ao app Spotify."
+          }
+        }
+      }
+    },
+    "Convert" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Converter"
+          }
+        }
+      }
+    },
+    "Convert Image" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Converter imagem"
+          }
+        }
+      }
+    },
+    "Convert Image…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Converter imagem…"
+          }
+        }
+      }
+    },
+    "converted" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "convertida"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar"
+          }
+        }
+      }
+    },
+    "Copy Path" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar caminho"
+          }
+        }
+      }
+    },
+    "Create PDF" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar PDF"
+          }
+        }
+      }
+    },
+    "Custom..." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizado…"
+          }
+        }
+      }
+    },
+    "e.g., 1920" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ex.: 1920"
+          }
+        }
+      }
+    },
+    "Empty slot" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espaço vazio"
+          }
+        }
+      }
+    },
+    "Enable Accessibility Access" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir acesso de Acessibilidade"
+          }
+        }
+      }
+    },
+    "Enable Calendar Access" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir acesso ao calendário"
+          }
+        }
+      }
+    },
+    "Enable Camera Access" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir acesso à câmera"
+          }
+        }
+      }
+    },
+    "Enable Reminders Access" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir acesso aos lembretes"
+          }
+        }
+      }
+    },
+    "Enable:" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativar:"
+          }
+        }
+      }
+    },
+    "Failed to convert image format" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível converter o formato da imagem"
+          }
+        }
+      }
+    },
+    "Failed to create PDF from images" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível criar um PDF com as imagens"
+          }
+        }
+      }
+    },
+    "Failed to remove background from image" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível remover o fundo da imagem"
+          }
+        }
+      }
+    },
+    "Failed to save processed file" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível salvar o arquivo processado"
+          }
+        }
+      }
+    },
+    "Favorite" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorito"
+          }
+        }
+      }
+    },
+    "Format:" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato:"
+          }
+        }
+      }
+    },
+    "Forward 15s" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avançar 15 s"
+          }
+        }
+      }
+    },
+    "Full charge" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carga completa"
+          }
+        }
+      }
+    },
+    "I'm Handsome" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eu Me Amo"
+          }
+        }
+      }
+    },
+    "Image Actions" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ações de imagem"
+          }
+        }
+      }
+    },
+    "Image Conversion Failed" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível converter a imagem"
+          }
+        }
+      }
+    },
+    "Image Size:" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho:"
+          }
+        }
+      }
+    },
+    "images" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imagens"
+          }
+        }
+      }
+    },
+    "imageSize.medium" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Medium"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Médio"
+          }
+        }
+      },
+      "extractionState" : "extracted_with_value"
+    },
+    "Large" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grande"
+          }
+        }
+      }
+    },
+    "Launch at login" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir ao iniciar a sessão"
+          }
+        }
+      }
+    },
+    "Loading lyrics…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando letra…"
+          }
+        }
+      }
+    },
+    "Low Power: Off" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouca Energia: não"
+          }
+        }
+      }
+    },
+    "Low Power: On" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouca Energia: sim"
+          }
+        }
+      }
+    },
+    "Match album art" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Igual à capa do álbum"
+          }
+        }
+      }
+    },
+    "Me" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eu"
+          }
+        }
+      }
+    },
+    "Mic" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mic"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima"
+          }
+        }
+      }
+    },
+    "No Action" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma ação"
+          }
+        }
+      }
+    },
+    "No Compatible Apps Found" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum app compatível"
+          }
+        }
+      }
+    },
+    "No images were provided" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma imagem foi fornecida"
+          }
+        }
+      }
+    },
+    "No lyrics found" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letra não encontrada"
+          }
+        }
+      }
+    },
+    "Not charging" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem carregar"
+          }
+        }
+      }
+    },
+    "Not Playing" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada tocando"
           }
         }
       }
@@ -3885,7 +4532,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Calendário"
           }
         },
@@ -3985,8 +4632,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Acesso ao Calendário negado. Por favor, autorize nas Configurações do Sistema."
+            "state" : "translated",
+            "value" : "O acesso ao Calendário foi negado. Ative-o nos Ajustes do Sistema."
           }
         },
         "ru" : {
@@ -4085,7 +4732,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Calendários"
           }
         },
@@ -4185,7 +4832,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Cancelar"
           }
         },
@@ -4285,8 +4932,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Change media with horizontal gestures"
+            "state" : "translated",
+            "value" : "Trocar de mídia com gestos horizontais"
           }
         },
         "ru" : {
@@ -4385,7 +5032,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Carregando"
           }
         },
@@ -4485,8 +5132,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Carregando em espera: Modo Desktop"
+            "state" : "translated",
+            "value" : "Recarga em espera: modo de mesa"
           }
         },
         "ru" : {
@@ -4585,8 +5232,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verificar atualizações…"
+            "state" : "translated",
+            "value" : "Buscar atualizações…"
           }
         },
         "ru" : {
@@ -4685,8 +5332,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Escolha fonte da música"
+            "state" : "translated",
+            "value" : "Escolha uma fonte de música"
           }
         },
         "ru" : {
@@ -4785,8 +5432,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choose any color"
+            "state" : "translated",
+            "value" : "Escolha qualquer cor"
           }
         },
         "ru" : {
@@ -4885,8 +5532,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choose between your system accent color or customize it with your own selection."
+            "state" : "translated",
+            "value" : "Use a cor de destaque do sistema ou escolha a sua."
           }
         },
         "ru" : {
@@ -4985,8 +5632,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choose which service to use when sharing files from the shelf. Click the shelf button to select files, or drag files onto it to share immediately."
+            "state" : "translated",
+            "value" : "Escolha o serviço usado para compartilhar arquivos da prateleira. Clique no botão da prateleira para selecionar arquivos ou arraste-os até ele para compartilhar na hora."
           }
         },
         "ru" : {
@@ -5085,7 +5732,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Círculo"
           }
         },
@@ -5235,8 +5882,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Clear slot"
+            "state" : "translated",
+            "value" : "Esvaziar espaço"
           }
         },
         "ru" : {
@@ -5355,7 +6002,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Fechar"
           }
         },
@@ -5455,8 +6102,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Close gesture"
+            "state" : "translated",
+            "value" : "Gesto de fechar"
           }
         },
         "ru" : {
@@ -5555,8 +6202,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Closed Notch"
+            "state" : "translated",
+            "value" : "Notch fechado"
           }
         },
         "ru" : {
@@ -5655,8 +6302,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Color Presets"
+            "state" : "translated",
+            "value" : "Cores predefinidas"
           }
         },
         "ru" : {
@@ -5755,8 +6402,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Colored spectrogram"
+            "state" : "translated",
+            "value" : "Espectrograma colorido"
           }
         },
         "ru" : {
@@ -5855,7 +6502,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Em breve"
           }
         },
@@ -5975,8 +6622,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Continue"
+            "state" : "translated",
+            "value" : "Continuar"
           }
         },
         "ru" : {
@@ -6105,8 +6752,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Copy items on drag"
+            "state" : "translated",
+            "value" : "Copiar itens ao arrastar"
           }
         },
         "ru" : {
@@ -6225,8 +6872,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Corner radius scaling"
+            "state" : "translated",
+            "value" : "Ajustar o raio dos cantos"
           }
         },
         "ru" : {
@@ -6325,8 +6972,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Currently selected: %@"
+            "state" : "translated",
+            "value" : "Selecionado: %@"
           }
         },
         "ru" : {
@@ -6425,8 +7072,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Custom"
+            "state" : "translated",
+            "value" : "Personalizada"
           }
         },
         "ru" : {
@@ -6525,8 +7172,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Customizar altura"
+            "state" : "translated",
+            "value" : "Altura personalizada"
           }
         },
         "ru" : {
@@ -6625,8 +7272,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Customizar animação da música"
+            "state" : "translated",
+            "value" : "Animação personalizada da atividade de música"
           }
         },
         "ru" : {
@@ -6725,8 +7372,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Descrição"
+            "state" : "translated",
+            "value" : "Tamanho personalizado do notch: %.0f"
           }
         },
         "ru" : {
@@ -6825,8 +7472,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Customizar visualizadores (Lottie)"
+            "state" : "translated",
+            "value" : "Visualizadores personalizados (Lottie)"
           }
         },
         "ru" : {
@@ -6925,8 +7572,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Customizar em Configurações"
+            "state" : "translated",
+            "value" : "Personalizar nos Ajustes"
           }
         },
         "ru" : {
@@ -7025,8 +7672,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Customize which controls appear in the music player. Volume expands when active."
+            "state" : "translated",
+            "value" : "Escolha os controles que aparecem no player de música. O volume se expande quando está ativo."
           }
         },
         "ru" : {
@@ -7135,7 +7782,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Padrão"
           }
         },
@@ -7246,7 +7893,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Descrição"
           }
         },
@@ -7347,8 +7994,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Disable"
+            "state" : "translated",
+            "value" : "Desativar"
           }
         },
         "ru" : {
@@ -7448,8 +8095,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Disabled"
+            "state" : "translated",
+            "value" : "Desativado"
           }
         },
         "ru" : {
@@ -7548,7 +8195,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Download"
           }
         },
@@ -7649,7 +8296,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Downloads"
           }
         },
@@ -7749,8 +8396,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Drag a control onto a slot"
+            "state" : "translated",
+            "value" : "Arraste um controle até um espaço"
           }
         },
         "ru" : {
@@ -7849,8 +8496,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Drag items in the preview to reorder or drop from the palette"
+            "state" : "translated",
+            "value" : "Arraste os itens na prévia para reordenar ou adicione outros da paleta"
           }
         },
         "ru" : {
@@ -7949,8 +8596,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Drop files here"
+            "state" : "translated",
+            "value" : "Solte arquivos aqui"
           }
         },
         "ru" : {
@@ -8109,8 +8756,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Easily copy, store, and manage your most-used content. Upgrade now for advanced features like multi-item storage and quick access!"
+            "state" : "translated",
+            "value" : "Copie, guarde e organize com facilidade o que você mais usa. Faça upgrade para ter recursos avançados, como guardar vários itens e acesso rápido!"
           }
         },
         "ru" : {
@@ -8209,8 +8856,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Edit layout"
+            "state" : "translated",
+            "value" : "Editar layout"
           }
         },
         "ru" : {
@@ -8309,8 +8956,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enable blur effect behind album art"
+            "state" : "translated",
+            "value" : "Ativar desfoque atrás da capa do álbum"
           }
         },
         "ru" : {
@@ -8474,8 +9121,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enable colored spectrograms"
+            "state" : "translated",
+            "value" : "Ativar espectrogramas coloridos"
           }
         },
         "ru" : {
@@ -8574,8 +9221,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enable gestures"
+            "state" : "translated",
+            "value" : "Ativar gestos"
           }
         },
         "ru" : {
@@ -8674,8 +9321,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enable glowing effect"
+            "state" : "translated",
+            "value" : "Ativar efeito de brilho"
           }
         },
         "ru" : {
@@ -8774,8 +9421,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enable haptic feedback"
+            "state" : "translated",
+            "value" : "Ativar resposta tátil"
           }
         },
         "ru" : {
@@ -8874,8 +9521,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enable shelf"
+            "state" : "translated",
+            "value" : "Ativar prateleira"
           }
         },
         "ru" : {
@@ -8974,8 +9621,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enable window shadow"
+            "state" : "translated",
+            "value" : "Ativar sombra da janela"
           }
         },
         "ru" : {
@@ -9074,8 +9721,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enhance your experience with HUDs"
+            "state" : "translated",
+            "value" : "Melhore sua experiência com os HUDs"
           }
         },
         "ru" : {
@@ -9174,8 +9821,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enjoy your free time!"
+            "state" : "translated",
+            "value" : "Aproveite o tempo livre!"
           }
         },
         "ru" : {
@@ -9274,8 +9921,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Expanded drag detection area"
+            "state" : "translated",
+            "value" : "Área maior para detectar arquivos arrastados"
           }
         },
         "ru" : {
@@ -9374,8 +10021,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Extend hover area"
+            "state" : "translated",
+            "value" : "Ampliar a área sensível ao ponteiro"
           }
         },
         "ru" : {
@@ -9475,8 +10122,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Extensions"
+            "state" : "translated",
+            "value" : "Extensões"
           }
         },
         "ru" : {
@@ -9575,8 +10222,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Files dropped on the shelf will be shared via this service"
+            "state" : "translated",
+            "value" : "Os arquivos soltos na prateleira serão compartilhados por este serviço"
           }
         },
         "ru" : {
@@ -9675,8 +10322,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Finish"
+            "state" : "translated",
+            "value" : "Concluir"
           }
         },
         "ru" : {
@@ -9795,8 +10442,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Full screen behavior"
+            "state" : "translated",
+            "value" : "Comportamento em tela cheia"
           }
         },
         "ru" : {
@@ -9895,8 +10542,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "General"
+            "state" : "translated",
+            "value" : "Geral"
           }
         },
         "ru" : {
@@ -9995,8 +10642,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gesture control"
+            "state" : "translated",
+            "value" : "Controle por gestos"
           }
         },
         "ru" : {
@@ -10095,8 +10742,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gesture sensitivity"
+            "state" : "translated",
+            "value" : "Sensibilidade dos gestos"
           }
         },
         "ru" : {
@@ -10195,8 +10842,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Get started"
+            "state" : "translated",
+            "value" : "Começar"
           }
         },
         "ru" : {
@@ -10295,7 +10942,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "GitHub"
           }
         },
@@ -10405,8 +11052,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Got it!"
+            "state" : "translated",
+            "value" : "Entendi!"
           }
         },
         "ru" : {
@@ -10505,7 +11152,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Gradiente"
           }
         },
@@ -10605,8 +11252,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hide all-day events"
+            "state" : "translated",
+            "value" : "Ocultar eventos de dia inteiro"
           }
         },
         "ru" : {
@@ -10705,8 +11352,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hide completed reminders"
+            "state" : "translated",
+            "value" : "Ocultar lembretes concluídos"
           }
         },
         "ru" : {
@@ -10805,8 +11452,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hide for all apps"
+            "state" : "translated",
+            "value" : "Ocultar em todos os apps"
           }
         },
         "ru" : {
@@ -10905,8 +11552,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hide for media app only"
+            "state" : "translated",
+            "value" : "Ocultar só no app de mídia"
           }
         },
         "ru" : {
@@ -11005,8 +11652,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hide from screen recording"
+            "state" : "translated",
+            "value" : "Ocultar nas gravações de tela"
           }
         },
         "ru" : {
@@ -11105,8 +11752,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hide title bar"
+            "state" : "translated",
+            "value" : "Ocultar barra de título"
           }
         },
         "ru" : {
@@ -11205,8 +11852,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hierarchical"
+            "state" : "translated",
+            "value" : "Hierárquico"
           }
         },
         "ru" : {
@@ -11305,8 +11952,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "High"
+            "state" : "translated",
+            "value" : "Alta"
           }
         },
         "ru" : {
@@ -11405,8 +12052,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hover delay"
+            "state" : "translated",
+            "value" : "Tempo até abrir com o ponteiro"
           }
         },
         "ru" : {
@@ -11505,7 +12152,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "https://github.com/pear-devs/pear-desktop"
           }
         },
@@ -11605,8 +12252,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "HUD style"
+            "state" : "translated",
+            "value" : "Estilo do HUD"
           }
         },
         "ru" : {
@@ -11705,7 +12352,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "HUDs"
           }
         },
@@ -11805,8 +12452,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ""
+            "state" : "translated",
+            "value" : "Em andamento"
           }
         },
         "ru" : {
@@ -11905,7 +12552,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Em linha"
           }
         },
@@ -12006,8 +12653,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Installed extensions"
+            "state" : "translated",
+            "value" : "Extensões instaladas"
           }
         },
         "ru" : {
@@ -12116,8 +12763,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Layout Preview"
+            "state" : "translated",
+            "value" : "Prévia do layout"
           }
         },
         "ru" : {
@@ -12216,8 +12863,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lottie JSON URL"
+            "state" : "translated",
+            "value" : "URL do JSON Lottie"
           }
         },
         "ru" : {
@@ -12316,8 +12963,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Low"
+            "state" : "translated",
+            "value" : "Baixa"
           }
         },
         "ru" : {
@@ -12416,8 +13063,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Low Power Mode"
+            "state" : "translated",
+            "value" : "Modo Pouca Energia"
           }
         },
         "ru" : {
@@ -12526,8 +13173,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mark as complete"
+            "state" : "translated",
+            "value" : "Marcar como concluído"
           }
         },
         "ru" : {
@@ -12626,8 +13273,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mark as incomplete"
+            "state" : "translated",
+            "value" : "Marcar como não concluído"
           }
         },
         "ru" : {
@@ -12726,8 +13373,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Match menu bar height"
+            "state" : "translated",
+            "value" : "Igual à altura da barra de menus"
           }
         },
         "ru" : {
@@ -12826,8 +13473,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Match menubar height"
+            "state" : "translated",
+            "value" : "Igual à altura da barra de menus"
           }
         },
         "ru" : {
@@ -12926,8 +13573,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Match real notch height"
+            "state" : "translated",
+            "value" : "Igual à altura do notch real"
           }
         },
         "ru" : {
@@ -13026,8 +13673,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Max Capacity: %lld%%"
+            "state" : "translated",
+            "value" : "Capacidade máxima: %lld%%"
           }
         },
         "ru" : {
@@ -13126,8 +13773,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Media"
+            "state" : "translated",
+            "value" : "Mídia"
           }
         },
         "ru" : {
@@ -13226,8 +13873,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Media controls"
+            "state" : "translated",
+            "value" : "Controles de mídia"
           }
         },
         "ru" : {
@@ -13326,8 +13973,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Media inactivity timeout"
+            "state" : "translated",
+            "value" : "Tempo até ocultar mídia inativa"
           }
         },
         "ru" : {
@@ -13426,8 +14073,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Atividade ao vivo da reprodução de mídia"
+            "state" : "translated",
+            "value" : "Atividade ao vivo de mídia"
           }
         },
         "ru" : {
@@ -13526,8 +14173,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Media Source"
+            "state" : "translated",
+            "value" : "Fonte de mídia"
           }
         },
         "ru" : {
@@ -13626,8 +14273,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Medium"
+            "state" : "translated",
+            "value" : "Média"
           }
         },
         "ru" : {
@@ -13746,7 +14393,7 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Mic %@"
           }
         },
@@ -13846,8 +14493,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mirror"
+            "state" : "translated",
+            "value" : "Espelho"
           }
         },
         "ru" : {
@@ -13946,8 +14593,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mirror shape"
+            "state" : "translated",
+            "value" : "Formato do espelho"
           }
         },
         "ru" : {
@@ -14046,8 +14693,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "More"
+            "state" : "translated",
+            "value" : "Mais"
           }
         },
         "ru" : {
@@ -14146,8 +14793,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Music Source"
+            "state" : "translated",
+            "value" : "Fonte de música"
           }
         },
         "ru" : {
@@ -14246,8 +14893,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "muted"
+            "state" : "translated",
+            "value" : "mudo"
           }
         },
         "ru" : {
@@ -14346,8 +14993,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Muted"
+            "state" : "translated",
+            "value" : "Mudo"
           }
         },
         "ru" : {
@@ -14446,8 +15093,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Name"
+            "state" : "translated",
+            "value" : "Nome"
           }
         },
         "ru" : {
@@ -14576,8 +15223,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Never hide"
+            "state" : "translated",
+            "value" : "Nunca ocultar"
           }
         },
         "ru" : {
@@ -14696,8 +15343,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No custom animation available"
+            "state" : "translated",
+            "value" : "Nenhuma animação personalizada"
           }
         },
         "ru" : {
@@ -14796,8 +15443,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No custom visualizer"
+            "state" : "translated",
+            "value" : "Nenhum visualizador personalizado"
           }
         },
         "ru" : {
@@ -14896,8 +15543,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No events"
+            "state" : "translated",
+            "value" : "Nenhum evento"
           }
         },
         "ru" : {
@@ -14996,8 +15643,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No events today"
+            "state" : "translated",
+            "value" : "Nenhum evento hoje"
           }
         },
         "ru" : {
@@ -15097,8 +15744,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No extension installed"
+            "state" : "translated",
+            "value" : "Nenhuma extensão instalada"
           }
         },
         "ru" : {
@@ -15207,8 +15854,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Not Now"
+            "state" : "translated",
+            "value" : "Agora não"
           }
         },
         "ru" : {
@@ -15307,8 +15954,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Notch behavior"
+            "state" : "translated",
+            "value" : "Comportamento do notch"
           }
         },
         "ru" : {
@@ -15407,8 +16054,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Notch height on non-notch displays"
+            "state" : "translated",
+            "value" : "Altura do notch em telas sem notch"
           }
         },
         "ru" : {
@@ -15507,8 +16154,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Notch height on notch displays"
+            "state" : "translated",
+            "value" : "Altura do notch em telas com notch"
           }
         },
         "ru" : {
@@ -15607,8 +16254,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Notch sizing"
+            "state" : "translated",
+            "value" : "Tamanho do notch"
           }
         },
         "ru" : {
@@ -15637,12 +16284,62 @@
         }
       }
     },
+    "Notchito can show all your upcoming events in one place. Access to your calendar is needed to display your schedule." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito pode mostrar todos os seus próximos eventos em um só lugar. O acesso ao calendário é necessário para mostrar sua agenda."
+          }
+        }
+      }
+    },
+    "Notchito can show your scheduled reminders alongside your calendar events. Access to Reminders is needed to display your reminders." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito pode mostrar seus lembretes junto com os eventos do calendário. O acesso aos Lembretes é necessário para mostrá-los."
+          }
+        }
+      }
+    },
+    "Notchito includes a mirror feature that lets you quickly check your appearance using your camera, right from the notch. Camera access is required only to show this live preview. You can turn the mirror feature on or off at any time in the app." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito tem um espelho para você conferir o visual rapidinho com a câmera, direto no notch. O acesso à câmera serve só para mostrar essa imagem ao vivo. Você pode ativar ou desativar o espelho quando quiser no app."
+          }
+        }
+      }
+    },
+    "Notchito Settings" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes do Notchito"
+          }
+        }
+      }
+    },
     "Nothing copied yet" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada copiado ainda"
+          }
+        }
+      }
+    },
+    "Now Playing" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocando Agora"
           }
         }
       }
@@ -15663,6 +16360,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Só na memória, até o Notchito fechar. Ignora gerenciadores de senha."
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir"
           }
         }
       }
@@ -15737,8 +16444,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Open Calendar Settings"
+            "state" : "translated",
+            "value" : "Abrir ajustes do Calendário"
           }
         },
         "ru" : {
@@ -15837,8 +16544,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Open Notch"
+            "state" : "translated",
+            "value" : "Notch aberto"
           }
         },
         "ru" : {
@@ -15937,8 +16644,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Open notch on hover"
+            "state" : "translated",
+            "value" : "Abrir o notch ao passar o ponteiro"
           }
         },
         "ru" : {
@@ -16037,8 +16744,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Open Reminder Settings"
+            "state" : "translated",
+            "value" : "Abrir ajustes dos Lembretes"
           }
         },
         "ru" : {
@@ -16063,6 +16770,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "打开提醒事项设置"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
           }
         }
       }
@@ -16137,8 +16854,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Open shelf by default if items are present"
+            "state" : "translated",
+            "value" : "Abrir direto na prateleira quando houver itens"
           }
         },
         "ru" : {
@@ -16163,6 +16880,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "当项目存在时默认打开暂存器"
+          }
+        }
+      }
+    },
+    "Open System Settings" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes do Sistema"
+          }
+        }
+      }
+    },
+    "Open With" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir com"
           }
         }
       }
@@ -16237,8 +16974,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Option key behaviour"
+            "state" : "translated",
+            "value" : "Função da tecla Option"
           }
         },
         "ru" : {
@@ -16267,12 +17004,32 @@
         }
       }
     },
+    "Other…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro…"
+          }
+        }
+      }
+    },
     "Pause" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pausar"
+          }
+        }
+      }
+    },
+    "PDF Creation Failed" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível criar o PDF"
           }
         }
       }
@@ -16347,8 +17104,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pick a Color"
+            "state" : "translated",
+            "value" : "Escolha uma cor"
           }
         },
         "ru" : {
@@ -16383,6 +17140,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tocar um som quando o Claude terminar ou precisar de aprovação"
+          }
+        }
+      }
+    },
+    "Play/Pause" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocar / Pausar"
+          }
+        }
+      }
+    },
+    "Player tinting" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colorir o player conforme a capa"
+          }
+        }
+      }
+    },
+    "Please allow camera access in System Settings to use the mirror feature." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o acesso à câmera nos Ajustes do Sistema para usar o espelho."
+          }
+        }
+      }
+    },
+    "Please allow camera access in System Settings." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o acesso à câmera nos Ajustes do Sistema."
           }
         }
       }
@@ -16457,8 +17254,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Plugged In"
+            "state" : "translated",
+            "value" : "Na tomada"
           }
         },
         "ru" : {
@@ -16557,8 +17354,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Preferred display"
+            "state" : "translated",
+            "value" : "Tela preferida"
           }
         },
         "ru" : {
@@ -16583,6 +17380,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Preferred display"
+          }
+        }
+      }
+    },
+    "Preserve Metadata" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manter metadados"
+          }
+        }
+      }
+    },
+    "Previous" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anterior"
           }
         }
       }
@@ -16657,8 +17474,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Progress bar style"
+            "state" : "translated",
+            "value" : "Estilo da barra de progresso"
           }
         },
         "ru" : {
@@ -16683,6 +17500,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Progress bar style"
+          }
+        }
+      }
+    },
+    "Quick Look" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visualização Rápida"
           }
         }
       }
@@ -16757,8 +17584,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quick Share"
+            "state" : "translated",
+            "value" : "Compartilhamento rápido"
           }
         },
         "ru" : {
@@ -16857,8 +17684,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quick Share Service"
+            "state" : "translated",
+            "value" : "Serviço de compartilhamento rápido"
           }
         },
         "ru" : {
@@ -16957,8 +17784,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quit"
+            "state" : "translated",
+            "value" : "Encerrar"
           }
         },
         "ru" : {
@@ -17057,8 +17884,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quit app"
+            "state" : "translated",
+            "value" : "Encerrar app"
           }
         },
         "ru" : {
@@ -17093,6 +17920,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pronto"
+          }
+        }
+      }
+    },
+    "Recommended Applications" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplicativos recomendados"
           }
         }
       }
@@ -17167,8 +18004,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Release name"
+            "state" : "translated",
+            "value" : "Nome da versão"
           }
         },
         "ru" : {
@@ -17267,8 +18104,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Remember last tab"
+            "state" : "translated",
+            "value" : "Lembrar a última aba"
           }
         },
         "ru" : {
@@ -17367,8 +18204,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reminder access is denied. Please enable it in System Settings."
+            "state" : "translated",
+            "value" : "O acesso aos Lembretes foi negado. Ative-o nos Ajustes do Sistema."
           }
         },
         "ru" : {
@@ -17467,8 +18304,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reminders"
+            "state" : "translated",
+            "value" : "Lembretes"
           }
         },
         "ru" : {
@@ -17503,6 +18340,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover"
+          }
+        }
+      }
+    },
+    "Remove Background" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover fundo"
           }
         }
       }
@@ -17577,8 +18424,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Remove from shelf after dragging"
+            "state" : "translated",
+            "value" : "Remover da prateleira depois de arrastar"
           }
         },
         "ru" : {
@@ -17603,6 +18450,36 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Remove from shelf after dragging"
+          }
+        }
+      }
+    },
+    "Rename" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renomear"
+          }
+        }
+      }
+    },
+    "Rename File" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renomear arquivo"
+          }
+        }
+      }
+    },
+    "Repeat" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repetir"
           }
         }
       }
@@ -17677,8 +18554,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Replace system HUD"
+            "state" : "translated",
+            "value" : "Substituir o HUD do sistema"
           }
         },
         "ru" : {
@@ -17777,8 +18654,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Replaces the standard macOS volume, display brightness, and keyboard brightness HUDs with a custom design."
+            "state" : "translated",
+            "value" : "Troca os avisos padrão do macOS de volume, brilho da tela e brilho do teclado por um visual próprio."
           }
         },
         "ru" : {
@@ -17877,8 +18754,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Request Accessibility"
+            "state" : "translated",
+            "value" : "Pedir acesso de Acessibilidade"
           }
         },
         "ru" : {
@@ -17903,6 +18780,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Request Accessibility"
+          }
+        }
+      }
+    },
+    "Requires a third-party client with API plugin enabled." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa de um app de terceiros com o plugin de API ativado."
           }
         }
       }
@@ -17977,8 +18864,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reset to Defaults"
+            "state" : "translated",
+            "value" : "Restaurar padrões"
           }
         },
         "ru" : {
@@ -18078,8 +18965,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Restart"
+            "state" : "translated",
+            "value" : "Reiniciar"
           }
         },
         "ru" : {
@@ -18289,8 +19176,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Running"
+            "state" : "translated",
+            "value" : "Em execução"
           }
         },
         "ru" : {
@@ -18315,6 +19202,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "运行中"
+          }
+        }
+      }
+    },
+    "Select Files for %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecionar arquivos para %@"
           }
         }
       }
@@ -18389,8 +19286,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Select the music source you want to use. You can change this later in the app settings."
+            "state" : "translated",
+            "value" : "Selecione a fonte de música que você quer usar. Dá para mudar depois nos ajustes do app."
           }
         },
         "ru" : {
@@ -18489,8 +19386,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "selected"
+            "state" : "translated",
+            "value" : "selecionado"
           }
         },
         "ru" : {
@@ -18589,8 +19486,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Selected animation"
+            "state" : "translated",
+            "value" : "Animação selecionada"
           }
         },
         "ru" : {
@@ -18615,6 +19512,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "所选动画"
+          }
+        }
+      }
+    },
+    "Self Love" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amor-próprio"
           }
         }
       }
@@ -18709,8 +19616,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Settings"
+            "state" : "translated",
+            "value" : "Ajustes"
           }
         },
         "ru" : {
@@ -18735,6 +19642,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "设置"
+          }
+        }
+      }
+    },
+    "Share…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar…"
           }
         }
       }
@@ -18809,8 +19726,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Shelf"
+            "state" : "translated",
+            "value" : "Prateleira"
           }
         },
         "ru" : {
@@ -18909,8 +19826,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Shortcuts"
+            "state" : "translated",
+            "value" : "Atalhos"
           }
         },
         "ru" : {
@@ -19009,8 +19926,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show battery indicator"
+            "state" : "translated",
+            "value" : "Mostrar indicador de bateria"
           }
         },
         "ru" : {
@@ -19109,8 +20026,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show battery percentage"
+            "state" : "translated",
+            "value" : "Mostrar porcentagem da bateria"
           }
         },
         "ru" : {
@@ -19209,8 +20126,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show calendar"
+            "state" : "translated",
+            "value" : "Mostrar calendário"
           }
         },
         "ru" : {
@@ -19319,8 +20236,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show cool face animation while inactive"
+            "state" : "translated",
+            "value" : "Mostrar um rostinho animado quando inativo"
           }
         },
         "ru" : {
@@ -19345,6 +20262,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Show cool face animation while inactive"
+          }
+        }
+      }
+    },
+    "Show HUD" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar HUD"
           }
         }
       }
@@ -19419,8 +20346,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show HUD in open notch"
+            "state" : "translated",
+            "value" : "Mostrar HUD no notch aberto"
           }
         },
         "ru" : {
@@ -19445,6 +20372,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Show HUD in open notch"
+          }
+        }
+      }
+    },
+    "Show in Finder" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar no Finder"
           }
         }
       }
@@ -19519,8 +20456,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show lyrics below artist name"
+            "state" : "translated",
+            "value" : "Mostrar a letra abaixo do nome do artista"
           }
         },
         "ru" : {
@@ -19619,8 +20556,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show menu bar icon"
+            "state" : "translated",
+            "value" : "Mostrar ícone na barra de menus"
           }
         },
         "ru" : {
@@ -19719,8 +20656,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show music live activity"
+            "state" : "translated",
+            "value" : "Mostrar atividade ao vivo de música"
           }
         },
         "ru" : {
@@ -19819,8 +20756,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show notch on lock screen"
+            "state" : "translated",
+            "value" : "Mostrar o notch na tela bloqueada"
           }
         },
         "ru" : {
@@ -19919,8 +20856,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show on all displays"
+            "state" : "translated",
+            "value" : "Mostrar em todas as telas"
           }
         },
         "ru" : {
@@ -20019,8 +20956,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show percentage"
+            "state" : "translated",
+            "value" : "Mostrar porcentagem"
           }
         },
         "ru" : {
@@ -20119,8 +21056,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show power status icons"
+            "state" : "translated",
+            "value" : "Mostrar ícones de energia"
           }
         },
         "ru" : {
@@ -20219,8 +21156,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show power status notifications"
+            "state" : "translated",
+            "value" : "Mostrar avisos de energia"
           }
         },
         "ru" : {
@@ -20319,8 +21256,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show settings icon in notch"
+            "state" : "translated",
+            "value" : "Mostrar ícone de ajustes no notch"
           }
         },
         "ru" : {
@@ -20419,8 +21356,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show sneak peek on playback changes"
+            "state" : "translated",
+            "value" : "Mostrar prévia quando a reprodução mudar"
           }
         },
         "ru" : {
@@ -20445,6 +21382,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Show sneak peek on playback changes"
+          }
+        }
+      }
+    },
+    "Shuffle" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aleatório"
           }
         }
       }
@@ -20529,8 +21476,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Slider color"
+            "state" : "translated",
+            "value" : "Cor do controle deslizante"
           }
         },
         "ru" : {
@@ -20555,6 +21502,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "滑块颜色"
+          }
+        }
+      }
+    },
+    "Small" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pequeno"
           }
         }
       }
@@ -20629,8 +21586,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sneak Peek shows the media title and artist under the notch for a few seconds."
+            "state" : "translated",
+            "value" : "A prévia mostra o título e o artista abaixo do notch por alguns segundos."
           }
         },
         "ru" : {
@@ -20729,8 +21686,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sneak Peek Style"
+            "state" : "translated",
+            "value" : "Estilo da prévia"
           }
         },
         "ru" : {
@@ -20829,8 +21786,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Software updates"
+            "state" : "translated",
+            "value" : "Atualizações de software"
           }
         },
         "ru" : {
@@ -20929,8 +21886,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Speed"
+            "state" : "translated",
+            "value" : "Velocidade"
           }
         },
         "ru" : {
@@ -21029,8 +21986,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Square"
+            "state" : "translated",
+            "value" : "Quadrado"
           }
         },
         "ru" : {
@@ -21160,8 +22117,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Stopped"
+            "state" : "translated",
+            "value" : "Parado"
           }
         },
         "ru" : {
@@ -21261,8 +22218,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Support Us"
+            "state" : "translated",
+            "value" : "Apoie o projeto"
           }
         },
         "ru" : {
@@ -21361,8 +22318,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "System"
+            "state" : "translated",
+            "value" : "Sistema"
           }
         },
         "ru" : {
@@ -21461,8 +22418,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "System features"
+            "state" : "translated",
+            "value" : "Recursos do sistema"
           }
         },
         "ru" : {
@@ -21487,6 +22444,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "系统功能"
+          }
+        }
+      }
+    },
+    "System Share Menu" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menu Compartilhar"
+          }
+        }
+      }
+    },
+    "The file is not a valid image" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo não é uma imagem válida"
           }
         }
       }
@@ -21571,8 +22548,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Time to Full Charge: %lld min"
+            "state" : "translated",
+            "value" : "Tempo até a carga completa: %lld min"
           }
         },
         "ru" : {
@@ -21681,8 +22658,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tint progress bar with accent color"
+            "state" : "translated",
+            "value" : "Usar a cor de destaque na barra de progresso"
           }
         },
         "ru" : {
@@ -21781,8 +22758,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Toggle Notch Open:"
+            "state" : "translated",
+            "value" : "Abrir ou fechar o notch:"
           }
         },
         "ru" : {
@@ -21881,8 +22858,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Toggle Sneak Peek:"
+            "state" : "translated",
+            "value" : "Mostrar a prévia:"
           }
         },
         "ru" : {
@@ -22011,8 +22988,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Two-finger swipe up on notch to close, two-finger swipe down on notch to open when **Open notch on hover** option is disabled"
+            "state" : "translated",
+            "value" : "Deslize dois dedos para cima no notch para fechar. Deslize para baixo para abrir quando a opção **Abrir o notch ao passar o ponteiro** estiver desativada"
           }
         },
         "ru" : {
@@ -22112,8 +23089,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Uninstall"
+            "state" : "translated",
+            "value" : "Desinstalar"
           }
         },
         "ru" : {
@@ -22138,6 +23115,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "卸载"
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconhecido"
           }
         }
       }
@@ -22212,8 +23199,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Unlock advanced features and improve your experience. Upgrade now for more customizations!"
+            "state" : "translated",
+            "value" : "Libere recursos avançados e melhore sua experiência. Faça upgrade para personalizar mais!"
           }
         },
         "ru" : {
@@ -22312,8 +23299,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "unmuted"
+            "state" : "translated",
+            "value" : "ativo"
           }
         },
         "ru" : {
@@ -22412,8 +23399,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Unmuted"
+            "state" : "translated",
+            "value" : "Ativo"
           }
         },
         "ru" : {
@@ -22438,6 +23425,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Unmuted"
+          }
+        }
+      }
+    },
+    "Unplugged" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fora da tomada"
           }
         }
       }
@@ -22512,8 +23509,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Upgrade to Pro"
+            "state" : "translated",
+            "value" : "Fazer upgrade para o Pro"
           }
         },
         "ru" : {
@@ -22612,8 +23609,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Use music visualizer spectrogram"
+            "state" : "translated",
+            "value" : "Usar espectrograma como visualizador de música"
           }
         },
         "ru" : {
@@ -22712,8 +23709,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Use your macOS system accent color"
+            "state" : "translated",
+            "value" : "Usar a cor de destaque do macOS"
           }
         },
         "ru" : {
@@ -22812,8 +23809,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Using System Accent"
+            "state" : "translated",
+            "value" : "Usando a cor do sistema"
           }
         },
         "ru" : {
@@ -22912,8 +23909,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Version"
+            "state" : "translated",
+            "value" : "Versão"
           }
         },
         "ru" : {
@@ -23012,8 +24009,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Version info"
+            "state" : "translated",
+            "value" : "Informações da versão"
           }
         },
         "ru" : {
@@ -23112,8 +24109,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "View on GitHub: pear-devs/pear-desktop"
+            "state" : "translated",
+            "value" : "Ver no GitHub: pear-devs/pear-desktop"
           }
         },
         "ru" : {
@@ -23138,6 +24135,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "View on GitHub: pear-devs/pear-desktop"
+          }
+        }
+      }
+    },
+    "Volume" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volume"
           }
         }
       }
@@ -23222,8 +24229,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Welcome"
+            "state" : "translated",
+            "value" : "Boas-vindas"
           }
         },
         "ru" : {
@@ -23322,8 +24329,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "What's New"
+            "state" : "translated",
+            "value" : "Novidades"
           }
         },
         "ru" : {
@@ -23348,6 +24355,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "更新内容"
+          }
+        }
+      }
+    },
+    "White" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Branco"
           }
         }
       }
@@ -23422,8 +24439,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Window Appearance"
+            "state" : "translated",
+            "value" : "Aparência da janela"
           }
         },
         "ru" : {
@@ -23522,8 +24539,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Window Behavior"
+            "state" : "translated",
+            "value" : "Comportamento da janela"
           }
         },
         "ru" : {
@@ -23558,6 +24575,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trabalhando…"
+          }
+        }
+      }
+    },
+    "Works with most media apps, including browsers, to detect what's playing. Note: This may be removed in a future macOS version." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona com a maioria dos apps de mídia, inclusive navegadores, para detectar o que está tocando. Observação: isso pode ser removido em uma versão futura do macOS."
           }
         }
       }
@@ -23632,8 +24659,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "You can now enjoy the app. If you want to tweak things further, you can always visit the settings."
+            "state" : "translated",
+            "value" : "Agora é só aproveitar o app. Se quiser mudar mais alguma coisa, é só abrir os ajustes."
           }
         },
         "ru" : {
@@ -23732,8 +24759,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "You're All Set!"
+            "state" : "translated",
+            "value" : "Tudo pronto!"
           }
         },
         "ru" : {
@@ -23758,6 +24785,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "一切都准备好了！"
+          }
+        }
+      }
+    },
+    "Your calendar data is only used to show your events and is never shared." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados do calendário só são usados para mostrar seus eventos e nunca são compartilhados."
+          }
+        }
+      }
+    },
+    "Your camera is never used without your consent, and nothing is recorded or stored." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua câmera nunca é usada sem a sua permissão, e nada é gravado ou guardado."
           }
         }
       }
@@ -23832,8 +24879,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your macOS system accent color"
+            "state" : "translated",
+            "value" : "A cor de destaque do seu macOS"
           }
         },
         "ru" : {
@@ -23858,6 +24905,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Your macOS system accent color"
+          }
+        }
+      }
+    },
+    "Your reminders data is only used to show your reminders and is never shared." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados dos lembretes só são usados para mostrar seus lembretes e nunca são compartilhados."
           }
         }
       }
@@ -23932,8 +24989,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "YouTube Music requires this third-party app to be installed: "
+            "state" : "translated",
+            "value" : "O YouTube Music precisa que este app de terceiros esteja instalado: "
           }
         },
         "ru" : {

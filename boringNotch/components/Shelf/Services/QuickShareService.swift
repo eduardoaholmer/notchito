@@ -14,6 +14,11 @@ struct QuickShareProvider: Identifiable, Hashable, Sendable {
     var id: String
     var imageData: Data?
     var supportsRawText: Bool
+
+    /// `id` is saved in the settings, so only the name shown on screen is translated.
+    var title: String {
+        id == "System Share Menu" ? String(localized: "System Share Menu") : id
+    }
 }
 
 class QuickShareService: ObservableObject {
@@ -88,8 +93,8 @@ class QuickShareService: ObservableObject {
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = true
         panel.canChooseFiles = true
-        panel.title = "Select Files for \(provider.id)"
-        panel.message = "Choose files to share via \(provider.id)"
+        panel.title = String(localized: "Select Files for \(provider.title)")
+        panel.message = String(localized: "Choose files to share via \(provider.title)")
 
         let completion: (NSApplication.ModalResponse) -> Void = { [weak self] response in
             defer {

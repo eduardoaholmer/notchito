@@ -88,7 +88,7 @@ struct ControllerOptionView: View {
                 .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isSelected)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(controller.rawValue)
+                Text(controller.title)
                     .font(.headline)
                     .fontWeight(.semibold)
 
@@ -120,7 +120,7 @@ struct ControllerOptionView: View {
 
 
 extension MediaControllerType {
-    var description: String {
+    var description: LocalizedStringKey {
         switch self {
         case .nowPlaying:
             return "Works with most media apps, including browsers, to detect what's playing. Note: This may be removed in a future macOS version."

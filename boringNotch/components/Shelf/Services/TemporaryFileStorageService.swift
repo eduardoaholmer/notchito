@@ -204,7 +204,7 @@ class TemporaryFileStorageService {
             }
         }
 
-        let archiveName = suggestedName ?? "Archive.zip"
+        let archiveName = suggestedName ?? String(localized: "Archive") + ".zip"
         let archiveURL = workingDir.appendingPathComponent(archiveName)
         let args = ["-r", "-q", archiveURL.path, "."]
         let ok = runZip(arguments: args, currentDirectory: workingDir)

@@ -83,7 +83,7 @@ final class ImageProcessingService {
         
         // Create temporary file
         let originalName = url.deletingPathExtension().lastPathComponent
-        let newName = "\(originalName)_no_bg.png"
+        let newName = "\(originalName) \(String(localized: "no background")).png"
         
         guard let pngData = processedImage.tiffRepresentation,
               let bitmap = NSBitmapImageRep(data: pngData),
@@ -155,7 +155,7 @@ final class ImageProcessingService {
         
         // Create temporary file
         let originalName = url.deletingPathExtension().lastPathComponent
-        let newName = "\(originalName)_converted.\(options.format.fileExtension)"
+        let newName = "\(originalName) \(String(localized: "converted")).\(options.format.fileExtension)"
         
         guard let tempURL = await TemporaryFileStorageService.shared.createTempFile(
             for: .data(data, suggestedName: newName)
@@ -264,7 +264,7 @@ final class ImageProcessingService {
         }
         
         // Create temporary file
-        let name = outputName ?? "images_\(Date().timeIntervalSince1970).pdf"
+        let name = outputName ?? "\(String(localized: "images"))_\(Date().timeIntervalSince1970).pdf"
         let pdfName = name.hasSuffix(".pdf") ? name : "\(name).pdf"
         
         guard let pdfData = pdfDocument.dataRepresentation() else {
@@ -304,17 +304,17 @@ enum ImageProcessingError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidImage:
-            return "The file is not a valid image"
+            return String(localized: "The file is not a valid image")
         case .backgroundRemovalFailed:
-            return "Failed to remove background from image"
+            return String(localized: "Failed to remove background from image")
         case .conversionFailed:
-            return "Failed to convert image format"
+            return String(localized: "Failed to convert image format")
         case .pdfCreationFailed:
-            return "Failed to create PDF from images"
+            return String(localized: "Failed to create PDF from images")
         case .noImagesProvided:
-            return "No images were provided"
+            return String(localized: "No images were provided")
         case .saveFailed:
-            return "Failed to save processed file"
+            return String(localized: "Failed to save processed file")
         }
     }
 }

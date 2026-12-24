@@ -5,7 +5,7 @@
 //  Created by Harsh Vardhan  Goswami  on 04/08/24.
 //
 
-import Foundation
+import SwiftUI
 import Defaults
 
 public enum Style {
@@ -69,4 +69,12 @@ enum SliderColorEnum: String, CaseIterable, Defaults.Serializable {
     case white = "White"
     case albumArt = "Match album art"
     case accent = "Accent color"
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .white: return "White"
+        case .albumArt: return "Match album art"
+        case .accent: return "Accent color"
+        }
+    }
 }
