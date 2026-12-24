@@ -2,7 +2,7 @@
 //  QuickConvertView.swift
 //  boringNotch
 //
-//  Drop targets that convert images and PDFs, one per format.
+//  Drop targets in the shelf: one per format on the left, tools on the right.
 //
 
 import SwiftUI
@@ -11,35 +11,32 @@ import UniformTypeIdentifiers
 struct QuickConvertView: View {
     @EnvironmentObject private var vm: BoringViewModel
     @ObservedObject private var service = QuickConvertService.shared
-    @State private var targeted: Set<QuickConvertFormat> = []
+    @State private var targeted: Set<FileAction> = []
 
     var body: some View {
-        Grid(horizontalSpacing: 6, verticalSpacing: 6) {
-            ForEach(0..<3) { row in
-                GridRow {
-                    ForEach(QuickConvertFormat.allCases.dropFirst(row * 3).prefix(3)) { tile($0) }
-                }
-            }
+        HStack(spacing: 10) {
+            grid(QuickConvertFormat.allCases.map(FileAction.convert), columns: 3).frame(width: 144)
+            grid(FileAction.tools, columns: 2).frame(width: 138)
         }
-        .frame(width: 186)
         .onChange(of: targeted) { vm.convertZoneTargeting = !targeted.isEmpty }
         .onDisappear { vm.convertZoneTargeting = false }
     }
 
-    private func tile(_ format: QuickConvertFormat) -> some View {
-        let isTargeted = targeted.contains(format)
-        let status = service.status[format] ?? .idle
-        return Group {
-            if status == .idle {
-                // Only PDFs have text to extract.
-                Text(verbatim: format == .text ? "PDF→TXT" : format.label)
-                    .font(.system(.caption, design: .rounded).weight(.semibold))
-                    .minimumScaleFactor(0.7)
-                    .lineLimit(1)
-                    .padding(.horizontal, 4)
-            } else {
-                statusIcon(status)
+    private func grid(_ actions: [FileAction], columns: Int) -> some View {
+        Grid(horizontalSpacing: 6, verticalSpacing: 6) {
+            ForEach(0..<3) { row in
+                GridRow {
+                    ForEach(actions.dropFirst(row * columns).prefix(columns), id: \.self) { tile($0) }
+                }
             }
+        }
+    }
+
+    private func tile(_ action: FileAction) -> some View {
+        let isTargeted = targeted.contains(action)
+        let status = service.status[action] ?? .idle
+        return Group {
+            if status == .idle { label(action) } else { statusIcon(status) }
         }
         .foregroundStyle(isTargeted ? .white : .gray)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -53,15 +50,66 @@ struct QuickConvertView: View {
         )
         .contentShape(RoundedRectangle(cornerRadius: 10))
         .onDrop(of: [.fileURL], isTargeted: Binding(
-            get: { targeted.contains(format) },
-            set: { if $0 { targeted.insert(format) } else { targeted.remove(format) } }
+            get: { targeted.contains(action) },
+            set: { if $0 { targeted.insert(action) } else { targeted.remove(action) } }
         )) { providers in
             vm.dropEvent = true
-            Task { await service.convert(providers, to: format) }
+            Task { await service.perform(action, on: providers) }
             return true
         }
-        .help(Text("Drop images or PDFs here to convert them to \(format.label)"))
-        .accessibilityLabel(Text("Drop images or PDFs here to convert them to \(format.label)"))
+        .help(help(action))
+        .accessibilityLabel(help(action))
+    }
+
+    @ViewBuilder
+    private func label(_ action: FileAction) -> some View {
+        if case .convert(let format) = action {
+            Text(verbatim: format.label)
+                .font(.system(.caption, design: .rounded).weight(.semibold))
+        } else {
+            VStack(spacing: 2) {
+                Image(systemName: icon(action)).font(.system(size: 13, weight: .medium))
+                title(action)
+                    .font(.system(size: 9, weight: .semibold, design: .rounded))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .padding(.horizontal, 3)
+        }
+    }
+
+    private func icon(_ action: FileAction) -> String {
+        switch action {
+        case .convert: return "arrow.triangle.2.circlepath"
+        case .compress: return "arrow.down.right.and.arrow.up.left"
+        case .resize: return "crop"
+        case .removeBackground: return "person.crop.rectangle"
+        case .mergePDF: return "doc.on.doc"
+        case .copyText: return "text.viewfinder"
+        }
+    }
+
+    private func title(_ action: FileAction) -> Text {
+        switch action {
+        case .convert(let format): return Text(verbatim: format.label)
+        case .compress: return Text("Compress")
+        case .resize(let width, let height): return Text(verbatim: "\(width)×\(height)")
+        case .removeBackground: return Text("Cut out")
+        case .mergePDF: return Text("Merge PDF")
+        case .copyText: return Text("Copy text")
+        }
+    }
+
+    private func help(_ action: FileAction) -> Text {
+        switch action {
+        case .convert(let format): return Text("Drop images or PDFs here to convert them to \(format.label)")
+        case .compress: return Text("Drop images here to make them smaller")
+        case .resize(let width, let height):
+            return Text("Drop images here to crop them to \(String(width)) by \(String(height))")
+        case .removeBackground: return Text("Drop images here to remove the background")
+        case .mergePDF: return Text("Drop PDFs and images here together to join them in one PDF")
+        case .copyText: return Text("Drop images or PDFs here to copy the text in them")
+        }
     }
 
     @ViewBuilder

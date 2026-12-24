@@ -24,6 +24,7 @@ struct ContentView: View {
     @ObservedObject var brightnessManager = BrightnessManager.shared
     @ObservedObject var volumeManager = VolumeManager.shared
     @ObservedObject var claudeMonitor = ClaudeMonitor.shared
+    @ObservedObject var pomodoro = PomodoroTimer.shared
     @State private var hoverTask: Task<Void, Never>?
     @State private var isHovering: Bool = false
     @State private var anyDropDebounceTask: Task<Void, Never>?
@@ -70,6 +71,10 @@ struct ContentView: View {
             && claudeMonitor.alert != nil && !vm.hideOnClosed
         {
             chinWidth += 2 * ClaudeActivityView.textWidth
+        } else if !coordinator.expandingView.show && vm.notchState == .closed && !vm.hideOnClosed
+            && (pomodoro.clock != nil || pomodoro.justEnded != nil)
+        {
+            chinWidth += 2 * (pomodoro.justEnded == nil ? PomodoroActivityView.sideWidth : PomodoroActivityView.noticeWidth)
         } else if (!coordinator.expandingView.show || coordinator.expandingView.type == .music)
             && vm.notchState == .closed && (musicManager.isPlaying || !musicManager.isPlayerIdle)
             && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed
@@ -138,7 +143,11 @@ struct ContentView: View {
                         handleHover(hovering)
                     }
                     .onTapGesture {
-                        doOpen()
+                        if isShowingFinishedSession {
+                            claudeMonitor.openFinishedTerminal()
+                        } else {
+                            doOpen()
+                        }
                     }
                     .conditionalModifier(Defaults[.enableGestures]) { view in
                         view
@@ -295,6 +304,12 @@ struct ContentView: View {
                               .transition(.opacity)
                       } else if !coordinator.expandingView.show && vm.notchState == .closed, let alert = claudeMonitor.alert, !vm.hideOnClosed {
                           claudeActivity(alert)
+                      } else if !coordinator.expandingView.show && vm.notchState == .closed && !vm.hideOnClosed && (pomodoro.clock != nil || pomodoro.justEnded != nil) {
+                          PomodoroActivityView(
+                              clock: pomodoro.clock, justEnded: pomodoro.justEnded,
+                              isClaudeWorking: claudeMonitor.isWorking,
+                              notchWidth: vm.closedNotchSize.width - cornerRadiusInsets.closed.top,
+                              height: vm.effectiveClosedNotchHeight)
                       } else if (!coordinator.expandingView.show || coordinator.expandingView.type == .music) && vm.notchState == .closed && (musicManager.isPlaying || !musicManager.isPlayerIdle) && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed {
                           MusicLiveActivity()
                               .frame(alignment: .center)
@@ -361,6 +376,10 @@ struct ContentView: View {
                         ShelfView()
                     case .claude:
                         ClaudeSessionsView()
+                    case .clipboard:
+                        ClipboardView()
+                    case .timer:
+                        PomodoroView()
                     }
                 }
                 .transition(
@@ -521,7 +540,16 @@ struct ContentView: View {
         }
     }
 
+    /// While this notice shows, a click goes to the terminal, so hovering must not open the notch.
+    private var isShowingFinishedSession: Bool {
+        if vm.notchState == .closed, !vm.hideOnClosed, case .finished? = claudeMonitor.alert { return true }
+        return false
+    }
+
     private func doOpen() {
+        if vm.notchState == .closed, !vm.anyDropZoneTargeting, case .needsApproval? = claudeMonitor.alert {
+            coordinator.currentView = .claude
+        }
         withAnimation(animationSpring) {
             vm.open()
         }
@@ -543,6 +571,7 @@ struct ContentView: View {
             }
             
             guard vm.notchState == .closed,
+                  !isShowingFinishedSession,
                   !coordinator.sneakPeek.show,
                   Defaults[.openNotchOnHover] else { return }
             

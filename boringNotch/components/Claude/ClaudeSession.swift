@@ -7,13 +7,15 @@
 
 import Foundation
 
-/// The few hook fields the notch uses. Prompts, tool input and output are never decoded.
+/// The few hook fields the notch uses. Prompts and tool output are never decoded, and the tool
+/// input only for a permission request, to show what is being asked.
 struct ClaudeHookEvent: Decodable, Equatable, Sendable {
     let sessionID: String
     let name: String
     let cwd: String?
     let toolName: String?
     let agentID: String?
+    let toolInput: JSONValue?
 
     enum CodingKeys: String, CodingKey {
         case sessionID = "session_id"
@@ -21,6 +23,18 @@ struct ClaudeHookEvent: Decodable, Equatable, Sendable {
         case cwd
         case toolName = "tool_name"
         case agentID = "agent_id"
+        case toolInput = "tool_input"
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        sessionID = try container.decode(String.self, forKey: .sessionID)
+        name = try container.decode(String.self, forKey: .name)
+        cwd = try container.decodeIfPresent(String.self, forKey: .cwd)
+        toolName = try container.decodeIfPresent(String.self, forKey: .toolName)
+        agentID = try container.decodeIfPresent(String.self, forKey: .agentID)
+        toolInput = name == "PermissionRequest"
+            ? try container.decodeIfPresent(JSONValue.self, forKey: .toolInput) : nil
     }
 }
 
@@ -36,6 +50,8 @@ struct ClaudeSession: Identifiable, Equatable, Sendable {
     var project: String
     var state: State
     var updatedAt: Date
+    /// Bundle identifier of the app the session runs in.
+    var terminal: String?
 
     var needsApproval: Bool {
         if case .needsApproval = state { return true }
@@ -49,7 +65,7 @@ struct ClaudeSessionList: Equatable, Sendable {
 
     private(set) var sessions: [ClaudeSession] = []
 
-    mutating func apply(_ event: ClaudeHookEvent, at now: Date = .now) {
+    mutating func apply(_ event: ClaudeHookEvent, terminal: String? = nil, at now: Date = .now) {
         if event.name == "SessionEnd" {
             sessions.removeAll { $0.id == event.sessionID }
             return
@@ -62,11 +78,19 @@ struct ClaudeSessionList: Equatable, Sendable {
         if let index {
             sessions[index].state = state
             sessions[index].updatedAt = now
+            sessions[index].terminal = terminal ?? sessions[index].terminal
         } else {
             let folder = event.cwd.map { URL(fileURLWithPath: $0).lastPathComponent } ?? ""
             sessions.append(ClaudeSession(
-                id: event.sessionID, project: folder.isEmpty ? "Claude" : folder, state: state, updatedAt: now))
+                id: event.sessionID, project: folder.isEmpty ? "Claude" : folder, state: state, updatedAt: now,
+                terminal: terminal))
         }
+    }
+
+    /// The request was answered, so the session goes on until its next event.
+    mutating func resume(_ id: ClaudeSession.ID) {
+        guard let index = sessions.firstIndex(where: { $0.id == id }), sessions[index].needsApproval else { return }
+        sessions[index].state = .working
     }
 
     mutating func removeExpired(at now: Date = .now) {

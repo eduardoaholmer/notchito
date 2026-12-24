@@ -332,6 +332,7 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		ED0A0CA42F00000000C0DE01 /* Claude */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Claude; sourceTree = "<group>"; };
+		ED0A0CA42F00000000C0DF01 /* Tools */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Tools; sourceTree = "<group>"; };
 		112FB72F2CCF12CC0015238C /* private */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = private; sourceTree = "<group>"; };
 		11F748502EC9AABA00F841DB /* BoringNotchXPCHelper */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (11F7485C2EC9AABA00F841DB /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = BoringNotchXPCHelper; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -503,6 +504,7 @@
 			children = (
 				B141C23B2CA5F50900AC8CC8 /* Onboarding */,
 				ED0A0CA42F00000000C0DE01 /* Claude */,
+				ED0A0CA42F00000000C0DF01 /* Tools */,
 				B1C448992C97375A001F0858 /* Tips */,
 				14C08BB72C8DE49E000F8AA0 /* Calendar */,
 				9A987A042C73CA66005CA465 /* Shelf */,
@@ -816,6 +818,7 @@
 			fileSystemSynchronizedGroups = (
 				112FB72F2CCF12CC0015238C /* private */,
 				ED0A0CA42F00000000C0DE01 /* Claude */,
+				ED0A0CA42F00000000C0DF01 /* Tools */,
 			);
 			name = boringNotch;
 			packageProductDependencies = (

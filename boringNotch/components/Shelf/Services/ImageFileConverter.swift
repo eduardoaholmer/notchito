@@ -46,10 +46,13 @@ enum QuickConvertFormat: String, CaseIterable, Identifiable, Sendable {
 enum ImageFileConverterError: Error, Equatable {
     case notAnImage
     case conversionFailed
-    /// This kind of file can't become that format, such as an image to text.
+    /// This kind of file can't become that format, such as a PDF to PDF.
     case unsupported
     case lockedPDF
-    case noTextInPDF
+    case noText
+    case alreadySmall
+    case noSubject
+    case needsSeveralFiles
 }
 
 enum ImageFileConverter {
@@ -61,11 +64,12 @@ enum ImageFileConverter {
     static func convert(_ source: URL, to format: QuickConvertFormat) throws -> [URL] {
         let type = try source.resourceValues(forKeys: [.contentTypeKey]).contentType
         guard type?.conforms(to: .pdf) == true else {
-            return [try write(data(from: source, as: format), beside: source, as: format)]
+            let data = format == .text ? Data(try text(from: source).utf8) : try data(from: source, as: format)
+            return [try write(data, beside: source, as: format)]
         }
         switch format {
         case .pdf: throw ImageFileConverterError.unsupported
-        case .text: return [try write(text(fromPDF: source), beside: source, as: format)]
+        case .text: return [try write(Data(text(from: source).utf8), beside: source, as: format)]
         default: return try convertPages(ofPDF: source, to: format)
         }
     }
@@ -73,6 +77,12 @@ enum ImageFileConverter {
     /// Encodes the image at `source` in the given format.
     static func data(from source: URL, as format: QuickConvertFormat) throws -> Data {
         guard format != .text else { throw ImageFileConverterError.unsupported }
+        let (image, properties) = try loadImage(source)
+        return try encode(image, properties: properties, as: format)
+    }
+
+    /// The image at `source`, upright, with its metadata.
+    static func loadImage(_ source: URL) throws -> (image: CGImage, properties: [CFString: Any]) {
         guard let imageSource = CGImageSourceCreateWithURL(source as CFURL, nil),
               CGImageSourceGetCount(imageSource) > 0,
               let type = CGImageSourceGetType(imageSource) as String?,
@@ -94,15 +104,15 @@ enum ImageFileConverter {
             properties[kCGImagePropertyTIFFDictionary] = tiff
         }
 
-        return try encode(image, properties: properties, as: format)
+        return (image, properties)
     }
 
-    private static func encode(
-        _ source: CGImage, properties: [CFString: Any], as format: QuickConvertFormat
+    static func encode(
+        _ source: CGImage, properties: [CFString: Any], as format: QuickConvertFormat, quality: Double = lossyQuality
     ) throws -> Data {
         let image = format.supportsTransparency ? source : try flattenedOnWhite(source)
         switch format {
-        case .webp: return try WebPImageEncoder.data(from: image, quality: lossyQuality)
+        case .webp: return try WebPImageEncoder.data(from: image, quality: quality)
         case .pdf: return try pdfData(from: image)
         default: break
         }
@@ -110,7 +120,7 @@ enum ImageFileConverter {
         guard let type = format.imageIOType else { throw ImageFileConverterError.unsupported }
         var properties = properties
         if format == .jpeg || format == .heic {
-            properties[kCGImageDestinationLossyCompressionQuality] = lossyQuality
+            properties[kCGImageDestinationLossyCompressionQuality] = quality
         }
         let output = NSMutableData()
         guard let destination = CGImageDestinationCreateWithData(output, type.identifier as CFString, 1, nil) else {
@@ -160,7 +170,7 @@ enum ImageFileConverter {
         }
     }
 
-    private static func render(_ page: CGPDFPage) throws -> CGImage {
+    static func render(_ page: CGPDFPage) throws -> CGImage {
         var size = page.getBoxRect(.cropBox).size
         if page.rotationAngle % 180 != 0 { size = CGSize(width: size.height, height: size.width) }
         let scale = min(pdfScale, maxPDFPagePixels / max(size.width, size.height, 1))
@@ -180,17 +190,34 @@ enum ImageFileConverter {
         return image
     }
 
-    private static func text(fromPDF source: URL) throws -> Data {
-        guard let document = PDFDocument(url: source) else { throw ImageFileConverterError.notAnImage }
-        guard !document.isLocked else { throw ImageFileConverterError.lockedPDF }
-        // Scanned PDFs are only pictures of text; an empty file would look like a success.
-        guard let text = document.string?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else {
-            throw ImageFileConverterError.noTextInPDF
+    /// The text in a PDF or image. Pages that are only a picture of text are read with OCR.
+    static func text(from source: URL) throws -> String {
+        let type = try source.resourceValues(forKeys: [.contentTypeKey]).contentType
+        var parts: [String] = []
+        if type?.conforms(to: .pdf) == true {
+            guard let document = PDFDocument(url: source) else { throw ImageFileConverterError.notAnImage }
+            guard !document.isLocked else { throw ImageFileConverterError.lockedPDF }
+            for index in 0..<document.pageCount {
+                try autoreleasepool {
+                    guard let page = document.page(at: index) else { return }
+                    let text = page.string?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                    if !text.isEmpty {
+                        parts.append(text)
+                    } else if let pageRef = page.pageRef {
+                        parts.append(try TextRecognizer.text(in: render(pageRef)))
+                    }
+                }
+            }
+        } else {
+            parts.append(try TextRecognizer.text(in: loadImage(source).image))
         }
-        return Data(text.utf8)
+        // An empty file would look like a success.
+        let text = parts.filter { !$0.isEmpty }.joined(separator: "\n\n")
+        guard !text.isEmpty else { throw ImageFileConverterError.noText }
+        return text
     }
 
-    private static func pdfData(from image: CGImage) throws -> Data {
+    static func pdfData(from image: CGImage) throws -> Data {
         // 96 pixels per inch, the usual size of an image on screen.
         var box = CGRect(x: 0, y: 0, width: CGFloat(image.width) * 0.75, height: CGFloat(image.height) * 0.75)
         let output = NSMutableData()

@@ -2,7 +2,7 @@
 //  QuickConvertService.swift
 //  boringNotch
 //
-//  Handles images and PDFs dropped on a format tile. The app is sandboxed, so saving next to
+//  Handles files dropped on a tile in the shelf. The app is sandboxed, so saving next to
 //  the original needs the user to grant access to that folder; this is asked once per folder.
 //
 
@@ -18,52 +18,72 @@ final class QuickConvertService: ObservableObject {
         case idle, working, done, failed
     }
 
-    @Published private(set) var status: [QuickConvertFormat: Status] = [:]
-    private var resetTasks: [QuickConvertFormat: Task<Void, Never>] = [:]
+    @Published private(set) var status: [FileAction: Status] = [:]
+    private var resetTasks: [FileAction: Task<Void, Never>] = [:]
 
     private init() {}
 
-    func convert(_ providers: [NSItemProvider], to format: QuickConvertFormat) async {
-        guard status[format] != .working else { return }
-        resetTasks[format]?.cancel()
-        status[format] = .working
+    func perform(_ action: FileAction, on providers: [NSItemProvider]) async {
+        guard status[action] != .working else { return }
+        resetTasks[action]?.cancel()
+        status[action] = .working
         SharingStateManager.shared.beginInteraction()
         defer { SharingStateManager.shared.endInteraction() }
 
         var allSucceeded = !providers.isEmpty
+        var urls: [URL] = []
         for provider in providers {
+            if let url = await provider.extractFileURL() { urls.append(url) } else { allSucceeded = false }
+        }
+        // These take all the files at once. The others go one by one, so one bad file doesn't stop the rest.
+        let batches = action == .mergePDF || action == .copyText ? [urls] : urls.map { [$0] }
+        for batch in batches where !batch.isEmpty {
             do {
-                guard let url = await provider.extractFileURL() else {
-                    throw ImageFileConverterError.notAnImage
-                }
-                try await convert(url, to: format)
+                try await perform(action, on: batch)
             } catch {
-                NSLog("Quick convert failed: \(error.localizedDescription)")
+                NSLog("File action failed: \(error)")
                 allSucceeded = false
             }
         }
 
-        status[format] = allSucceeded ? .done : .failed
-        resetTasks[format] = Task { [weak self] in
+        status[action] = allSucceeded ? .done : .failed
+        resetTasks[action] = Task { [weak self] in
             try? await Task.sleep(for: .seconds(2))
             guard !Task.isCancelled else { return }
-            self?.status[format] = .idle
+            self?.status[action] = .idle
         }
     }
 
-    private func convert(_ url: URL, to format: QuickConvertFormat) async throws {
+    private func perform(_ action: FileAction, on urls: [URL]) async throws {
+        if action == .copyText {
+            let text = try await Self.withAccess(to: urls) { try FileActions.text(in: urls) }
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(text, forType: .string)
+            return
+        }
+        let work: @Sendable () throws -> Void = {
+            if action == .mergePDF { _ = try FileActions.mergePDF(urls) } else { try FileActions.run(action, on: urls[0]) }
+        }
         do {
-            try await Self.run(url, to: format)
+            try await Self.withAccess(to: urls, work)
         } catch let error as CocoaError where error.code == .fileWriteNoPermission {
-            let folder = url.deletingLastPathComponent()
-            guard let granted = savedAccess(to: folder) ?? requestAccess(to: folder) else { throw error }
-            try await granted.accessSecurityScopedResource { _ in try await Self.run(url, to: format) }
+            // A merged file goes beside the first one by name, which can be in any of these folders.
+            var granted: [URL] = []
+            for folder in Set(urls.map { $0.deletingLastPathComponent() }) {
+                guard let access = savedAccess(to: folder) ?? requestAccess(to: folder) else { throw error }
+                granted.append(access)
+            }
+            try await Self.withAccess(to: urls + granted, work)
         }
     }
 
-    private nonisolated static func run(_ url: URL, to format: QuickConvertFormat) async throws {
+    private nonisolated static func withAccess<T: Sendable>(
+        to urls: [URL], _ work: @escaping @Sendable () throws -> T
+    ) async throws -> T {
         try await Task.detached(priority: .userInitiated) {
-            _ = try url.accessSecurityScopedResource { try ImageFileConverter.convert($0, to: format) }
+            let opened = urls.filter { $0.startAccessingSecurityScopedResource() }
+            defer { opened.forEach { $0.stopAccessingSecurityScopedResource() } }
+            return try work()
         }.value
     }
 

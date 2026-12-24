@@ -175,8 +175,14 @@ extension Defaults.Keys {
     // MARK: Claude Code
     static let claudeIntegration = Key<Bool>("claudeIntegration", default: true)
     static let claudeSounds = Key<Bool>("claudeSounds", default: true)
+    static let claudeApprovals = Key<Bool>("claudeApprovals", default: true)
     static let claudeHookToken = Key<String>("claudeHookToken", default: "")
     
+    // MARK: Tools
+    static let clipboardHistory = Key<Bool>("clipboardHistory", default: false)
+    static let pomodoroFocusMinutes = Key<Int>("pomodoroFocusMinutes", default: 25)
+    static let pomodoroBreakMinutes = Key<Int>("pomodoroBreakMinutes", default: 5)
+
     // MARK: Calendar
     static let calendarSelectionState = Key<CalendarSelectionState>("calendarSelectionState", default: .all)
     static let hideAllDayEvents = Key<Bool>("hideAllDayEvents", default: false)

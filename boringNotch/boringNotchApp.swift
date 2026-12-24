@@ -57,6 +57,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @ObservedObject var coordinator = BoringViewCoordinator.shared
     var quickShareService = QuickShareService.shared
     private var claudeIntegrationCancellable: AnyCancellable?
+    private var clipboardHistoryCancellable: AnyCancellable?
     var whatsNewWindow: NSWindow?
     var timer: Timer?
     var closeNotchTask: Task<Void, Never>?
@@ -280,6 +281,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        clipboardHistoryCancellable = Defaults.publisher(.clipboardHistory)
+            .receive(on: DispatchQueue.main)
+            .sink { change in
+                if change.newValue { ClipboardHistory.shared.start() } else { ClipboardHistory.shared.stop() }
+            }
         claudeIntegrationCancellable = Defaults.publisher(.claudeIntegration)
             .receive(on: RunLoop.main)
             .sink { change in

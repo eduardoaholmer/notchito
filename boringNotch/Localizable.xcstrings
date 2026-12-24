@@ -901,6 +901,26 @@
         }
       }
     },
+    "%lld min break" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min de pausa"
+          }
+        }
+      }
+    },
+    "%lld more waiting" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais %lld esperando"
+          }
+        }
+      }
+    },
     "%lld%%" : {
       "localizations" : {
         "ar" : {
@@ -2422,6 +2442,16 @@
         }
       }
     },
+    "Allow or deny requests from the notch" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir ou negar pedidos pelo notch"
+          }
+        }
+      }
+    },
     "Allow saving converted files in this folder. You only need to do this once per folder." : {
       "localizations" : {
         "pt-BR" : {
@@ -2628,6 +2658,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "总是显示标签页"
+          }
+        }
+      }
+    },
+    "Answer in the terminal" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responder no terminal"
           }
         }
       }
@@ -3748,6 +3788,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Um fork do Boring Notch, do TheBoredTeam"
+          }
+        }
+      }
+    },
+    "Break" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa"
+          }
+        }
+      }
+    },
+    "Break is over" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fim da pausa"
           }
         }
       }
@@ -5095,6 +5155,16 @@
         }
       }
     },
+    "Clear" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpar"
+          }
+        }
+      }
+    },
     "Clear slot" : {
       "localizations" : {
         "ar" : {
@@ -5191,6 +5261,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Clear slot"
+          }
+        }
+      }
+    },
+    "Click to copy again" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique para copiar de novo"
+          }
+        }
+      }
+    },
+    "Clipboard" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiados"
           }
         }
       }
@@ -5795,6 +5885,26 @@
         }
       }
     },
+    "Compress" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprimir"
+          }
+        }
+      }
+    },
+    "compressed" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "comprimido"
+          }
+        }
+      }
+    },
     "Continue" : {
       "localizations" : {
         "ar" : {
@@ -5905,6 +6015,16 @@
         }
       }
     },
+    "Copy a text or image and it shows up here." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copie um texto ou imagem e aparece aqui."
+          }
+        }
+      }
+    },
     "Copy hook configuration" : {
       "localizations" : {
         "pt-BR" : {
@@ -6011,6 +6131,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Copy items on drag"
+          }
+        }
+      }
+    },
+    "Copy text" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar texto"
+          }
+        }
+      }
+    },
+    "Copy the text in this image" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar o texto desta imagem"
           }
         }
       }
@@ -6915,6 +7055,16 @@
         }
       }
     },
+    "Cut out" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem fundo"
+          }
+        }
+      }
+    },
     "Default" : {
       "localizations" : {
         "ar" : {
@@ -7011,6 +7161,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "默认"
+          }
+        }
+      }
+    },
+    "Deny" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negar"
           }
         }
       }
@@ -7819,12 +7979,62 @@
         }
       }
     },
+    "Drop images here to crop them to %@ by %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solte imagens aqui para cortar em %1$@ por %2$@"
+          }
+        }
+      }
+    },
+    "Drop images here to make them smaller" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solte imagens aqui para diminuir o tamanho"
+          }
+        }
+      }
+    },
+    "Drop images here to remove the background" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solte imagens aqui para remover o fundo"
+          }
+        }
+      }
+    },
     "Drop images or PDFs here to convert them to %@" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solte imagens ou PDFs aqui para converter em %@"
+          }
+        }
+      }
+    },
+    "Drop images or PDFs here to copy the text in them" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solte imagens ou PDFs aqui para copiar o texto deles"
+          }
+        }
+      }
+    },
+    "Drop PDFs and images here together to join them in one PDF" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solte PDFs e imagens juntos aqui para unir num PDF só"
           }
         }
       }
@@ -9505,6 +9715,16 @@
         }
       }
     },
+    "Focus" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foco"
+          }
+        }
+      }
+    },
     "Full screen behavior" : {
       "localizations" : {
         "ar" : {
@@ -10101,6 +10321,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "GitHub"
+          }
+        }
+      }
+    },
+    "Go to the terminal" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ir para o terminal"
           }
         }
       }
@@ -11806,6 +12036,16 @@
         }
       }
     },
+    "Keep the last things you copy" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar o que você copia"
+          }
+        }
+      }
+    },
     "Layout Preview" : {
       "localizations" : {
         "ar" : {
@@ -13416,6 +13656,26 @@
         }
       }
     },
+    "Merge PDF" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juntar PDF"
+          }
+        }
+      }
+    },
+    "merged" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "juntos"
+          }
+        }
+      }
+    },
     "Mic %@" : {
       "localizations" : {
         "ar" : {
@@ -14346,6 +14606,16 @@
         }
       }
     },
+    "no background" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sem fundo"
+          }
+        }
+      }
+    },
     "No Claude Code sessions" : {
       "localizations" : {
         "pt-BR" : {
@@ -14857,6 +15127,16 @@
         }
       }
     },
+    "No text found" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum texto"
+          }
+        }
+      }
+    },
     "Not Now" : {
       "localizations" : {
         "ar" : {
@@ -15357,12 +15637,32 @@
         }
       }
     },
+    "Nothing copied yet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada copiado ainda"
+          }
+        }
+      }
+    },
     "Off" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desligado"
+          }
+        }
+      }
+    },
+    "Only in memory, until Notchito quits. Password managers are skipped." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só na memória, até o Notchito fechar. Ignora gerenciadores de senha."
           }
         }
       }
@@ -15963,6 +16263,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Option key behaviour"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar"
           }
         }
       }
@@ -17187,6 +17497,16 @@
         }
       }
     },
+    "Remove" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover"
+          }
+        }
+      }
+    },
     "Remove from shelf after dragging" : {
       "localizations" : {
         "ar" : {
@@ -17888,6 +18208,16 @@
         }
       }
     },
+    "Resume" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        }
+      }
+    },
     "Running" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -18289,12 +18619,12 @@
         }
       }
     },
-    "Session names and status stay on this Mac and are not saved. The notch never approves anything for you." : {
+    "Sessions and requests stay on this Mac and are not saved. Nothing is allowed without your click; after a minute the question goes to the terminal." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os nomes e o status das sessões ficam neste Mac e não são salvos. O notch nunca aprova nada por você."
+            "value" : "Sessões e pedidos ficam neste Mac e não são salvos. Nada é permitido sem o seu clique; depois de um minuto a pergunta vai para o terminal."
           }
         }
       }
@@ -20119,6 +20449,16 @@
         }
       }
     },
+    "Skip break" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pular pausa"
+          }
+        }
+      }
+    },
     "Slider color" : {
       "localizations" : {
         "ar" : {
@@ -20719,12 +21059,32 @@
         }
       }
     },
+    "Start" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Começar"
+          }
+        }
+      }
+    },
     "Status" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Status"
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar"
           }
         }
       }
@@ -21131,6 +21491,16 @@
         }
       }
     },
+    "Time for a break" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora da pausa"
+          }
+        }
+      }
+    },
     "Time to Full Charge: %lld min" : {
       "localizations" : {
         "ar" : {
@@ -21227,6 +21597,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "充电时间：%lld 分钟"
+          }
+        }
+      }
+    },
+    "Timer" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timer"
           }
         }
       }
@@ -21527,6 +21907,36 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "触发 Sneak Peek："
+          }
+        }
+      }
+    },
+    "Too long to show here in full" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Longo demais para mostrar inteiro aqui"
+          }
+        }
+      }
+    },
+    "Turn off" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desativar"
+          }
+        }
+      }
+    },
+    "Turn on" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativar"
           }
         }
       }

@@ -4,7 +4,7 @@
 
 <h1 align="center">Notchito</h1>
 
-<p align="center">Turns the MacBook notch into a file converter, a Claude Code monitor and a media hub.</p>
+<p align="center">Turns the MacBook notch into a file toolbox, a Claude Code companion, a study timer and a media hub.</p>
 
 > [!IMPORTANT]
 > **Notchito is a fork of [Boring Notch](https://github.com/TheBoredTeam/boring.notch) by [TheBoredTeam](https://github.com/TheBoredTeam).**
@@ -17,13 +17,19 @@ Changes since December 2026, on top of upstream commit [`b7611bb`](https://githu
 
 - **File conversion by drag and drop.** Drop files on a format in the notch and the result is saved beside the original, without overwriting anything.
   - Images (PNG, JPG, HEIC, WEBP, AVIF, TIFF, GIF, BMP, PSD and more) to PNG, JPG, HEIC, WEBP, TIFF, GIF, BMP or PDF.
-  - PDF pages to any of those image formats, or the PDF's text to TXT.
-- **Claude Code status.** The closed notch shows when a session is working, needs your approval or has finished, with optional sounds.
+  - PDF pages to any of those image formats, or the text of a PDF or image to TXT.
+- **File tools.** Compress an image, crop it to 1080×1350 or 1080×1920, remove its background, join PDFs and images in one PDF, or copy the text in a picture or scanned PDF. Everything runs on the Mac.
+- **Claude Code status.** The closed notch shows when a session is working, needs your approval or has finished, with optional sounds. Click the notice to go to the terminal.
+- **Approve from the notch.** A permission request shows the whole command, with buttons to allow it, deny it or answer in the terminal.
+- **Study timer.** Focus and break countdown in the closed notch.
+- **Clipboard history.** Off by default, kept in memory only, and skips password managers.
 - **Its own identity.** New name, icon and bundle identifier. The upstream automatic updater is turned off.
 
 ### How the Claude Code integration works
 
-[Claude Code hooks](https://code.claude.com/docs/en/hooks) send events to a small HTTP listener inside the app. It accepts connections only from this Mac (`127.0.0.1`) and requires a random token created on first launch. It only displays status and never approves anything for you.
+[Claude Code hooks](https://code.claude.com/docs/en/hooks) send events to a small HTTP listener inside the app. It accepts connections only from this Mac (`127.0.0.1`) and requires a random token created on first launch.
+
+For a permission request, the hook waits up to a minute for a click in the notch. Without one, or if the app is closed, Claude Code asks in the terminal as usual. Requests too long to be shown in full can't be allowed from the notch, and hidden characters are made visible.
 
 To connect it, open **Settings > Claude**, copy the hook configuration and merge it into `~/.claude/settings.json`. That configuration contains your token, so do not publish it.
 
@@ -31,7 +37,9 @@ To connect it, open **Settings > Claude**, copy the hook configuration and merge
 
 - Animated images convert as a single frame.
 - WEBP and PDF results do not keep photo metadata such as date and camera.
-- Scanned PDFs have no text to extract, and password-protected PDFs are not supported.
+- Password-protected PDFs are not supported.
+- The clipboard history can't recognize a password copied from a web page.
+- Going to the terminal brings the app to the front, not the exact window or tab.
 
 ## Building
 
