@@ -1,0 +1,70 @@
+<p align="center">
+  <img src="boringNotch/Assets.xcassets/AppIcon.appiconset/notchito-256.png" alt="Ícone do Notchito" width="128">
+</p>
+
+<h1 align="center">Notchito</h1>
+
+<p align="center">Transforma o notch do MacBook em caixa de ferramentas para arquivos, companheiro do Claude Code, timer de estudo e central de mídia.</p>
+
+<p align="center"><a href="README.md">English</a> · <b>Português</b></p>
+
+> [!IMPORTANT]
+> **O Notchito é um fork do [Boring Notch](https://github.com/TheBoredTeam/boring.notch), do [TheBoredTeam](https://github.com/TheBoredTeam).**
+> A maior parte do app é trabalho deles, incluindo o próprio notch, os controles de mídia, o calendário, o espelho, os HUDs e a prateleira de arquivos.
+> Este é um projeto pessoal e independente, sem vínculo com eles nem endosso deles.
+
+## O que este fork acrescenta
+
+Mudanças feitas desde dezembro de 2026, a partir do commit [`b7611bb`](https://github.com/TheBoredTeam/boring.notch/commit/b7611bb) do projeto original:
+
+- **Conversão de arquivos ao arrastar e soltar.** Solte arquivos em um formato no notch e o resultado é salvo ao lado do original, sem sobrescrever nada.
+  - Imagens (PNG, JPG, HEIC, WEBP, AVIF, TIFF, GIF, BMP, PSD e outras) para PNG, JPG, HEIC, WEBP, TIFF, GIF, BMP ou PDF.
+  - Páginas de PDF para qualquer um desses formatos de imagem, ou o texto de um PDF ou de uma imagem para TXT.
+- **Ferramentas de arquivo.** Comprima uma imagem, corte em 1080×1350 ou 1080×1920, remova o fundo, junte PDFs e imagens em um só PDF ou copie o texto de uma foto ou de um PDF escaneado. Tudo roda no Mac.
+- **Status do Claude Code.** O notch fechado mostra quando uma sessão está trabalhando, precisa da sua aprovação ou terminou, com sons opcionais. Clique no aviso para ir ao terminal.
+- **Aprovação pelo notch.** O pedido de permissão mostra o comando inteiro, com botões para permitir, negar ou responder no terminal.
+- **Timer de estudo.** Contagem regressiva de foco e pausa no notch fechado.
+- **Histórico de copiados.** Vem desativado, fica só na memória e ignora gerenciadores de senha.
+- **Identidade própria.** Nome, ícone e identificador do app novos. O atualizador automático do projeto original está desativado.
+
+### Como funciona a integração com o Claude Code
+
+Os [hooks do Claude Code](https://code.claude.com/docs/en/hooks) enviam eventos para um pequeno servidor HTTP dentro do app. Ele só aceita conexões deste Mac (`127.0.0.1`) e exige um token aleatório, criado na primeira abertura.
+
+Em um pedido de permissão, o hook espera até um minuto por um clique no notch. Sem clique, ou com o app fechado, o Claude Code pergunta no terminal, como sempre. Pedidos longos demais para aparecer inteiros não podem ser permitidos pelo notch, e caracteres ocultos ficam visíveis.
+
+Para conectar, abra **Ajustes > Claude**, copie a configuração dos hooks e junte com o seu `~/.claude/settings.json`. Essa configuração contém o seu token, então não a publique.
+
+## Limitações conhecidas
+
+- Imagens animadas são convertidas em um único quadro.
+- Os resultados em WEBP e PDF não mantêm metadados da foto, como data e câmera.
+- PDFs protegidos por senha não são aceitos.
+- O histórico de copiados não reconhece uma senha copiada de uma página da web.
+- Ir para o terminal traz o app para a frente, não a janela ou aba exata.
+
+## Como compilar
+
+Requer macOS 14 ou posterior para rodar e uma versão recente do Xcode para compilar.
+
+1. Clone este repositório.
+2. Abra `boringNotch.xcodeproj` e rode o scheme `boringNotch`.
+
+O projeto e as pastas do código mantêm os nomes originais para que as mudanças do projeto original ainda possam ser incorporadas.
+
+Sem um certificado de desenvolvedor da Apple, um build Release só abre com o Hardened Runtime desativado:
+
+```bash
+xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -configuration Release \
+  CODE_SIGN_IDENTITY=- ENABLE_HARDENED_RUNTIME=NO build
+```
+
+## Créditos e licença
+
+- O [Boring Notch](https://github.com/TheBoredTeam/boring.notch), do TheBoredTeam e de quem contribuiu com ele, é a base deste app.
+- O [MediaRemoteAdapter](https://github.com/ungive/mediaremote-adapter) e o [NotchDrop](https://github.com/Lakr233/NotchDrop) são usados pelo projeto original.
+- A [libwebp](https://chromium.googlesource.com/webm/libwebp), do Google, grava os arquivos WEBP.
+
+Veja os avisos completos em [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+
+Assim como o original, o Notchito é distribuído sob a [GNU General Public License v3.0](LICENSE).

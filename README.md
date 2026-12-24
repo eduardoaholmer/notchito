@@ -6,6 +6,8 @@
 
 <p align="center">Turns the MacBook notch into a file toolbox, a Claude Code companion, a study timer and a media hub.</p>
 
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
+
 > [!IMPORTANT]
 > **Notchito is a fork of [Boring Notch](https://github.com/TheBoredTeam/boring.notch) by [TheBoredTeam](https://github.com/TheBoredTeam).**
 > Most of the app is their work, including the notch itself, media controls, calendar, mirror, HUDs and file shelf.
