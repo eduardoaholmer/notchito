@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import AppKit
 import Combine
 
 private let _shelfTypeAnchor: Bool = {
@@ -77,8 +78,19 @@ final class ShelfSelectionModel: ObservableObject {
 
     @Published private(set) var isDragging: Bool = false
 
+    private var dragChangeCount: Int?
+    /// Keeps the view alive until its drag ends, since the notch usually closes before that.
+    var dragSource: NSView?
+
+    /// Whether what is being dragged right now came from the shelf. Every drag changes the drag
+    /// pasteboard, so an old one can't be mistaken for it even if its end was never reported.
+    var isDraggingOwnItems: Bool {
+        isDragging && NSPasteboard(name: .drag).changeCount == dragChangeCount
+    }
+
     func beginDrag() {
         isDragging = true
+        dragChangeCount = NSPasteboard(name: .drag).changeCount
     }
 
     func endDrag() {

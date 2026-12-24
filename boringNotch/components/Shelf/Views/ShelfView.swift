@@ -34,7 +34,7 @@ struct ShelfView: View {
     }
     
     private func handleDrop(providers: [NSItemProvider]) -> Bool {
-        guard !selection.isDragging else { return false }
+        guard !selection.isDraggingOwnItems else { return false }
         vm.dropEvent = true
         ShelfStateViewModel.shared.load(providers)
         return true

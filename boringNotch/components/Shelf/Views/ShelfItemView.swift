@@ -288,6 +288,7 @@ private struct DraggableClickHandler<Content: View>: NSViewRepresentable {
 
             guard !draggingItems.isEmpty else { return }
 
+            ShelfSelectionModel.shared.dragSource = self
             beginDraggingSession(with: draggingItems, event: event, source: self)
         }
         
@@ -347,6 +348,7 @@ private struct DraggableClickHandler<Content: View>: NSViewRepresentable {
         
         func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: NSPoint, operation: NSDragOperation) {
             ShelfSelectionModel.shared.endDrag()
+            defer { ShelfSelectionModel.shared.dragSource = nil }
 
             // Stop accessing security-scoped resources after drag completes
             for url in draggedURLs {
