@@ -7,6 +7,8 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Notchito changes the volume of each app. Nothing is saved or sent.</string>
 	<key>SUEnableAutomaticChecks</key>
 	<false/>
 	<key>SUEnableDownloaderService</key>

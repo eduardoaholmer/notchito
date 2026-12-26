@@ -26,6 +26,7 @@ Mudanças feitas desde dezembro de 2026, a partir do commit [`b7611bb`](https://
 - **Timer de estudo.** Contagem regressiva de foco e pausa no notch fechado.
 - **Manter acordado.** Impede o Mac de entrar em repouso sozinho por um tempo definido ou até você desligar, com ou sem a tela ligada. Fechar a tampa ainda coloca o Mac em repouso.
 - **Monitor do sistema.** Uma aba com processador, memória, rede e bateria. Só faz leituras enquanto está aberta.
+- **Um volume para cada app.** Abaixe ou silencie um app sem mexer nos outros. Precisa do macOS 14.4 e da permissão de Gravação de Áudio do Sistema, que é como o macOS permite isso. Nada é salvo nem enviado.
 - **Histórico de copiados.** Vem desativado, fica só na memória e ignora gerenciadores de senha.
 - **Identidade própria.** Nome, ícone e identificador do app novos. O atualizador automático do projeto original está desativado.
 
@@ -43,6 +44,8 @@ Para conectar, abra **Ajustes > Claude**, copie a configuração dos hooks e jun
 - Os resultados em WEBP e PDF não mantêm metadados da foto, como data e câmera.
 - PDFs protegidos por senha não são aceitos.
 - O histórico de copiados não reconhece uma senha copiada de uma página da web.
+- O volume do Zoom, do Teams, do Discord e de apps de produção musical não pode ser mudado, para não atrapalhar o compartilhamento de tela e o tempo do áudio neles.
+- Dois apps mudando o volume do mesmo app, como o Notchito e o Vorssaint, fazem o som dele tocar duas vezes.
 - Ir para o terminal traz o app para a frente, não a janela ou aba exata.
 
 ## Como compilar
@@ -66,6 +69,7 @@ xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -configuration Rel
 - O [Boring Notch](https://github.com/TheBoredTeam/boring.notch), do TheBoredTeam e de quem contribuiu com ele, é a base deste app.
 - O [MediaRemoteAdapter](https://github.com/ungive/mediaremote-adapter) e o [NotchDrop](https://github.com/Lakr233/NotchDrop) são usados pelo projeto original.
 - A [libwebp](https://chromium.googlesource.com/webm/libwebp), do Google, grava os arquivos WEBP.
+- O [Vorssaint](https://github.com/vorssaint/vorssaint-utils), sob a GPL-3.0-or-later, é a origem de parte do código de áudio do volume por app. O Notchito não tem vínculo com ele.
 
 Veja os avisos completos em [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
 

@@ -26,6 +26,7 @@ Changes since December 2026, on top of upstream commit [`b7611bb`](https://githu
 - **Study timer.** Focus and break countdown in the closed notch.
 - **Keep awake.** Stops the Mac from sleeping on its own for a set time or until you turn it off, with or without the screen on. Closing the lid still puts it to sleep.
 - **System monitor.** A tab with processor, memory, network and battery. It only takes readings while it is open.
+- **A volume for each app.** Turn down or mute one app without changing the others. Needs macOS 14.4 and the System Audio Recording permission, which is how macOS lets an app do this. Nothing is saved or sent.
 - **Clipboard history.** Off by default, kept in memory only, and skips password managers.
 - **Its own identity.** New name, icon and bundle identifier. The upstream automatic updater is turned off.
 
@@ -43,6 +44,8 @@ To connect it, open **Settings > Claude**, copy the hook configuration and merge
 - WEBP and PDF results do not keep photo metadata such as date and camera.
 - Password-protected PDFs are not supported.
 - The clipboard history can't recognize a password copied from a web page.
+- The volume of Zoom, Teams, Discord and music production apps can't be changed, so that screen sharing and audio timing keep working in them.
+- Two apps that change the volume of the same app, such as Notchito and Vorssaint, make its sound play twice.
 - Going to the terminal brings the app to the front, not the exact window or tab.
 
 ## Building
@@ -66,6 +69,7 @@ xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -configuration Rel
 - [Boring Notch](https://github.com/TheBoredTeam/boring.notch), by TheBoredTeam and its contributors, is the base of this app.
 - [MediaRemoteAdapter](https://github.com/ungive/mediaremote-adapter) and [NotchDrop](https://github.com/Lakr233/NotchDrop) are used by the original project.
 - [libwebp](https://chromium.googlesource.com/webm/libwebp), by Google, writes WEBP files.
+- [Vorssaint](https://github.com/vorssaint/vorssaint-utils), licensed under GPL-3.0-or-later, is where part of the audio code for the volume of each app comes from. Notchito is not affiliated with it.
 
 See [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES) for the full notices.
 

@@ -286,6 +286,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { change in
                 if change.newValue { ClipboardHistory.shared.start() } else { ClipboardHistory.shared.stop() }
             }
+        if #available(macOS 14.4, *) { AppVolumeMixer.shared.restore() }
         claudeIntegrationCancellable = Defaults.publisher(.claudeIntegration)
             .receive(on: RunLoop.main)
             .sink { change in

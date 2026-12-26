@@ -31,6 +31,7 @@ public enum NotchViews {
     case clipboard
     case timer
     case system
+    case volume
 }
 
 enum SettingsEnum {

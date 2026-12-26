@@ -1041,6 +1041,36 @@
         }
       }
     },
+    "A volume for each app" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um volume para cada app"
+          }
+        }
+      }
+    },
+    "Allow it under System Audio Recording, in Privacy & Security." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita em Gravação de Áudio do Sistema, em Privacidade e Segurança."
+          }
+        }
+      }
+    },
+    "Apps show up here once they use sound." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os apps aparecem aqui quando usam som."
+          }
+        }
+      }
+    },
     "CPU" : {
       "localizations" : {
         "pt-BR" : {
@@ -1071,12 +1101,32 @@
         }
       }
     },
+    "macOS calls this recording the system audio. Notchito only changes the volume: nothing is saved or sent." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS chama isso de gravar o áudio do sistema. O Notchito só muda o volume: nada é salvo nem enviado."
+          }
+        }
+      }
+    },
     "Memory" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Memória"
+          }
+        }
+      }
+    },
+    "Mute" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silenciar"
           }
         }
       }
@@ -1091,12 +1141,42 @@
         }
       }
     },
+    "No app is using sound" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum app está usando som"
+          }
+        }
+      }
+    },
     "No limit" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem limite"
+          }
+        }
+      }
+    },
+    "Not available on this version of macOS" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não disponível nesta versão do macOS"
+          }
+        }
+      }
+    },
+    "Notchito can't change the volume of apps" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito não pode mudar o volume dos apps"
           }
         }
       }
@@ -1121,6 +1201,16 @@
         }
       }
     },
+    "Set it in the app" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste no próprio app"
+          }
+        }
+      }
+    },
     "The screen can turn off" : {
       "localizations" : {
         "pt-BR" : {
@@ -1137,6 +1227,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A tela também fica ligada"
+          }
+        }
+      }
+    },
+    "Unmute" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativar som"
           }
         }
       }

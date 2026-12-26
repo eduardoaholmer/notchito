@@ -392,6 +392,8 @@ struct ContentView: View {
                         PomodoroView()
                     case .system:
                         SystemMonitorView()
+                    case .volume:
+                        if #available(macOS 14.4, *) { AppVolumeView() }
                     }
                 }
                 .transition(

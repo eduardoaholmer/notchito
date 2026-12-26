@@ -18,6 +18,16 @@
         }
       }
     },
+    "NSAudioCaptureUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito muda o volume de cada app. Nada é salvo nem enviado."
+          }
+        }
+      }
+    },
     "NSCalendarsUsageDescription" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
