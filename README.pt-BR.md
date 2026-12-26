@@ -24,6 +24,8 @@ Mudanças feitas desde dezembro de 2026, a partir do commit [`b7611bb`](https://
 - **Status do Claude Code.** O notch fechado mostra quando uma sessão está trabalhando, precisa da sua aprovação ou terminou, com sons opcionais. Clique no aviso para ir ao terminal.
 - **Aprovação pelo notch.** O pedido de permissão mostra o comando inteiro, com botões para permitir, negar ou responder no terminal.
 - **Timer de estudo.** Contagem regressiva de foco e pausa no notch fechado.
+- **Manter acordado.** Impede o Mac de entrar em repouso sozinho por um tempo definido ou até você desligar, com ou sem a tela ligada. Fechar a tampa ainda coloca o Mac em repouso.
+- **Monitor do sistema.** Uma aba com processador, memória, rede e bateria. Só faz leituras enquanto está aberta.
 - **Histórico de copiados.** Vem desativado, fica só na memória e ignora gerenciadores de senha.
 - **Identidade própria.** Nome, ícone e identificador do app novos. O atualizador automático do projeto original está desativado.
 

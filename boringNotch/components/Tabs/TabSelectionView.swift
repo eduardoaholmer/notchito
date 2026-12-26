@@ -20,7 +20,8 @@ let tabs = [
     TabModel(label: "Shelf", icon: "tray.fill", view: .shelf),
     TabModel(label: "Claude", icon: "asterisk", view: .claude),
     TabModel(label: "Clipboard", icon: "doc.on.clipboard", view: .clipboard),
-    TabModel(label: "Timer", icon: "timer", view: .timer)
+    TabModel(label: "Timer", icon: "timer", view: .timer),
+    TabModel(label: "System", icon: "gauge.with.dots.needle.50percent", view: .system)
 ]
 
 struct TabSelectionView: View {

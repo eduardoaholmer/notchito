@@ -202,6 +202,7 @@ extension Defaults.Keys {
     static let clipboardHistory = Key<Bool>("clipboardHistory", default: false)
     static let pomodoroFocusMinutes = Key<Int>("pomodoroFocusMinutes", default: 25)
     static let pomodoroBreakMinutes = Key<Int>("pomodoroBreakMinutes", default: 5)
+    static let keepAwakeDisplay = Key<Bool>("keepAwakeDisplay", default: true)
 
     // MARK: Calendar
     static let calendarSelectionState = Key<CalendarSelectionState>("calendarSelectionState", default: .all)

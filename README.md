@@ -24,6 +24,8 @@ Changes since December 2026, on top of upstream commit [`b7611bb`](https://githu
 - **Claude Code status.** The closed notch shows when a session is working, needs your approval or has finished, with optional sounds. Click the notice to go to the terminal.
 - **Approve from the notch.** A permission request shows the whole command, with buttons to allow it, deny it or answer in the terminal.
 - **Study timer.** Focus and break countdown in the closed notch.
+- **Keep awake.** Stops the Mac from sleeping on its own for a set time or until you turn it off, with or without the screen on. Closing the lid still puts it to sleep.
+- **System monitor.** A tab with processor, memory, network and battery. It only takes readings while it is open.
 - **Clipboard history.** Off by default, kept in memory only, and skips password managers.
 - **Its own identity.** New name, icon and bundle identifier. The upstream automatic updater is turned off.
 

@@ -25,6 +25,7 @@ struct ContentView: View {
     @ObservedObject var volumeManager = VolumeManager.shared
     @ObservedObject var claudeMonitor = ClaudeMonitor.shared
     @ObservedObject var pomodoro = PomodoroTimer.shared
+    @ObservedObject var keepAwake = KeepAwake.shared
     @State private var hoverTask: Task<Void, Never>?
     @State private var isHovering: Bool = false
     @State private var anyDropDebounceTask: Task<Void, Never>?
@@ -80,6 +81,10 @@ struct ContentView: View {
             && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed
         {
             chinWidth += (2 * max(0, vm.effectiveClosedNotchHeight - 12) + 20)
+        } else if !coordinator.expandingView.show && vm.notchState == .closed && !vm.hideOnClosed
+            && !claudeMonitor.isWorking, let session = keepAwake.session
+        {
+            chinWidth += 2 * KeepAwakeActivityView.sideWidth(for: session)
         } else if !coordinator.expandingView.show && vm.notchState == .closed
             && ((!musicManager.isPlaying && musicManager.isPlayerIdle && Defaults[.showNotHumanFace])
                 || claudeMonitor.isWorking)
@@ -315,6 +320,11 @@ struct ContentView: View {
                               .frame(alignment: .center)
                       } else if !coordinator.expandingView.show && vm.notchState == .closed && claudeMonitor.isWorking && !vm.hideOnClosed {
                           claudeActivity(.working)
+                      } else if !coordinator.expandingView.show && vm.notchState == .closed, let session = keepAwake.session, !vm.hideOnClosed {
+                          KeepAwakeActivityView(
+                              session: session,
+                              notchWidth: vm.closedNotchSize.width - cornerRadiusInsets.closed.top,
+                              height: vm.effectiveClosedNotchHeight)
                       } else if !coordinator.expandingView.show && vm.notchState == .closed && (!musicManager.isPlaying && musicManager.isPlayerIdle) && Defaults[.showNotHumanFace] && !vm.hideOnClosed  {
                           BoringFaceAnimation()
                        } else if vm.notchState == .open {
@@ -380,6 +390,8 @@ struct ContentView: View {
                         ClipboardView()
                     case .timer:
                         PomodoroView()
+                    case .system:
+                        SystemMonitorView()
                     }
                 }
                 .transition(
