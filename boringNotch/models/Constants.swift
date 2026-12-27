@@ -204,6 +204,7 @@ extension Defaults.Keys {
     static let pomodoroBreakMinutes = Key<Int>("pomodoroBreakMinutes", default: 5)
     static let keepAwakeDisplay = Key<Bool>("keepAwakeDisplay", default: true)
     static let appVolumes = Key<[String: Double]>("appVolumes", default: [:])
+    static let mutedMicrophones = Key<[String: MicrophoneLevels]>("mutedMicrophones", default: [:])
 
     // MARK: Calendar
     static let calendarSelectionState = Key<CalendarSelectionState>("calendarSelectionState", default: .all)
@@ -234,3 +235,5 @@ extension Defaults.Keys {
 
     static let didClearLegacyURLCacheV1 = Key<Bool>("didClearLegacyURLCache_v1", default: false)
 }
+
+extension MicrophoneLevels: Defaults.Serializable {}

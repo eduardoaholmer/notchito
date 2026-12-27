@@ -10,19 +10,48 @@ import Foundation
 
 enum AudioProperty {
     static let system = AudioObjectID(kAudioObjectSystemObject)
+    /// Marks the devices that Notchito makes to change the volume of an app, so that they are not listed.
+    static let ownDevicePrefix = "notchito.volume."
 
     static func address(
-        _ selector: AudioObjectPropertySelector, scope: AudioObjectPropertyScope = kAudioObjectPropertyScopeGlobal
+        _ selector: AudioObjectPropertySelector, scope: AudioObjectPropertyScope = kAudioObjectPropertyScopeGlobal,
+        element: AudioObjectPropertyElement = kAudioObjectPropertyElementMain
     ) -> AudioObjectPropertyAddress {
-        AudioObjectPropertyAddress(mSelector: selector, mScope: scope, mElement: kAudioObjectPropertyElementMain)
+        AudioObjectPropertyAddress(mSelector: selector, mScope: scope, mElement: element)
     }
 
-    static func read<T>(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector, into value: inout T) -> Bool {
-        var address = address(selector)
+    static func read<T>(
+        _ object: AudioObjectID, _ selector: AudioObjectPropertySelector,
+        scope: AudioObjectPropertyScope = kAudioObjectPropertyScopeGlobal,
+        element: AudioObjectPropertyElement = kAudioObjectPropertyElementMain, into value: inout T
+    ) -> Bool {
+        var address = address(selector, scope: scope, element: element)
         var size = UInt32(MemoryLayout<T>.size)
         return withUnsafeMutablePointer(to: &value) {
             AudioObjectGetPropertyData(object, &address, 0, nil, &size, $0) == noErr
         }
+    }
+
+    @discardableResult
+    static func write<T>(
+        _ object: AudioObjectID, _ selector: AudioObjectPropertySelector,
+        scope: AudioObjectPropertyScope = kAudioObjectPropertyScopeGlobal,
+        element: AudioObjectPropertyElement = kAudioObjectPropertyElementMain, _ value: T
+    ) -> Bool {
+        var address = address(selector, scope: scope, element: element)
+        return withUnsafePointer(to: value) {
+            AudioObjectSetPropertyData(object, &address, 0, nil, UInt32(MemoryLayout<T>.size), $0) == noErr
+        }
+    }
+
+    static func isSettable(
+        _ object: AudioObjectID, _ selector: AudioObjectPropertySelector, scope: AudioObjectPropertyScope,
+        element: AudioObjectPropertyElement = kAudioObjectPropertyElementMain
+    ) -> Bool {
+        var address = address(selector, scope: scope, element: element)
+        var isSettable: DarwinBoolean = false
+        return AudioObjectHasProperty(object, &address)
+            && AudioObjectIsPropertySettable(object, &address, &isSettable) == noErr && isSettable.boolValue
     }
 
     static func objects(

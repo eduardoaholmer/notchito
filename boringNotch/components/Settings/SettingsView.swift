@@ -1739,6 +1739,11 @@ struct Shortcuts: View {
             Section {
                 KeyboardShortcuts.Recorder("Toggle Notch Open:", name: .toggleNotchOpen)
             }
+            Section {
+                KeyboardShortcuts.Recorder("Mute Microphone:", name: .muteMicrophone)
+            } header: {
+                Text("Sound")
+            }
         }
         .accentColor(.effectiveAccent)
         .navigationTitle("Shortcuts")

@@ -27,6 +27,7 @@ Changes since December 2026, on top of upstream commit [`b7611bb`](https://githu
 - **Keep awake.** Stops the Mac from sleeping on its own for a set time or until you turn it off, with or without the screen on. Closing the lid still puts it to sleep.
 - **System monitor.** A tab with processor, memory, network and battery. It only takes readings while it is open.
 - **A volume for each app.** Turn down or mute one app without changing the others. Needs macOS 14.4 and the System Audio Recording permission, which is how macOS lets an app do this. Nothing is saved or sent.
+- **Microphone and sound output.** Mute every microphone from the notch or with a shortcut you choose, and pick where the sound plays. The closed notch shows when the microphone is muted, and warns you if the one in use can't be, such as an iPhone.
 - **Clipboard history.** Off by default, kept in memory only, and skips password managers.
 - **Its own identity.** New name, icon and bundle identifier. The upstream automatic updater is turned off.
 
@@ -45,6 +46,7 @@ To connect it, open **Settings > Claude**, copy the hook configuration and merge
 - Password-protected PDFs are not supported.
 - The clipboard history can't recognize a password copied from a web page.
 - The volume of Zoom, Teams, Discord and music production apps can't be changed, so that screen sharing and audio timing keep working in them.
+- Muting works on the controls of the microphone. Siri and some call apps can work around them, so check in the call that you are muted.
 - Two apps that change the volume of the same app, such as Notchito and Vorssaint, make its sound play twice.
 - Going to the terminal brings the app to the front, not the exact window or tab.
 

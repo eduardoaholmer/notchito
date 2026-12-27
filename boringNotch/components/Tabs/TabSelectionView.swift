@@ -21,14 +21,9 @@ let tabs = [
     TabModel(label: "Claude", icon: "asterisk", view: .claude),
     TabModel(label: "Clipboard", icon: "doc.on.clipboard", view: .clipboard),
     TabModel(label: "Timer", icon: "timer", view: .timer),
-    TabModel(label: "System", icon: "gauge.with.dots.needle.50percent", view: .system)
-] + volumeTab
-
-/// Changing the volume of one app needs macOS 14.4.
-private var volumeTab: [TabModel] {
-    guard #available(macOS 14.4, *) else { return [] }
-    return [TabModel(label: "Volume", icon: "slider.vertical.3", view: .volume)]
-}
+    TabModel(label: "System", icon: "gauge.with.dots.needle.50percent", view: .system),
+    TabModel(label: "Sound", icon: "slider.vertical.3", view: .sound)
+]
 
 struct TabSelectionView: View {
     @ObservedObject var coordinator = BoringViewCoordinator.shared

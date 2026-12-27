@@ -2,7 +2,7 @@
 //  AppVolumeView.swift
 //  boringNotch
 //
-//  The volume tab: one slider for each open app that uses sound.
+//  One slider for each open app that uses sound, in the sound tab.
 //
 
 import AppKit
@@ -41,7 +41,7 @@ struct AppVolumeView: View {
 
     private var sliders: some View {
         ScrollView(.horizontal) {
-            LazyHGrid(rows: Array(repeating: GridItem(.fixed(39), spacing: 6), count: 3), spacing: 8) {
+            LazyHGrid(rows: Array(repeating: GridItem(.fixed(42), spacing: 6), count: 2), spacing: 8) {
                 ForEach(mixer.apps) { app in
                     AppVolumeRow(app: app, volume: mixer.volume(of: app)) {
                         mixer.setVolume($0, for: app)
@@ -56,7 +56,7 @@ struct AppVolumeView: View {
     }
 
     private func message(_ title: Text, _ detail: Text, @ViewBuilder button: () -> some View = { EmptyView() }) -> some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 4) {
             title.font(.system(.title3, design: .rounded).weight(.medium)).foregroundStyle(.white)
             detail.font(.caption).foregroundStyle(.gray).multilineTextAlignment(.center)
             button().padding(.top, 4)

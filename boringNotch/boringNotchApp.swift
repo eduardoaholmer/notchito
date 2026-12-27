@@ -83,6 +83,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             DistributedNotificationCenter.default().removeObserver(observer)
             screenUnlockedObserver = nil
         }
+        MicrophoneMute.shared.restoreBeforeQuitting()
         MusicManager.shared.destroy()
         cleanupDragDetectors()
         cleanupWindows()
@@ -287,6 +288,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 if change.newValue { ClipboardHistory.shared.start() } else { ClipboardHistory.shared.stop() }
             }
         if #available(macOS 14.4, *) { AppVolumeMixer.shared.restore() }
+        MicrophoneMute.shared.restoreAfterCrash()
         claudeIntegrationCancellable = Defaults.publisher(.claudeIntegration)
             .receive(on: RunLoop.main)
             .sink { change in
@@ -377,6 +379,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                     duration: 3.0
                 )
             }
+        }
+
+        KeyboardShortcuts.onKeyDown(for: .muteMicrophone) {
+            Task { @MainActor in MicrophoneMute.shared.toggle() }
         }
 
         KeyboardShortcuts.onKeyDown(for: .toggleNotchOpen) { [weak self] in

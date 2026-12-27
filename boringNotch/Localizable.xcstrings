@@ -101,6 +101,16 @@
         }
       }
     },
+    "%@ can't be muted" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não pode ser silenciado"
+          }
+        }
+      }
+    },
     "%@ left" : {
       "localizations" : {
         "pt-BR" : {
@@ -1121,12 +1131,42 @@
         }
       }
     },
+    "Microphone muted" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Microfone mudo"
+          }
+        }
+      }
+    },
     "Mute" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Silenciar"
+          }
+        }
+      }
+    },
+    "Mute microphone" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silenciar microfone"
+          }
+        }
+      }
+    },
+    "Mute Microphone:" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silenciar microfone:"
           }
         }
       }
@@ -1157,6 +1197,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem limite"
+          }
+        }
+      }
+    },
+    "No microphone to mute" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum microfone para silenciar"
           }
         }
       }
@@ -1201,12 +1251,32 @@
         }
       }
     },
+    "Play sound here" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocar o som aqui"
+          }
+        }
+      }
+    },
     "Set it in the app" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajuste no próprio app"
+          }
+        }
+      }
+    },
+    "Sound" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Som"
           }
         }
       }
@@ -1227,6 +1297,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A tela também fica ligada"
+          }
+        }
+      }
+    },
+    "The volume of each app needs macOS 14.4." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O volume por app precisa do macOS 14.4."
+          }
+        }
+      }
+    },
+    "This microphone can't be muted" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este microfone não pode ser silenciado"
           }
         }
       }

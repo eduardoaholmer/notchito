@@ -26,6 +26,7 @@ struct ContentView: View {
     @ObservedObject var claudeMonitor = ClaudeMonitor.shared
     @ObservedObject var pomodoro = PomodoroTimer.shared
     @ObservedObject var keepAwake = KeepAwake.shared
+    @ObservedObject var microphone = MicrophoneMute.shared
     @State private var hoverTask: Task<Void, Never>?
     @State private var isHovering: Bool = false
     @State private var anyDropDebounceTask: Task<Void, Never>?
@@ -76,6 +77,8 @@ struct ContentView: View {
             && (pomodoro.clock != nil || pomodoro.justEnded != nil)
         {
             chinWidth += 2 * (pomodoro.justEnded == nil ? PomodoroActivityView.sideWidth : PomodoroActivityView.noticeWidth)
+        } else if !coordinator.expandingView.show && vm.notchState == .closed && !vm.hideOnClosed && microphone.notice != nil {
+            chinWidth += 2 * MicrophoneActivityView.sideWidth
         } else if (!coordinator.expandingView.show || coordinator.expandingView.type == .music)
             && vm.notchState == .closed && (musicManager.isPlaying || !musicManager.isPlayerIdle)
             && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed
@@ -315,6 +318,12 @@ struct ContentView: View {
                               isClaudeWorking: claudeMonitor.isWorking,
                               notchWidth: vm.closedNotchSize.width - cornerRadiusInsets.closed.top,
                               height: vm.effectiveClosedNotchHeight)
+                      } else if !coordinator.expandingView.show && vm.notchState == .closed && !vm.hideOnClosed, let microphoneNotice = microphone.notice {
+                          MicrophoneActivityView(
+                              state: microphoneNotice,
+                              isClaudeWorking: claudeMonitor.isWorking, isKeptAwake: keepAwake.session != nil,
+                              notchWidth: vm.closedNotchSize.width - cornerRadiusInsets.closed.top,
+                              height: vm.effectiveClosedNotchHeight)
                       } else if (!coordinator.expandingView.show || coordinator.expandingView.type == .music) && vm.notchState == .closed && (musicManager.isPlaying || !musicManager.isPlayerIdle) && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed {
                           MusicLiveActivity()
                               .frame(alignment: .center)
@@ -392,8 +401,8 @@ struct ContentView: View {
                         PomodoroView()
                     case .system:
                         SystemMonitorView()
-                    case .volume:
-                        if #available(macOS 14.4, *) { AppVolumeView() }
+                    case .sound:
+                        SoundView()
                     }
                 }
                 .transition(

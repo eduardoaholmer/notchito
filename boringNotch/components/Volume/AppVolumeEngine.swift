@@ -71,7 +71,7 @@ final class AppVolumeEngine: @unchecked Sendable {
 
         let aggregate: [String: Any] = [
             kAudioAggregateDeviceNameKey: "Notchito Volume",
-            kAudioAggregateDeviceUIDKey: UUID().uuidString,
+            kAudioAggregateDeviceUIDKey: AudioProperty.ownDevicePrefix + UUID().uuidString,
             kAudioAggregateDeviceIsPrivateKey: true,
             kAudioAggregateDeviceMainSubDeviceKey: deviceUID,
             kAudioAggregateDeviceSubDeviceListKey: [[kAudioSubDeviceUIDKey: deviceUID]],
