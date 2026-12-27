@@ -2,7 +2,7 @@
 //  SystemMonitorView.swift
 //  boringNotch
 //
-//  The system tab: processor, memory, network and battery. It only takes readings while it is on screen.
+//  The system tab: processor, memory, network, battery and accessories. It only takes readings while it is on screen.
 //
 
 import IOKit.ps
@@ -15,6 +15,7 @@ struct SystemMonitorView: View {
     @State private var memory: MemoryUsage?
     @State private var network: (received: Double, sent: Double)?
     @State private var batterySecondsLeft: TimeInterval?
+    @State private var accessories: [AccessoryBattery] = []
 
     var body: some View {
         VStack(spacing: 8) {
@@ -39,11 +40,31 @@ struct SystemMonitorView: View {
                         batteryDetail
                     }
                 }
+                if !accessories.isEmpty {
+                    tile("Accessories", icon: "dot.radiowaves.left.and.right") {
+                        VStack(alignment: .leading, spacing: 1) {
+                            // With more than two, the second line counts the rest. The lowest batteries come first.
+                            let shown = accessories.count > 2 ? 1 : 2
+                            ForEach(accessories.prefix(shown)) { accessory($0) }
+                            if accessories.count > shown {
+                                detail(Text("\(accessories.count - shown) more"))
+                            }
+                        }
+                    }
+                    .help(Text(verbatim: accessories.map { "\($0.name): \(Self.percent(Double($0.percent) / 100))" }.joined(separator: "\n")))
+                }
             }
             KeepAwakeRow()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task { await takeReadings() }
+        .task {
+            while !Task.isCancelled {
+                let connected = await AccessoryBattery.connected()
+                if connected != accessories { withAnimation(.smooth) { accessories = connected } }
+                try? await Task.sleep(for: .seconds(10))
+            }
+        }
     }
 
     private func takeReadings() async {
@@ -141,6 +162,18 @@ struct SystemMonitorView: View {
                 .monospacedDigit()
                 .foregroundStyle(.white)
         }
+    }
+
+    private func accessory(_ accessory: AccessoryBattery) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: accessory.icon).font(.caption).foregroundStyle(.gray).frame(width: 18)
+            Text(verbatim: Self.percent(Double(accessory.percent) / 100))
+                .font(.system(.callout, design: .rounded).weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(accessory.percent <= 20 ? .red : .white)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(accessory.name), \(Self.percent(Double(accessory.percent) / 100))"))
     }
 
     private static func percent(_ fraction: Double) -> String {

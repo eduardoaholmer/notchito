@@ -58,6 +58,26 @@ struct BoringHeader: View {
                             }
                             .buttonStyle(PlainButtonStyle())
                         }
+                        if Defaults[.colorPickerInNotch] {
+                            Button {
+                                // The open notch would cover part of the screen.
+                                vm.close()
+                                ScreenColorPicker.shared.pick()
+                            } label: {
+                                Capsule()
+                                    .fill(.black)
+                                    .frame(width: 30, height: 30)
+                                    .overlay {
+                                        Image(systemName: "eyedropper")
+                                            .foregroundColor(.white)
+                                            .padding()
+                                            .imageScale(.medium)
+                                    }
+                            }
+                            .buttonStyle(PlainButtonStyle())
+                            .help(Text("Copy a color from the screen"))
+                            .accessibilityLabel(Text("Copy a color from the screen"))
+                        }
                         if Defaults[.settingsIconInNotch] {
                             Button(action: {
                                 DispatchQueue.main.async {

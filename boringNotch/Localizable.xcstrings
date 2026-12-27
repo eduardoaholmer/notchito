@@ -121,6 +121,16 @@
         }
       }
     },
+    "%lld more" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mais %lld"
+          }
+        }
+      }
+    },
     "(default)" : {
       "localizations" : {
         "pt-BR" : {
@@ -1061,6 +1071,16 @@
         }
       }
     },
+    "Accessories" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acessórios"
+          }
+        }
+      }
+    },
     "Allow it under System Audio Recording, in Privacy & Security." : {
       "localizations" : {
         "pt-BR" : {
@@ -1077,6 +1097,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os apps aparecem aqui quando usam som."
+          }
+        }
+      }
+    },
+    "Copied %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ copiado"
+          }
+        }
+      }
+    },
+    "Copy a color from the screen" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar uma cor da tela"
           }
         }
       }
@@ -1267,6 +1307,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajuste no próprio app"
+          }
+        }
+      }
+    },
+    "Show color picker in notch" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar conta-gotas no notch"
           }
         }
       }

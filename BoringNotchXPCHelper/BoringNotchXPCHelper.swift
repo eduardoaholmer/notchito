@@ -12,6 +12,20 @@ import CoreGraphics
 
 class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
     
+    @objc func bluetoothReport(with reply: @escaping (Data?) -> Void) {
+        DispatchQueue.global(qos: .utility).async {
+            let process = Process(), output = Pipe()
+            process.executableURL = URL(fileURLWithPath: "/usr/sbin/system_profiler")
+            process.arguments = ["SPBluetoothDataType", "-json", "-timeout", "5"]
+            process.standardOutput = output
+            process.standardError = FileHandle.nullDevice
+            guard (try? process.run()) != nil else { return reply(nil) }
+            let data = output.fileHandleForReading.readDataToEndOfFile()
+            process.waitUntilExit()
+            reply(process.terminationStatus == 0 ? data : nil)
+        }
+    }
+
     @objc func isAccessibilityAuthorized(with reply: @escaping (Bool) -> Void) {
         reply(AXIsProcessTrusted())
     }

@@ -227,6 +227,21 @@ final class XPCHelperClient: NSObject {
         }
     }
     
+    nonisolated func bluetoothReport() async -> Data? {
+        do {
+            let service = await MainActor.run {
+                ensureRemoteService()
+            }
+            return try await service.withContinuation { service, continuation in
+                service.bluetoothReport { report in
+                    continuation.resume(returning: report)
+                }
+            }
+        } catch {
+            return nil
+        }
+    }
+
     nonisolated func setScreenBrightness(_ value: Float) async -> Bool {
         do {
             let service = await MainActor.run {

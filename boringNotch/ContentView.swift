@@ -27,6 +27,7 @@ struct ContentView: View {
     @ObservedObject var pomodoro = PomodoroTimer.shared
     @ObservedObject var keepAwake = KeepAwake.shared
     @ObservedObject var microphone = MicrophoneMute.shared
+    @ObservedObject var colorPicker = ScreenColorPicker.shared
     @State private var hoverTask: Task<Void, Never>?
     @State private var isHovering: Bool = false
     @State private var anyDropDebounceTask: Task<Void, Never>?
@@ -73,6 +74,8 @@ struct ContentView: View {
             && claudeMonitor.alert != nil && !vm.hideOnClosed
         {
             chinWidth += 2 * ClaudeActivityView.textWidth
+        } else if !coordinator.expandingView.show && vm.notchState == .closed && !vm.hideOnClosed && colorPicker.picked != nil {
+            chinWidth += 2 * PickedColorActivityView.sideWidth
         } else if !coordinator.expandingView.show && vm.notchState == .closed && !vm.hideOnClosed
             && (pomodoro.clock != nil || pomodoro.justEnded != nil)
         {
@@ -312,6 +315,11 @@ struct ContentView: View {
                               .transition(.opacity)
                       } else if !coordinator.expandingView.show && vm.notchState == .closed, let alert = claudeMonitor.alert, !vm.hideOnClosed {
                           claudeActivity(alert)
+                      } else if !coordinator.expandingView.show && vm.notchState == .closed && !vm.hideOnClosed, let picked = colorPicker.picked {
+                          PickedColorActivityView(
+                              picked: picked,
+                              notchWidth: vm.closedNotchSize.width - cornerRadiusInsets.closed.top,
+                              height: vm.effectiveClosedNotchHeight)
                       } else if !coordinator.expandingView.show && vm.notchState == .closed && !vm.hideOnClosed && (pomodoro.clock != nil || pomodoro.justEnded != nil) {
                           PomodoroActivityView(
                               clock: pomodoro.clock, justEnded: pomodoro.justEnded,

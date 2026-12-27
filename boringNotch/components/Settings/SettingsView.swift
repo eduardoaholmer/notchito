@@ -1177,6 +1177,9 @@ struct Appearance: View {
                 Defaults.Toggle(key: .settingsIconInNotch) {
                     Text("Show settings icon in notch")
                 }
+                Defaults.Toggle(key: .colorPickerInNotch) {
+                    Text("Show color picker in notch")
+                }
 
             } header: {
                 Text("General")

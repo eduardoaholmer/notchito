@@ -20,5 +20,7 @@ import Foundation
     func isScreenBrightnessAvailable(with reply: @escaping (Bool) -> Void)
     func currentScreenBrightness(with reply: @escaping (NSNumber?) -> Void)
     func setScreenBrightness(_ value: Float, with reply: @escaping (Bool) -> Void)
+    // Connected Bluetooth devices, as JSON from system_profiler (which the sandbox blocks in the app)
+    func bluetoothReport(with reply: @escaping (Data?) -> Void)
 }
 
