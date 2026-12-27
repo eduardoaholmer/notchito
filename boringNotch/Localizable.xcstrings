@@ -1101,6 +1101,16 @@
         }
       }
     },
+    "Back" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar"
+          }
+        }
+      }
+    },
     "Copied %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -1121,12 +1131,32 @@
         }
       }
     },
+    "Could not read the programs" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler os programas"
+          }
+        }
+      }
+    },
     "CPU" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CPU"
+          }
+        }
+      }
+    },
+    "Force Quit" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forçar"
           }
         }
       }
@@ -1151,12 +1181,32 @@
         }
       }
     },
+    "macOS and what runs in the background" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS e o que roda em segundo plano"
+          }
+        }
+      }
+    },
     "macOS calls this recording the system audio. Notchito only changes the volume: nothing is saved or sent." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O macOS chama isso de gravar o áudio do sistema. O Notchito só muda o volume: nada é salvo nem enviado."
+          }
+        }
+      }
+    },
+    "Measuring…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medindo…"
           }
         }
       }
@@ -1301,6 +1351,36 @@
         }
       }
     },
+    "Quit %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encerrar %@"
+          }
+        }
+      }
+    },
+    "Quitting…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encerrando…"
+          }
+        }
+      }
+    },
+    "See the use of each program" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver o uso de cada programa"
+          }
+        }
+      }
+    },
     "Set it in the app" : {
       "localizations" : {
         "pt-BR" : {
@@ -1377,6 +1457,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ativar som"
+          }
+        }
+      }
+    },
+    "Unsaved changes will be lost" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que não foi salvo será perdido"
           }
         }
       }

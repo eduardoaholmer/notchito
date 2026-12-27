@@ -22,6 +22,10 @@ import Foundation
     func setScreenBrightness(_ value: Float, with reply: @escaping (Bool) -> Void)
     // Connected Bluetooth devices, as JSON from system_profiler (which the sandbox blocks in the app)
     func bluetoothReport(with reply: @escaping (Data?) -> Void)
+    // The processes that can be read, as a property list that matches ProcessReading in the app
+    func processUsage(with reply: @escaping (Data?) -> Void)
+    // Asks an app to quit, or forces it to. The path of the app makes sure that the number was not used again.
+    func quitApp(_ pid: Int32, path: String, force: Bool, with reply: @escaping (Bool) -> Void)
 }
 
 /*

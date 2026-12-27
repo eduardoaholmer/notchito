@@ -227,6 +227,36 @@ final class XPCHelperClient: NSObject {
         }
     }
     
+    nonisolated func quitApp(_ pid: pid_t, path: String, force: Bool) async -> Bool {
+        do {
+            let service = await MainActor.run {
+                ensureRemoteService()
+            }
+            return try await service.withContinuation { service, continuation in
+                service.quitApp(pid, path: path, force: force) { success in
+                    continuation.resume(returning: success)
+                }
+            }
+        } catch {
+            return false
+        }
+    }
+
+    nonisolated func processUsage() async -> Data? {
+        do {
+            let service = await MainActor.run {
+                ensureRemoteService()
+            }
+            return try await service.withContinuation { service, continuation in
+                service.processUsage { usage in
+                    continuation.resume(returning: usage)
+                }
+            }
+        } catch {
+            return nil
+        }
+    }
+
     nonisolated func bluetoothReport() async -> Data? {
         do {
             let service = await MainActor.run {

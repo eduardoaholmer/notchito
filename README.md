@@ -25,7 +25,7 @@ Changes since December 2026, on top of upstream commit [`b7611bb`](https://githu
 - **Approve from the notch.** A permission request shows the whole command, with buttons to allow it, deny it or answer in the terminal.
 - **Study timer.** Focus and break countdown in the closed notch.
 - **Keep awake.** Stops the Mac from sleeping on its own for a set time or until you turn it off, with or without the screen on. Closing the lid still puts it to sleep.
-- **System monitor.** A tab with processor, memory, network and battery, plus the battery of Bluetooth accessories that report it. It only takes readings while it is open.
+- **System monitor.** A tab with processor, memory, network and battery, plus the battery of Bluetooth accessories that report it. Click the processor or the memory to see how much each program uses and to quit one. It only takes readings while it is open.
 - **Color picker.** Pick a color from anywhere on the screen and its HEX code is copied.
 - **A volume for each app.** Turn down or mute one app without changing the others. Needs macOS 14.4 and the System Audio Recording permission, which is how macOS lets an app do this. Nothing is saved or sent.
 - **Microphone and sound output.** Mute every microphone from the notch or with a shortcut you choose, and pick where the sound plays. The closed notch shows when the microphone is muted, and warns you if the one in use can't be, such as an iPhone.

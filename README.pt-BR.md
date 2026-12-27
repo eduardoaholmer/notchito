@@ -25,7 +25,7 @@ Mudanças feitas desde dezembro de 2026, a partir do commit [`b7611bb`](https://
 - **Aprovação pelo notch.** O pedido de permissão mostra o comando inteiro, com botões para permitir, negar ou responder no terminal.
 - **Timer de estudo.** Contagem regressiva de foco e pausa no notch fechado.
 - **Manter acordado.** Impede o Mac de entrar em repouso sozinho por um tempo definido ou até você desligar, com ou sem a tela ligada. Fechar a tampa ainda coloca o Mac em repouso.
-- **Monitor do sistema.** Uma aba com processador, memória, rede e bateria, além da bateria dos acessórios Bluetooth que a informam. Só faz leituras enquanto está aberta.
+- **Monitor do sistema.** Uma aba com processador, memória, rede e bateria, além da bateria dos acessórios Bluetooth que a informam. Clique no processador ou na memória para ver quanto cada programa usa e encerrar algum. Só faz leituras enquanto está aberta.
 - **Conta-gotas.** Pegue uma cor de qualquer lugar da tela e o código HEX dela é copiado.
 - **Um volume para cada app.** Abaixe ou silencie um app sem mexer nos outros. Precisa do macOS 14.4 e da permissão de Gravação de Áudio do Sistema, que é como o macOS permite isso. Nada é salvo nem enviado.
 - **Microfone e saída de som.** Silencie todos os microfones pelo notch ou com um atalho que você escolhe, e defina onde o som toca. O notch fechado mostra quando o microfone está mudo e avisa se o que está em uso não pode ser silenciado, como o de um iPhone.

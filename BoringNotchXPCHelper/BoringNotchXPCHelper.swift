@@ -6,12 +6,52 @@
 //
 
 import Foundation
+import AppKit
 import ApplicationServices
 import IOKit
 import CoreGraphics
 
 class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
     
+    @objc func quitApp(_ pid: Int32, path: String, force: Bool, with reply: @escaping (Bool) -> Void) {
+        guard let app = NSRunningApplication(processIdentifier: pid), app.bundleURL?.path == path else { return reply(false) }
+        reply(force ? app.forceTerminate() : app.terminate())
+    }
+
+    @objc func processUsage(with reply: @escaping (Data?) -> Void) {
+        var pids = [pid_t](repeating: 0, count: Int(max(0, proc_listallpids(nil, 0))) + 64)
+        let count = proc_listallpids(&pids, Int32(pids.count * MemoryLayout<pid_t>.size))
+        var timebase = mach_timebase_info()
+        mach_timebase_info(&timebase)
+
+        var readings: [[String: Any]] = []
+        var path = [CChar](repeating: 0, count: 4 * Int(MAXPATHLEN))
+        for pid in pids.prefix(Int(max(0, count))) where pid > 0 {
+            var info = rusage_info_v4()
+            let result = withUnsafeMutablePointer(to: &info) {
+                $0.withMemoryRebound(to: rusage_info_t?.self, capacity: 1) { proc_pid_rusage(pid, RUSAGE_INFO_V4, $0) }
+            }
+            // Fails for the processes of macOS and of other users.
+            guard result == 0 else { continue }
+            let responsible = Self.responsiblePid?(pid) ?? pid
+            let owner = responsible > 0 ? responsible : pid
+            let hasPath = proc_pidpath(owner, &path, UInt32(path.count)) > 0
+            // Processor time comes in ticks of the chip, not in nanoseconds.
+            let ticks = info.ri_user_time + info.ri_system_time
+            let nanoseconds = ticks.multipliedFullWidth(by: UInt64(timebase.numer))
+            readings.append([
+                "pid": pid, "owner": owner, "ownerPath": hasPath ? String(cString: path) : "",
+                "startedAt": info.ri_proc_start_abstime,
+                "cpuNanoseconds": UInt64(timebase.denom).dividingFullWidth(nanoseconds).quotient,
+                "memory": info.ri_phys_footprint,
+            ])
+        }
+        reply(try? PropertyListSerialization.data(fromPropertyList: readings, format: .binary, options: 0))
+    }
+
+    private static let responsiblePid = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "responsibility_get_pid_responsible_for_pid")
+        .map { unsafeBitCast($0, to: (@convention(c) (pid_t) -> pid_t).self) }
+
     @objc func bluetoothReport(with reply: @escaping (Data?) -> Void) {
         DispatchQueue.global(qos: .utility).async {
             let process = Process(), output = Pipe()

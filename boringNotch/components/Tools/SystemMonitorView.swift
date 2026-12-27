@@ -16,16 +16,41 @@ struct SystemMonitorView: View {
     @State private var network: (received: Double, sent: Double)?
     @State private var batterySecondsLeft: TimeInterval?
     @State private var accessories: [AccessoryBattery] = []
+    /// The list of programs that is open, if any.
+    @State private var programsMetric: ProgramUsage.Metric?
 
     var body: some View {
+        Group {
+            if programsMetric != nil {
+                ProgramsView(metric: $programsMetric)
+            } else {
+                overview
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .task { await takeReadings() }
+        .task {
+            while !Task.isCancelled {
+                let connected = await AccessoryBattery.connected()
+                if connected != accessories { withAnimation(.smooth) { accessories = connected } }
+                try? await Task.sleep(for: .seconds(10))
+            }
+        }
+    }
+
+    private var overview: some View {
         VStack(spacing: 8) {
             HStack(spacing: 8) {
-                tile("CPU", icon: "cpu", fraction: cpuUsage) {
-                    value(cpuUsage.map(Self.percent))
+                programsButton(.cpu) {
+                    tile("CPU", icon: "cpu", fraction: cpuUsage) {
+                        value(cpuUsage.map(Self.percent))
+                    }
                 }
-                tile("Memory", icon: "memorychip", fraction: memory?.fraction) {
-                    value(memory.map { Self.size($0.used) })
-                    if let memory { detail(Text("of \(Self.size(memory.total))")) }
+                programsButton(.memory) {
+                    tile("Memory", icon: "memorychip", fraction: memory?.fraction) {
+                        value(memory.map { Self.size($0.used) })
+                        if let memory { detail(Text("of \(Self.size(memory.total))")) }
+                    }
                 }
                 tile("Network", icon: "network") {
                     VStack(alignment: .leading, spacing: 1) {
@@ -56,15 +81,22 @@ struct SystemMonitorView: View {
             }
             KeepAwakeRow()
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .task { await takeReadings() }
-        .task {
-            while !Task.isCancelled {
-                let connected = await AccessoryBattery.connected()
-                if connected != accessories { withAnimation(.smooth) { accessories = connected } }
-                try? await Task.sleep(for: .seconds(10))
-            }
+    }
+
+    /// A tile that opens the list of programs.
+    private func programsButton(_ metric: ProgramUsage.Metric, @ViewBuilder tile: () -> some View) -> some View {
+        Button { programsMetric = metric } label: {
+            tile()
+                .overlay(alignment: .topTrailing) {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(.gray)
+                        .padding(12)
+                }
+                .contentShape(RoundedRectangle(cornerRadius: 12))
         }
+        .buttonStyle(.plain)
+        .help(Text("See the use of each program"))
     }
 
     private func takeReadings() async {
