@@ -100,11 +100,6 @@ final class AppDelegate: NSObject, NSPopoverDelegate, NSWindowDelegate {
             RecorderGIFWorkspace.sweep()
         }
 
-        // Shape a clean install before any feature can create a listener,
-        // timer or shortcut. The onboarding can replace this set after the
-        // person chooses what they actually want.
-        FeaturePreset.prepareFirstRunAvailability(preserving: configuredFeatureKeys)
-
         // Recover displays before other services read the screen layout. The
         // saved list can outlive an uninstall, so it alone decides whether
         // this launch needs the brightness service for recovery.

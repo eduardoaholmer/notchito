@@ -221,7 +221,8 @@ extension AppFeature {
     }
 
     func isAvailable(in defaults: UserDefaults) -> Bool {
-        defaults.bool(forKey: availabilityKey)
+        // The island is Notchito itself: it is always there.
+        self == .notch || defaults.bool(forKey: availabilityKey)
     }
 
     /// The feature's own enable keys; any one being true means the feature is
@@ -407,23 +408,6 @@ extension AppFeature {
         allCases.filter { $0.group == group }
     }
 
-    /// The Dynamic Island's extensions: everything else in its group. They
-    /// do nothing without the island, so uninstalling it offers to take them
-    /// along.
-    static var dynamicIslandExtensions: [AppFeature] {
-        features(in: .dynamicIsland).filter { $0 != .notch }
-    }
-
-    /// Agents reads local session histories, and the companion changes the
-    /// resting island. Both are separate choices when installing the island.
-    static var dynamicIslandInitialExtensions: [AppFeature] {
-        dynamicIslandExtensions.filter { $0 != .notchAgents }
-    }
-
-    var initialInstallGroup: [AppFeature] {
-        self == .notch ? [self] + Self.dynamicIslandInitialExtensions : [self]
-    }
-
     /// Switches the Features page may offer to uninstall once they turn out
     /// never used. Each one does nothing until its own switch is on, and no
     /// other feature leans on it while it is off. Features that lend a part
@@ -456,40 +440,18 @@ extension AppFeature {
     /// nothing about use. Only one that is on counts.
     private static let savedOnEveryMac: Set<String> = [DefaultsKey.scrollInverterHorizontalEnabled]
 
-    /// Whether a Mac that never chose this feature has it installed. Most
-    /// people updating never saved an availability, so this list IS their
-    /// install: moving a feature out of it uninstalls it for all of them,
-    /// which is why a test pins it. The switch has no default on purpose, so
-    /// every new feature is placed here by decision. New features belong on
-    /// the opt-in side: an update should never grow the panel and Settings on
-    /// its own, and the Features page and release notes are where they get
-    /// installed. A feature split out of an existing one needs a migration
-    /// that copies its parent's availability instead.
+    /// Nothing runs until it is switched on in the Features page. The system
+    /// readings are the exception: they ask for no permission and read only
+    /// while something shows them.
     var installedByDefault: Bool {
         switch self {
-        case .switcher, .dockPreview, .dockClick, .windowMaximizer, .windowLayout, .autoQuit,
-             .scrollInverter, .smoothScroll, .mouseAcceleration, .mouseNavigation, .mouseButtonShortcuts,
-             .middleClick, .mouseClickDebounce, .keyboardDebounce, .textSnippets, .superKey,
-             .quitWindowProtection,
-             .clipboardHistory, .pastePlain, .finderCutPaste, .finderRename, .shelf, .urlCleaner,
-             .mixer, .soundOutputSwitcher, .micMute, .musicBlock,
-             .keepAwake, .brightness, .extraBrightness, .bluetoothSleep,
-             .quickLauncher, .quickToggles, .colorPicker, .screenOCR, .cleaningMode, .mediaTools,
-             .cleaner, .uninstaller, .homebrew, .appUpdates, .screenshot, .cameraPreview, .radialMenu,
-             .scratchpad, .commandBar, .screenRecorder,
-             .notch, .notchNotifications, .notchAccessories,
-             .notchLyrics, .notchQueue, .notchLiveEqualizer, .notchDownloads, .notchAgents, .notchWatch,
-             .monitorCPU, .monitorGPU, .monitorMemory, .monitorNetwork, .monitorDisk, .monitorPower,
-             .connectedDevices:
+        case .notch, .monitorCPU, .monitorGPU, .monitorMemory, .monitorNetwork, .monitorDisk, .monitorPower:
             return true
-        case .focusFollowsMouse, .scrollHorizontal, .scrollZoom, .linearScroll, .scrollSpeed, .diskImageInstaller, .audioPriority,
-             .wallpaper, .killProcess, .portManager, .spacesOrder, .quitApps, .finderNewFile:
+        default:
             return false
         }
     }
 
-    /// Registered defaults keep every feature an update already had and leave
-    /// opt-in features and explicit betas uninstalled.
     static var availabilityDefaults: [String: Any] {
         Dictionary(uniqueKeysWithValues: allCases.map { ($0.availabilityKey, $0.installedByDefault) })
     }

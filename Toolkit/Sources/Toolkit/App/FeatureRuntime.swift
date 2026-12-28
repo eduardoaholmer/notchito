@@ -87,7 +87,7 @@ final class FeatureRuntime: ObservableObject {
 
     func isAvailable(_ feature: AppFeature) -> Bool { feature.isAvailable }
 
-    var availableCount: Int { AppFeature.allCases.filter(\.isAvailable).count }
+    var availableCount: Int { AppFeature.allCases.filter { $0 != .notch && $0.isAvailable }.count }
 
     /// How many features this Mac can end up with. Counting against the whole
     /// catalog instead would leave the hub's install-all button forever one
@@ -95,7 +95,7 @@ final class FeatureRuntime: ObservableObject {
     /// An install that predates the check still counts, so the tally can
     /// never read more installed than installable.
     var installableCount: Int {
-        AppFeature.allCases.filter { $0.isHardwareSupported || $0.isAvailable }.count
+        AppFeature.allCases.filter { $0 != .notch && $0.isHardwareSupported || $0.isAvailable }.count
     }
 
     /// The one gate every install passes, whichever surface asks: the hub
@@ -122,14 +122,8 @@ final class FeatureRuntime: ObservableObject {
     func setAvailable(_ features: [AppFeature], _ available: Bool,
                       enablingFirstInstalls: Bool = true) {
         var changed = false
-        let firstIslandInstall = available && features.contains(.notch)
-            && mayFlip(.notch, to: true)
-            && !UserDefaults.standard.bool(forKey: DefaultsKey.notchInitialExtensionsInstalled)
-        let requested = firstIslandInstall
-            ? features + AppFeature.dynamicIslandInitialExtensions.filter { !features.contains($0) }
-            : features
         let savedValues = savedPreferences()
-        for feature in requested where mayFlip(feature, to: available) {
+        for feature in features where mayFlip(feature, to: available) {
             if available && enablingFirstInstalls {
                 feature.enableOnFirstInstall(in: .standard, savedValues: savedValues)
             }
@@ -140,9 +134,6 @@ final class FeatureRuntime: ObservableObject {
             }
             Self.bindings[feature]?()
             changed = true
-        }
-        if firstIslandInstall && AppFeature.notch.isAvailable {
-            UserDefaults.standard.set(true, forKey: DefaultsKey.notchInitialExtensionsInstalled)
         }
         if changed { finishAvailabilityChange() }
     }
@@ -184,9 +175,6 @@ final class FeatureRuntime: ObservableObject {
         // unavailable one and its service never comes to life.
         for feature in selected where feature.isAvailable {
             Self.bindings[feature]?()
-        }
-        if selected.contains(.notch) && AppFeature.notch.isAvailable {
-            UserDefaults.standard.set(true, forKey: DefaultsKey.notchInitialExtensionsInstalled)
         }
         finishAvailabilityChange()
     }

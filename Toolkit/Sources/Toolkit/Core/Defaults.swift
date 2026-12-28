@@ -868,7 +868,6 @@ enum DefaultsKey {
     static let notchIncludeOtherPlayers = "notchIncludeOtherPlayers"
     static let notchPreferredPlayer = "notchPreferredPlayer"
     static let notchDefaultProfileInitialized = "notchDefaultProfileInitialized" // local migration marker; never backed up
-    static let notchInitialExtensionsInstalled = "notchInitialExtensionsInstalled" // local first-install marker; never backed up
     static let notchAgentsOptInMigrated = "notchAgentsOptInMigrated" // local migration marker; never backed up
     // Travels with the controls so old backups migrate and later choices survive.
     // Fits the island to one Mac's camera housing; never backed up.
@@ -876,7 +875,6 @@ enum DefaultsKey {
     static let notchCameraFitHeight = "notchCameraFitHeight"
     // Glass in place of the closed island's solid black, with its tint and blur.
     static let notchRestingGlass = "notchRestingGlass"
-    static let notchShelf = "notchShelf"
     static let notchQuickPanel = "notchQuickPanel"
     static let notchHidesMenuBarIcon = "notchHidesMenuBarIcon" // the island takes the glyph's place while it is on
     static let notchScratchpad = "notchScratchpad"
@@ -924,8 +922,6 @@ enum DefaultsKey {
     // How the island looks on a display without a camera housing.
     // The capsule's size and place, fitted by hand on such a display.
     static let notchOpenOnHover = "notchOpenOnHover"
-    static let notchShortcutEnabled = "notchShortcutEnabled"
-    static let notchShortcut = "notchShortcut"
     static let notchHideInFullscreen = "notchHideInFullscreen"
     static let notchHoverInFullscreen = "notchHoverInFullscreen"
     static let notchHideUntilHover = "notchHideUntilHover"
@@ -945,7 +941,6 @@ enum DefaultsKey {
     // Legacy backup key. Resting content is now selected explicitly by notchIdleContent.
     // Companion: a small friend who rests in the closed island and is the Command Bar's face.
     // Legacy inverse preference; the explicit visibility switch supersedes it.
-    static let panelControlNotch = "panelControlNotch"
 
     // Radial menu: a wheel of actions on a shortcut.
     static let radialMenuEnabled = "radialMenuEnabled"
@@ -1361,7 +1356,6 @@ enum Defaults {
         DefaultsKey.notchCameraFitWidth: 0.0,
         DefaultsKey.notchCameraFitHeight: 0.0,
         DefaultsKey.notchRestingGlass: false,
-        DefaultsKey.notchShelf: true,
         DefaultsKey.notchQuickPanel: true,
         DefaultsKey.notchHidesMenuBarIcon: false,
         DefaultsKey.notchScratchpad: true,
@@ -1400,10 +1394,8 @@ enum Defaults {
         DefaultsKey.notchWatchEnabled: true,
         DefaultsKey.notchWatchSound: true,
         DefaultsKey.notchWatchCondition: NotchWatchCondition.changes.rawValue,
-        DefaultsKey.notchEnabled: false,
+        DefaultsKey.notchEnabled: true,
         DefaultsKey.notchOpenOnHover: false,
-        DefaultsKey.notchShortcutEnabled: false,
-        DefaultsKey.notchShortcut: GlobalShortcut.notchDefault.storageValue,
         DefaultsKey.notchHideInFullscreen: false,
         DefaultsKey.notchHoverInFullscreen: false,
         DefaultsKey.notchHideUntilHover: false,
@@ -1417,7 +1409,6 @@ enum Defaults {
         DefaultsKey.notchMicrophone: true,
         DefaultsKey.notchBrightness: true,
         DefaultsKey.notchClipboardWindow: true,
-        DefaultsKey.panelControlNotch: true,
         DefaultsKey.radialMenuEnabled: false,
         DefaultsKey.radialMenuShortcut: GlobalShortcut.radialMenuDefault.storageValue,
         DefaultsKey.radialMenuAtPointer: true,
@@ -1867,13 +1858,11 @@ enum Defaults {
         migrateNotchAgentsOptIn(in: defaults)
         migrateLiquidGlassIsland(in: defaults)
         migrateScrollInverterAxes(in: defaults)
-        migrateLinearScrollAvailability(in: defaults)
         migrateWhatsAppDownloadsEnabled(in: defaults)
         migrateBatteryTemperatureVisibility(in: defaults)
         migratePowerPeripheralsVisibility(in: defaults)
         migrateSwitcherPreviewSize(in: defaults)
         migrateSwitcherPreviewExcludedApps(in: defaults)
-        migrateNotchWatchAvailability(in: defaults)
         defaults.register(defaults: registeredDefaults)
         defaults.register(defaults: AppFeature.availabilityDefaults)
         migrateLegacyMenuBarTemperatureMetric(in: defaults)
@@ -2013,25 +2002,6 @@ enum Defaults {
         }
         defaults.set(defaults.bool(forKey: DefaultsKey.scrollInverterEnabled),
                      forKey: DefaultsKey.scrollInverterHorizontalEnabled)
-    }
-
-    /// Watch arrived installed, as one of the island's extensions. Whoever
-    /// left the island out keeps it out: an extension installed on its own
-    /// would bring the Dynamic Island page back to Settings after an update.
-    static func migrateNotchWatchAvailability(in defaults: UserDefaults) {
-        guard defaults.object(forKey: AppFeature.notchWatch.availabilityKey) == nil,
-              defaults.object(forKey: AppFeature.notch.availabilityKey) as? Bool == false
-        else { return }
-        defaults.set(false, forKey: AppFeature.notchWatch.availabilityKey)
-    }
-
-    /// Linear scrolling reached development builds installed, before new
-    /// features became opt-in. Whoever switched it on keeps it installed.
-    static func migrateLinearScrollAvailability(in defaults: UserDefaults) {
-        guard defaults.object(forKey: AppFeature.linearScroll.availabilityKey) == nil,
-              defaults.object(forKey: DefaultsKey.linearScrollEnabled) as? Bool == true
-        else { return }
-        defaults.set(true, forKey: AppFeature.linearScroll.availabilityKey)
     }
 
 
