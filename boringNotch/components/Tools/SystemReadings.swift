@@ -2,7 +2,7 @@
 //  SystemReadings.swift
 //  boringNotch
 //
-//  Raw processor, memory and network counters. All of them can be read from inside the sandbox.
+//  Raw processor, memory and network counters.
 //
 
 import Darwin
@@ -72,7 +72,7 @@ struct MemoryUsage: Equatable, Sendable {
 /// VPN tunnels are left out because their traffic also goes through one of these.
 struct NetworkCounters: Equatable, Sendable {
     struct Adapter: Equatable, Sendable {
-        // The system only gives sandboxed apps the low 32 bits, so these start over every 4 GB.
+        // Only the low 32 bits are kept, as macOS gives no more to some apps, so these start over every 4 GB.
         var received: UInt32
         var sent: UInt32
     }

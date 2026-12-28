@@ -7,7 +7,7 @@
 
 import AppKit
 
-/// One reading of one process. The counters come from the helper, because the sandbox hides other processes.
+/// One reading of one process. The counters come from the helper.
 struct ProcessReading: Decodable, Equatable, Sendable {
     var pid: pid_t
     /// The process that macOS holds responsible for this one, such as Safari for its web pages.

@@ -2,8 +2,8 @@
 //  QuickConvertService.swift
 //  boringNotch
 //
-//  Handles files dropped on a tile in the shelf. The app is sandboxed, so saving next to
-//  the original needs the user to grant access to that folder; this is asked once per folder.
+//  Handles files dropped on a tile in the shelf. When macOS does not
+//  allow saving next to the original, access to that folder is asked for, once per folder.
 //
 
 import AppKit

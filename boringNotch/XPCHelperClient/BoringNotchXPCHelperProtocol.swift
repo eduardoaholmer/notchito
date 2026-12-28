@@ -20,7 +20,7 @@ import Foundation
     func isScreenBrightnessAvailable(with reply: @escaping (Bool) -> Void)
     func currentScreenBrightness(with reply: @escaping (NSNumber?) -> Void)
     func setScreenBrightness(_ value: Float, with reply: @escaping (Bool) -> Void)
-    // Connected Bluetooth devices, as JSON from system_profiler (which the sandbox blocks in the app)
+    // Connected Bluetooth devices, as JSON from system_profiler
     func bluetoothReport(with reply: @escaping (Data?) -> Void)
     // The processes that can be read, as a property list that matches ProcessReading in the app
     func processUsage(with reply: @escaping (Data?) -> Void)

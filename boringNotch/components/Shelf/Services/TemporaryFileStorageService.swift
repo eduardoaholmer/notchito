@@ -17,6 +17,11 @@ enum TempFileType {
 
 class TemporaryFileStorageService {
     static let shared = TemporaryFileStorageService()
+
+    /// A folder of its own, since this deletes files. The temporary folder of the system is shared with
+    /// other apps, and macOS empties it after a few days, while these files stay for as long as the shelf has them.
+    private let directory = (FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+        ?? FileManager.default.temporaryDirectory).appendingPathComponent("boringNotch/Shelf/Files", isDirectory: true)
     
     // MARK: - Public Interface
     
@@ -29,9 +34,7 @@ class TemporaryFileStorageService {
     }
     
     func removeTemporaryFileIfNeeded(at url: URL) {
-        let tempDirectory = URL(fileURLWithPath: NSTemporaryDirectory())
-
-        guard url.path.hasPrefix(tempDirectory.path) else {
+        guard url.resolvingSymlinksInPath().path.hasPrefix(directory.resolvingSymlinksInPath().path + "/") else {
             print("Attempted to remove temporary file outside temp directory: \(url.path)")
             return
         }
@@ -58,7 +61,7 @@ class TemporaryFileStorageService {
     // MARK: - Private Implementation
     
     private func createTempFile(for type: TempFileType) -> URL? {
-        let tempDir = URL(fileURLWithPath: NSTemporaryDirectory())
+        let tempDir = directory
         let uuid = UUID().uuidString
         
         switch type {
@@ -127,7 +130,7 @@ class TemporaryFileStorageService {
         }
     }
     func createZip(from urls: [URL], suggestedName: String? = nil) async -> URL? {
-        let tempDir = URL(fileURLWithPath: NSTemporaryDirectory())
+        let tempDir = directory
         let uuid = UUID().uuidString
         let workingDir = tempDir.appendingPathComponent("zip_\(uuid)", isDirectory: true)
 
