@@ -65,11 +65,6 @@ final class AgentUsageService: ObservableObject {
     private var cancellation = Cancellation()
     private var timer: Timer?
     private var providers: [AgentProvider] = []
-    private var pricesInFlight = false
-    private var pricesAttempted = Date.distantPast
-    private var pricesFailed = false
-    /// When the list on disk was downloaded; nil until the queue has looked.
-    private var pricesSaved: Date?
     private let claudeAccountQueue = DispatchQueue(label: "io.github.eduardoaholmer.notchito.claude-limits", qos: .utility)
     private var claudeAccountRequest: AgentClaudeServer.Request?
     private var claudeAccountAttempted = Date.distantPast
@@ -107,7 +102,6 @@ final class AgentUsageService: ObservableObject {
     private var claudeAppHistory: AgentClaudeAppUsage.History?
     private var claudeAppSamples: [AgentClaudeAppUsage.Sample] { claudeAppHistory?.samples ?? [] }
     private var claudeAccountLimits: AgentLimits?
-    private var shippedPrices: AgentPriceList?
     private var previousLimits: [AgentProvider: AgentLimits] = [:]
     /// Warned windows, each waiting for its renewal.
     private var warned: [String: (provider: AgentProvider, window: AgentLimitWindow)] = [:]
@@ -145,7 +139,6 @@ final class AgentUsageService: ObservableObject {
         } else if paused {
             resume()
         }
-        syncPrices()
         refreshClaudeLimits()
     }
 
@@ -205,8 +198,6 @@ final class AgentUsageService: ObservableObject {
         timer?.invalidate()
         timer = nil
         providers = []
-        pricesInFlight = false
-        pricesSaved = nil
         snapshot = AgentUsageSnapshot()
         claudeAppChecked = nil
         claudeAccountIdentity = nil
@@ -643,7 +634,6 @@ final class AgentUsageService: ObservableObject {
 
     private func tickTimer() {
         guard running else { return }
-        syncPrices()
         refreshClaudeLimits()
         queue.async { [self] in
             guard readerSession >= 0 else { return }
@@ -936,51 +926,9 @@ final class AgentUsageService: ObservableObject {
 
     // MARK: Prices
 
-    /// The newer of the list inside the app and the last one downloaded.
     /// Runs on `queue`.
     private func loadPrices() {
-        if shippedPrices == nil { shippedPrices = AgentPriceSource.bundled() }
-        let cached = AgentPriceSource.cached()
-        AgentPricing.install(AgentPriceList.newer(shippedPrices, cached?.list) ?? .empty)
-        let saved = cached?.saved ?? .distantPast
-        let session = readerSession
-        DispatchQueue.main.async { [weak self] in
-            guard let self, self.running, self.session == session else { return }
-            self.pricesSaved = saved
-            self.syncPrices()
-        }
+        AgentPricing.install(AgentPriceSource.bundled() ?? .empty)
     }
 
-    /// Looks for a newer price list at most once a day, and again a few hours
-    /// after a failure. The last good list stays in use meanwhile.
-    private func syncPrices() {
-        guard running, NotchAgentSupport.updatesPrices(), !pricesInFlight, let saved = pricesSaved else { return }
-        let now = Date()
-        let wait = pricesFailed ? AgentPriceSource.retryInterval : AgentPriceSource.refreshInterval
-        guard now.timeIntervalSince(saved) >= AgentPriceSource.refreshInterval,
-              now.timeIntervalSince(pricesAttempted) >= wait else { return }
-        pricesInFlight = true
-        pricesAttempted = now
-        let session = self.session
-        AgentPriceSource.download { [weak self] result in
-            DispatchQueue.main.async {
-                guard let self, self.session == session else { return }
-                self.pricesInFlight = false
-                guard let result else {
-                    self.pricesFailed = true
-                    return
-                }
-                let (data, list) = result
-                self.pricesFailed = false
-                self.pricesSaved = Date()
-                self.queue.async {
-                    AgentPriceSource.save(data)
-                    guard self.readerSession == session,
-                          AgentPricing.install(AgentPriceList.newer(self.shippedPrices, list) ?? list) else { return }
-                    self.store.reprice()
-                    self.publish()
-                }
-            }
-        }
-    }
 }

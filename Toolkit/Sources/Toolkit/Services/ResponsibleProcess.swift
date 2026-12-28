@@ -113,22 +113,6 @@ enum ResponsibleProcess {
     }
 
     private static func currentAppIcon(pointSize: CGFloat) -> NSImage? {
-        if let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
-           let image = ImageThumbnailer.thumbnail(for: url, pointSize: pointSize) {
-            return image
-        }
-        if let url = Bundle.main.url(forResource: "BrandMark", withExtension: "png"),
-           let image = ImageThumbnailer.thumbnail(for: url, pointSize: pointSize) {
-            return image
-        }
-        if let url = Bundle.main.url(forResource: "MenuBarIcon@2x", withExtension: "png"),
-           let image = ImageThumbnailer.thumbnail(for: url, pointSize: pointSize) {
-            return image
-        }
-        if let url = Bundle.main.url(forResource: "MenuBarIcon", withExtension: "png"),
-           let image = ImageThumbnailer.thumbnail(for: url, pointSize: pointSize) {
-            return image
-        }
-        return nil
+        NSApp.applicationIconImage
     }
 }

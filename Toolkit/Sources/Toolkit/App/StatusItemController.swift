@@ -1012,22 +1012,7 @@ enum BlackHoleGlyph {
     /// costs about a point of what is asked for here.
     private static let symbolHeight: CGFloat = 16
 
-    /// Both scale representations go into one NSImage — loading the 1x file
-    /// alone would render blurry on Retina menu bars.
-    private static let base: NSImage? = {
-        let image = NSImage(size: pointSize)
-        for resource in ["MenuBarIcon", "MenuBarIcon@2x"] {
-            guard let url = Bundle.main.url(forResource: resource, withExtension: "png"),
-                  let data = try? Data(contentsOf: url),
-                  let rep = NSBitmapImageRep(data: data)
-            else { continue }
-            rep.size = pointSize
-            image.addRepresentation(rep)
-        }
-        guard !image.representations.isEmpty else { return nil }
-        image.isTemplate = true
-        return image
-    }()
+    private static let base = fixedSizeSymbol(named: "sparkle")
 
     /// The symbol named in the menu bar settings, empty for the mark.
     static var chosenSymbolName: String {

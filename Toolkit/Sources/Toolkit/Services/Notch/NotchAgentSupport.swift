@@ -207,11 +207,6 @@ enum NotchAgentSupport {
         return value.isFinite && value > 0 ? value : nil
     }
 
-    /// Whether the public price list may be downloaded once a day.
-    static func updatesPrices(in defaults: UserDefaults = .standard) -> Bool {
-        defaults.object(forKey: DefaultsKey.notchAgentsPriceUpdates) as? Bool ?? true
-    }
-
     /// Whether anything shows or alerts on the plan limits: their alerts, the
     /// live reading when it shows a limit, the resting island's allowance or,
     /// while the AI page shows, its Limits card. Nothing asks for them otherwise.

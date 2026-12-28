@@ -25,7 +25,6 @@ struct NotchAgentsSettingsControls: View {
     @AppStorage(DefaultsKey.notchAgentsLimitAlert) private var limitAlert = true
     @AppStorage(DefaultsKey.notchAgentsLimitThreshold) private var limitThreshold = NotchAgentSupport.defaultLimitThreshold
     @AppStorage(DefaultsKey.notchAgentsDailyBudget) private var dailyBudget = 0.0
-    @AppStorage(DefaultsKey.notchAgentsPriceUpdates) private var priceUpdates = true
     @State private var dragging: NotchAgentCard?
     @State private var roots: [AgentProvider: Bool] = [:]
     @State private var rootsReadID = UUID()
@@ -131,10 +130,6 @@ struct NotchAgentsSettingsControls: View {
             }
             Text(text.valueNote).font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            SettingsRow(symbol: "arrow.triangle.2.circlepath", title: text.priceUpdates, caption: priceCaption) {
-                Toggle(text.priceUpdates, isOn: $priceUpdates).labelsHidden().toggleStyle(.switch)
-            }
-
             if claude {
                 Divider()
                 Text(text.claudeLimitsTitle).font(.subheadline.weight(.medium))
@@ -167,11 +162,6 @@ struct NotchAgentsSettingsControls: View {
                        String(cursor), String(liveActivity), readout, limitDisplay, limitFocus]) { _, _ in
             NotchService.shared.syncWithPreferences()
         }
-    }
-
-    private var priceCaption: String {
-        guard let day = usage.pricesUpdated else { return text.priceUpdatesHint }
-        return text.priceUpdatesHint + " " + text.pricesFrom(AgentFormat.day(day, locale: locale))
     }
 
     /// Where Claude's plan limits stand, and the one step that brings them

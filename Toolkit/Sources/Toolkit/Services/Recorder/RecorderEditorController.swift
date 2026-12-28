@@ -1388,73 +1388,6 @@ final class RecorderEditorModel: ObservableObject, BackdropEditing {
         }
     }
 
-    func share(_ duration: RecordingShareDuration,
-               completion: @escaping (Result<RecordingShareRecord, ShareFailure>) -> Void) {
-        guard !isExporting else { return }
-        pause()
-        isExporting = true
-        exportProgress = 0
-        exportPhase = .compressing
-        let exporter = RecorderExporter()
-        self.exporter = exporter
-        let document = document
-        let take = take
-        shareTask = Task { @MainActor [weak self] in
-            let result = await exporter.exportForSharing(
-                take: take,
-                document: document) { value in
-                    DispatchQueue.main.async { [weak self] in
-                        self?.exportProgress = value
-                    }
-                }
-            guard let self else {
-                result.artifact?.discard()
-                return
-            }
-            if let failure = result.failure {
-                self.finishSharing()
-                switch failure {
-                case .cancelled:
-                    completion(.failure(.cancelled))
-                case .tooLargeForSharing:
-                    completion(.failure(.tooLarge))
-                default:
-                    completion(.failure(.failed))
-                }
-                return
-            }
-            guard let artifact = result.artifact else {
-                self.finishSharing()
-                completion(.failure(.failed))
-                return
-            }
-            if Task.isCancelled {
-                artifact.discard()
-                self.finishSharing()
-                completion(.failure(.cancelled))
-                return
-            }
-            self.exportPhase = .uploading
-            self.exportProgress = 1
-            do {
-                let record = try await RecordingShareService.shared.createLink(
-                    artifact: artifact,
-                    duration: duration)
-                self.finishSharing()
-                completion(.success(record))
-            } catch {
-                self.finishSharing()
-                completion(.failure(Task.isCancelled ? .cancelled : .failed))
-            }
-        }
-    }
-
-    private func finishSharing() {
-        isExporting = false
-        exporter = nil
-        shareTask = nil
-    }
-
     func cancelExport() {
         if let publication = clipboardPublication {
             publication.cancel()
@@ -1462,7 +1395,6 @@ final class RecorderEditorModel: ObservableObject, BackdropEditing {
             isExporting = false
         }
         exporter?.cancel()
-        shareTask?.cancel()
     }
 }
 
@@ -1626,25 +1558,6 @@ final class RecorderEditorController: NSObject, NSWindowDelegate {
 
     func copyAndDelete() {
         copySelectedAndDelete(true)
-    }
-
-    func share(_ duration: RecordingShareDuration,
-               completion: @escaping (RecordingShareRecord) -> Void) {
-        model.share(duration) { [weak self] result in
-            guard let self else { return }
-            switch result {
-            case let .success(record):
-                completion(record)
-            case .failure(.cancelled):
-                break
-            case .failure(.tooLarge):
-                NSSound.beep()
-                QuickToolHUD.show(icon: "link", message: self.shareStrings.tooLarge)
-            case .failure(.failed):
-                NSSound.beep()
-                QuickToolHUD.show(icon: "link", message: self.shareStrings.failed)
-            }
-        }
     }
 
     private func copyVideoAndDelete(_ deletesRecording: Bool) {
