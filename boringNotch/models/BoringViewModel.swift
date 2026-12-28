@@ -68,6 +68,43 @@ class BoringViewModel: NSObject, ObservableObject {
             .store(in: &cancellables)
         
         setupDetectorObserver()
+        setupPageObserver()
+    }
+
+    /// The movement of the notch when it opens, closes or goes to a page of another size.
+    static let resizing = Animation.spring(response: 0.4, dampingFraction: 0.82)
+
+    /// Where the pointer was when the notch last changed size by itself.
+    var pointerAtPageChange: NSPoint?
+
+    private func pageSize(_ page: NotchViews? = nil, isCameraExpanded: Bool? = nil) -> CGSize {
+        let isCameraExpanded = isCameraExpanded ?? self.isCameraExpanded
+        return (page ?? coordinator.currentView)
+            .size(isCameraExpanded: isCameraExpanded && webcamManager.cameraAvailable)
+    }
+
+    private func setupPageObserver() {
+        // These publish just before the property changes, hence the values are passed on.
+        coordinator.$currentView.dropFirst().removeDuplicates()
+            .sink { [weak self] page in
+                guard let self, self.notchState == .open else { return }
+                self.resize(to: self.pageSize(page))
+                DispatchQueue.main.async { IslandController.shared.pageDidChange() }
+            }
+            .store(in: &cancellables)
+        $isCameraExpanded.dropFirst().removeDuplicates()
+            .sink { [weak self] isExpanded in
+                guard let self, self.notchState == .open else { return }
+                self.resize(to: self.pageSize(isCameraExpanded: isExpanded))
+            }
+            .store(in: &cancellables)
+    }
+
+    private func resize(to size: CGSize) {
+        guard size != notchSize else { return }
+        pointerAtPageChange = NSEvent.mouseLocation
+        IslandController.shared.fitWindow(of: self, to: size)
+        withAnimation(Self.resizing) { notchSize = size }
     }
     
     private func setupDetectorObserver() {
@@ -191,8 +228,12 @@ class BoringViewModel: NSObject, ObservableObject {
     }
 
     func open() {
-        self.notchSize = openNotchSize
+        let size = pageSize()
+        IslandController.shared.fitWindow(of: self, to: size)
+        self.pointerAtPageChange = nil
+        self.notchSize = size
         self.notchState = .open
+        IslandController.shared.islandDidOpen(self)
         
         // Force music information update when notch is opened
         MusicManager.shared.forceUpdate()
@@ -214,9 +255,10 @@ class BoringViewModel: NSObject, ObservableObject {
         // Otherwise, if the user has not enabled openLastShelfByDefault, set the view to home
     if !ShelfStateViewModel.shared.isEmpty && Defaults[.openShelfByDefault] {
             coordinator.currentView = .shelf
-        } else if !coordinator.openLastTabByDefault {
+        } else if !coordinator.openLastTabByDefault || coordinator.currentView == .sections {
             coordinator.currentView = .home
         }
+        IslandController.shared.islandDidClose()
     }
 
     func closeHello() {

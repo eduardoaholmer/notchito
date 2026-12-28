@@ -9,6 +9,7 @@
 import CoreAudio
 import Defaults
 import SwiftUI
+import Toolkit
 
 /// How a microphone was before it was muted. Saved, so that it can be put back even after a crash.
 struct MicrophoneLevels: Codable, Equatable, Sendable {
@@ -55,9 +56,17 @@ final class MicrophoneMute: ObservableObject {
     }
 
     func toggle() {
+        guard !Toolkit.runs(.microphone) else { return Toolkit.toggleMicrophone() }
         isWanted.toggle()
         failedName = nil
         sweep(isRequest: true)
+    }
+
+    /// The Toolkit's mute is taking over.
+    func standDown() {
+        guard isWanted else { return }
+        isWanted = false
+        sweep()
     }
 
     /// The app is about to quit, and nobody would know why the microphone is silent.

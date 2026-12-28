@@ -508,8 +508,8 @@ private struct CentralWindowLayoutShortcutRow: View {
             errorText = String(format: l10n.s.shortcutConflictFormat, conflict.title(l10n.s))
             return
         }
-        if let conflict = WindowLayoutService.shared.shortcutConflictTitle(shortcut,
-                                                                           excluding: action) {
+        if let conflict = WindowLayoutService.shared.shortcutConflictTitle(shortcut, excluding: action)
+            ?? shortcut.hostOwner {
             errorText = String(format: l10n.s.shortcutConflictFormat, conflict)
             return
         }

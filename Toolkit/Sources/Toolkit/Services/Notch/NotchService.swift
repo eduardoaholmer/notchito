@@ -60,6 +60,7 @@ final class NotchService: ObservableObject {
         NotchAccessoryService.shared.syncWithPreferences()
         bindEvents()
         syncVisibleConsumers()
+        ToolkitActivityCenter.shared.sync()
         objectWillChange.send()
     }
 
@@ -74,6 +75,7 @@ final class NotchService: ObservableObject {
     }
 
     private func pauseServices() {
+        ToolkitActivityCenter.shared.stop()
         NotchDownloadService.shared.stop()
         NotchNotificationService.shared.stop()
         NotchAudioLevelService.shared.stop()
@@ -172,6 +174,11 @@ final class NotchService: ObservableObject {
     private func syncVisibleConsumers() {
         let page = expanded && running ? selected : nil
         NotchWatchService.shared.pageVisible = page == .watch
+        // The song's words, its queue and the bars that follow its sound read
+        // the player; nothing else in the module does.
+        let readsPlayer = running && !suspended
+            && (page == .music || NotchAudioLevelSupport.isEnabled() && AppFeature.notchLiveEqualizer.isAvailable)
+        if readsPlayer { NotchMusicService.shared.start() } else { NotchMusicService.shared.stop() }
         if page == .agents { AgentUsageService.shared.pageDidAppear() } else { AgentUsageService.shared.pageDidDisappear() }
     }
 
@@ -213,6 +220,40 @@ final class NotchService: ObservableObject {
     func openSettings() {
         collapse()
         AppDelegate.current?.openSettingsWindow()
+    }
+
+    // MARK: - The notes page's keys
+
+    /// The floating pad's tab shortcuts work on its page too. With one pad
+    /// left, Command-W closes the island the way it hides the pad.
+    func handleScratchpadKey(_ event: NSEvent) -> Bool {
+        guard running, expanded, selected == .scratchpad else { return false }
+        let pad = ScratchpadService.shared
+        let commandOnly = event.modifierFlags.intersection([.command, .control, .option]) == .command
+        let shift = event.modifierFlags.contains(.shift)
+        guard let action = ScratchpadFocusedShortcut.action(charactersIgnoringModifiers: event.charactersIgnoringModifiers,
+                                                            commandOnly: commandOnly, shift: shift,
+                                                            canCreatePad: pad.canCreatePad,
+                                                            canClosePad: pad.canClosePad) else {
+            // At the tab limit Command-T still belongs to the pad, not the text.
+            return commandOnly && !shift && event.charactersIgnoringModifiers?.lowercased() == "t"
+        }
+        switch action {
+        case .createPad: pad.createPad(defaultName: FeatureStrings.scratchpad(L10n.shared.language).pageTitle)
+        case .closeSelectedPad: scratchpadCloseSerial += 1
+        case .hidePad: collapse()
+        case .find: requestScratchpadFind(.showFindInterface)
+        case .findNext: requestScratchpadFind(.nextMatch)
+        case .findPrevious: requestScratchpadFind(.previousMatch)
+        }
+        return true
+    }
+
+    /// The editor lives in the view, so the request goes out as a serial and
+    /// the view reads which of the finder's actions it was for.
+    private func requestScratchpadFind(_ action: NSTextFinder.Action) {
+        scratchpadFindAction = action
+        scratchpadFindSerial += 1
     }
 
     // MARK: - Notices

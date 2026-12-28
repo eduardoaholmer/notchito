@@ -53,6 +53,7 @@ class BoringNotchSkyLightWindow: NSPanel {
     
     private func configureWindow() {
         isFloatingPanel = true
+        becomesKeyOnlyIfNeeded = true
         isOpaque = false
         titleVisibility = .hidden
         titlebarAppearsTransparent = true
@@ -109,6 +110,16 @@ class BoringNotchSkyLightWindow: NSPanel {
     
     private var observers: Set<AnyCancellable> = []
     
-    override var canBecomeKey: Bool { false }
+    /// Only the open island takes the keyboard, and only when something in it needs it.
+    override var canBecomeKey: Bool { IslandController.shared.openIsland?.window === self }
     override var canBecomeMain: Bool { false }
+
+    override func becomeKey() {
+        super.becomeKey()
+        // A click in a text field gets here on its own, and typing must not depend on where the pointer is.
+        IslandController.shared.holdOpen(self)
+    }
+
+    /// Keys the island has no use for are ignored in silence.
+    override func noResponder(for eventSelector: Selector) {}
 }

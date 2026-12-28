@@ -7,6 +7,7 @@
 
 import IOKit.ps
 import SwiftUI
+import Toolkit
 
 struct SystemMonitorView: View {
     @ObservedObject private var battery = BatteryStatusViewModel.shared
@@ -79,7 +80,7 @@ struct SystemMonitorView: View {
                     .help(Text(verbatim: accessories.map { "\($0.name): \(Self.percent(Double($0.percent) / 100))" }.joined(separator: "\n")))
                 }
             }
-            KeepAwakeRow()
+            if !Toolkit.runs(.keepAwake) { KeepAwakeRow() }
         }
     }
 

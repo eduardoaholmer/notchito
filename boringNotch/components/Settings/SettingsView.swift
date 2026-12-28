@@ -12,6 +12,7 @@ import KeyboardShortcuts
 import LaunchAtLogin
 import Sparkle
 import SwiftUI
+import Toolkit
 import SwiftUIIntrospect
 
 struct SettingsView: View {
@@ -1725,27 +1726,21 @@ struct AccentCircleButton: View {
 }
 
 struct Shortcuts: View {
+    private enum Side { case island, tools }
+    @State private var side = Side.island
+
     var body: some View {
-        Form {
-            Section {
-                KeyboardShortcuts.Recorder("Toggle Sneak Peek:", name: .toggleSneakPeek)
-            } header: {
-                Text("Media")
-            } footer: {
-                Text(
-                    "Sneak Peek shows the media title and artist under the notch for a few seconds."
-                )
-                .multilineTextAlignment(.trailing)
-                .foregroundStyle(.secondary)
-                .font(.caption)
+        VStack(spacing: 0) {
+            Picker("Shortcuts", selection: $side) {
+                Text("Notch").tag(Side.island)
+                Text("Functions").tag(Side.tools)
             }
-            Section {
-                KeyboardShortcuts.Recorder("Toggle Notch Open:", name: .toggleNotchOpen)
-            }
-            Section {
-                KeyboardShortcuts.Recorder("Mute Microphone:", name: .muteMicrophone)
-            } header: {
-                Text("Sound")
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .padding([.horizontal, .top], 20)
+            switch side {
+            case .island: IslandShortcutsView()
+            case .tools: ToolkitShortcutsView()
             }
         }
         .accentColor(.effectiveAccent)

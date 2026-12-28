@@ -21,6 +21,16 @@ public struct ToolkitMenuAction {
 public enum ToolkitHost {
     /// Commands listed in the menu bar icon's menu.
     public static var menuActions: () -> [ToolkitMenuAction] = { [] }
+    /// Whether the app wants its icon in the menu bar.
+    public static var showsMenuBarIcon: () -> Bool = { true }
+    /// Told when a tool is switched on or off.
+    public static var toolsChanged: () -> Void = {}
+}
+
+/// Parts of the Mac only one engine at a time may hold. While the module's
+/// tool is on, the app's own counterpart must let go.
+public enum ToolkitEngine {
+    case appVolumes, keepAwake, microphone
 }
 
 /// The way in from the app: Vorssaint's tools, adapted to run inside Notchito.
@@ -53,6 +63,25 @@ public enum Toolkit {
     public static func stop() {
         AppDelegate.current?.applicationWillTerminate(
             Notification(name: NSApplication.willTerminateNotification))
+    }
+
+    public static func runs(_ engine: ToolkitEngine) -> Bool {
+        switch engine {
+        case .appVolumes: return AppFeature.mixer.isAvailable
+        case .keepAwake: return AppFeature.keepAwake.isAvailable
+        case .microphone: return AppFeature.micMute.isAvailable
+        }
+    }
+
+    /// The switches the app shows too, for when the module's tool is the one in charge.
+    public static var isKeepingAwake: Bool { AppFeature.keepAwake.isAvailable && KeepAwakeManager.shared.isActive }
+    public static func toggleKeepAwake() { KeepAwakeManager.shared.toggle() }
+    public static var isMicrophoneMuted: Bool { AppFeature.micMute.isAvailable && MicMuteService.shared.isMuted }
+    public static func toggleMicrophone() { MicMuteService.shared.toggle() }
+
+    /// After `ToolkitHost.showsMenuBarIcon` changes its answer.
+    public static func refreshMenuBarIcon() {
+        AppDelegate.current?.refreshMenuBarIcon()
     }
 
     public static func openSettings() {

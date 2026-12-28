@@ -78,6 +78,8 @@ final class AppDelegate: NSObject, NSPopoverDelegate, NSWindowDelegate {
     private var settingsWindow: NSWindow?
     private var settingsKeepsAppRegular = false
 
+    func refreshMenuBarIcon() { statusController?.refresh() }
+
     // MARK: - Lifecycle
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -1664,14 +1666,16 @@ final class AppDelegate: NSObject, NSPopoverDelegate, NSWindowDelegate {
             menu.addItem(.separator())
         }
 
-        let settingsItem = NSMenuItem(title: strings.menuSettings, action: #selector(menuOpenSettings), keyEquivalent: ",")
-        settingsItem.target = self
-        menu.addItem(settingsItem)
-
         for action in ToolkitHost.menuActions() {
             let item = ToolkitMenuItem(action)
             menu.addItem(item)
         }
+
+        // The app has settings of its own; these are the tools'.
+        let settingsItem = NSMenuItem(title: FeatureStrings.hub(L10n.shared.language).pageTitle + "…",
+                                      action: #selector(menuOpenSettings), keyEquivalent: "")
+        settingsItem.target = self
+        menu.addItem(settingsItem)
 
         if AppFeature.uninstaller.isAvailable {
             let uninstallItem = NSMenuItem(title: strings.uninstallerMenuItem,

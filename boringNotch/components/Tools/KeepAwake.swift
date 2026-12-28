@@ -8,6 +8,7 @@
 import Defaults
 import IOKit.pwr_mgt
 import SwiftUI
+import Toolkit
 
 @MainActor
 final class KeepAwake: ObservableObject {
@@ -43,6 +44,10 @@ final class KeepAwake: ObservableObject {
             guard !Task.isCancelled else { return }
             self?.stop()
         }
+    }
+
+    func toggle() {
+        if Toolkit.runs(.keepAwake) { Toolkit.toggleKeepAwake() } else if session == nil { start(minutes: nil) } else { stop() }
     }
 
     func stop() {

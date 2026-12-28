@@ -389,7 +389,7 @@ final class StatusItemController {
         // In the separate-items mode the metrics are their own clickable
         // items, so hiding means the whole main item steps aside instead of
         // just its image (which is all that item has).
-        let mainItemHidden = MenuBarSpacingSupport.shouldHideMainStatusItem(
+        let mainItemHidden = !ToolkitHost.showsMenuBarIcon() || MenuBarSpacingSupport.shouldHideMainStatusItem(
                 optionEnabled: optionEnabled,
                 separateMetrics: separateMetrics,
                 metricItemsShown: renderedMetricItemCount,

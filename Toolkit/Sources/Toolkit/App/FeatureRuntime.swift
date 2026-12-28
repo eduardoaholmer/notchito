@@ -238,6 +238,7 @@ final class FeatureRuntime: ObservableObject {
         revision += 1
         if AppFeature.commandBar.isAvailable { CommandBarService.shared.noteHubChange() }
         if AppFeature.notch.isAvailable { NotchService.shared.syncWithPreferences() }
+        ToolkitHost.toolsChanged()
     }
 
     /// What each feature must re-evaluate when its availability (or a

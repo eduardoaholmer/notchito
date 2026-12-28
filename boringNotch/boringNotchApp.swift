@@ -11,12 +11,10 @@ import Defaults
 import KeyboardShortcuts
 import Sparkle
 import SwiftUI
+import Toolkit
 
 struct DynamicNotchApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    @Default(.menubarIcon) var showMenuBarIcon
-    @Environment(\.openWindow) var openWindow
-
     let updaterController: SPUStandardUpdaterController
 
     init() {
@@ -28,22 +26,9 @@ struct DynamicNotchApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra("Notchito", systemImage: "sparkle", isInserted: $showMenuBarIcon) {
-            Button("Settings") {
-                DispatchQueue.main.async {
-                    SettingsWindowController.shared.showWindow()
-                }
-            }
-            .keyboardShortcut(KeyEquivalent(","), modifiers: .command)
-            Divider()
-            Button("Restart Notchito") {
-                ApplicationRelauncher.restart()
-            }
-            Button("Quit", role: .destructive) {
-                NSApplication.shared.terminate(self)
-            }
-            .keyboardShortcut(KeyEquivalent("Q"), modifiers: .command)
-        }
+        // An app needs a scene, and this one is never shown: the icon in the menu bar and its
+        // panel belong to the Toolkit, and the settings to SettingsWindowController.
+        Settings { EmptyView() }
     }
 }
 
@@ -57,6 +42,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var quickShareService = QuickShareService.shared
     private var claudeIntegrationCancellable: AnyCancellable?
     private var clipboardHistoryCancellable: AnyCancellable?
+    private var menuBarIconCancellable: AnyCancellable?
     var whatsNewWindow: NSWindow?
     var timer: Timer?
     var closeNotchTask: Task<Void, Never>?
@@ -72,7 +58,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return false
     }
 
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        Toolkit.shouldTerminate(sender)
+    }
+
     func applicationWillTerminate(_ notification: Notification) {
+        Toolkit.stop()
         NotificationCenter.default.removeObserver(self)
         if let observer = screenLockedObserver {
             DistributedNotificationCenter.default().removeObserver(observer)
@@ -224,11 +215,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         guard let uuid = screen.displayUUID else { return }
         
         if Defaults[.showOnAllDisplays], let viewModel = viewModels[uuid] {
+            coordinator.currentView = .shelf
             viewModel.open()
-            coordinator.currentView = .shelf
         } else if !Defaults[.showOnAllDisplays], let windowScreen = window?.screen, screen == windowScreen {
-            vm.open()
             coordinator.currentView = .shelf
+            vm.open()
         }
     }
 
@@ -245,10 +236,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             window.disableSkyLight()
         }
 
-        window.contentView = NSHostingView(
+        let content = NSHostingView(
             rootView: ContentView()
                 .environmentObject(viewModel)
         )
+        // The window decides its size. Left to itself, the view would stretch it past the top of the screen.
+        content.sizingOptions = []
+        window.contentView = content
 
         window.orderFrontRegardless()
         NotchSpaceManager.shared.notchSpace.windows.insert(window)
@@ -286,7 +280,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { change in
                 if change.newValue { ClipboardHistory.shared.start() } else { ClipboardHistory.shared.stop() }
             }
-        if #available(macOS 14.4, *) { AppVolumeMixer.shared.restore() }
+        connectToolkit()
+        if #available(macOS 14.4, *), !Toolkit.runs(.appVolumes) { AppVolumeMixer.shared.restore() }
         MicrophoneMute.shared.restoreAfterCrash()
         claudeIntegrationCancellable = Defaults.publisher(.claudeIntegration)
             .receive(on: RunLoop.main)
@@ -384,6 +379,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             Task { @MainActor in MicrophoneMute.shared.toggle() }
         }
 
+        IslandController.shared.registerShortcuts()
+
         KeyboardShortcuts.onKeyDown(for: .toggleNotchOpen) { [weak self] in
             Task { [weak self] in
                 guard let self = self else { return }
@@ -416,7 +413,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                         do {
                             try await Task.sleep(for: .seconds(3))
                             await MainActor.run {
-                                viewModel?.close()
+                                if !IslandController.shared.staysOpen { viewModel?.close() }
                             }
                         } catch { }
                     }
@@ -440,6 +437,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         setupDragDetectors()
+        Toolkit.start()
 
         if coordinator.firstLaunch {
             DispatchQueue.main.async {
@@ -455,6 +453,44 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         previousScreens = NSScreen.screens
+    }
+
+    /// Tells the Toolkit about the island and the settings, which stay on this side.
+    @MainActor
+    private func connectToolkit() {
+        let island = IslandController.shared
+        island.islands = { [weak self] in
+            guard let self else { return [] }
+            if Defaults[.showOnAllDisplays] {
+                return self.viewModels.compactMap { uuid, model in self.windows[uuid].map { (model, $0) } }
+            }
+            return self.window.map { [(self.vm, $0)] } ?? []
+        }
+        ToolkitHost.menuActions = {
+            [
+                ToolkitMenuAction(title: String(localized: "Settings"), key: ",") { SettingsWindowController.shared.showWindow() },
+                ToolkitMenuAction(title: String(localized: "Restart Notchito")) { ApplicationRelauncher.restart() }
+            ]
+        }
+        ToolkitHost.showsMenuBarIcon = { Defaults[.menubarIcon] }
+        ToolkitHost.openIsland = { page in
+            island.open(page.flatMap(NotchViews.init) ?? .home, keepsOpen: true)
+        }
+        ToolkitHost.closeIsland = { island.close() }
+        ToolkitHost.showNotice = { IslandNotices.shared.show($0) }
+        ToolkitHost.showsClaude = { Defaults[.claudeIntegration] }
+        ToolkitHost.islandWindow = { island.openIsland?.window ?? island.islands().first?.window }
+        ToolkitHost.shortcutOwner = AppShortcuts.owner
+        ToolkitHost.toolsChanged = {
+            if #available(macOS 14.4, *) {
+                if Toolkit.runs(.appVolumes) { AppVolumeMixer.shared.standDown() } else { AppVolumeMixer.shared.restore() }
+            }
+            if Toolkit.runs(.keepAwake) { KeepAwake.shared.stop() }
+            if Toolkit.runs(.microphone) { MicrophoneMute.shared.standDown() }
+        }
+        menuBarIconCancellable = Defaults.publisher(.menubarIcon, options: [])
+            .receive(on: DispatchQueue.main)
+            .sink { _ in Toolkit.refreshMenuBarIcon() }
     }
 
     func playWelcomeSound() {

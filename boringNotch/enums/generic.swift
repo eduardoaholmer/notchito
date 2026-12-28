@@ -24,14 +24,28 @@ public enum NotchState {
     case open
 }
 
-public enum NotchViews {
+/// The pages of the open island, in the order the grid shows them.
+public enum NotchViews: String, CaseIterable, Identifiable {
     case home
+    case lyrics
+    case queue
     case shelf
-    case claude
     case clipboard
+    case notes
+    case claude
+    case agents
+    case notifications
+    case downloads
+    case captures
+    case tools
     case timer
     case system
     case sound
+    case watch
+    /// The grid itself.
+    case sections
+
+    public var id: String { rawValue }
 }
 
 enum SettingsEnum {

@@ -12,6 +12,7 @@ import Defaults
 import KeyboardShortcuts
 import SwiftUI
 import SwiftUIIntrospect
+import Toolkit
 
 @MainActor
 struct ContentView: View {
@@ -28,6 +29,9 @@ struct ContentView: View {
     @ObservedObject var keepAwake = KeepAwake.shared
     @ObservedObject var microphone = MicrophoneMute.shared
     @ObservedObject var colorPicker = ScreenColorPicker.shared
+    @ObservedObject var controller = IslandController.shared
+    @ObservedObject var notices = IslandNotices.shared
+    @ObservedObject var activities = ToolkitActivityCenter.shared
     @State private var hoverTask: Task<Void, Never>?
     @State private var isHovering: Bool = false
     @State private var anyDropDebounceTask: Task<Void, Never>?
@@ -70,6 +74,8 @@ struct ContentView: View {
             && vm.notchState == .closed && Defaults[.showPowerStatusNotifications]
         {
             chinWidth = 640
+        } else if notice != nil {
+            chinWidth = IslandNoticeView.width
         } else if !coordinator.expandingView.show && vm.notchState == .closed
             && claudeMonitor.alert != nil && !vm.hideOnClosed
         {
@@ -82,15 +88,19 @@ struct ContentView: View {
             chinWidth += 2 * (pomodoro.justEnded == nil ? PomodoroActivityView.sideWidth : PomodoroActivityView.noticeWidth)
         } else if !coordinator.expandingView.show && vm.notchState == .closed && !vm.hideOnClosed && microphone.notice != nil {
             chinWidth += 2 * MicrophoneActivityView.sideWidth
+        } else if urgentActivity != nil {
+            chinWidth += 2 * IslandActivityView.sideWidth
         } else if (!coordinator.expandingView.show || coordinator.expandingView.type == .music)
             && vm.notchState == .closed && (musicManager.isPlaying || !musicManager.isPlayerIdle)
             && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed
         {
             chinWidth += (2 * max(0, vm.effectiveClosedNotchHeight - 12) + 20)
         } else if !coordinator.expandingView.show && vm.notchState == .closed && !vm.hideOnClosed
-            && !claudeMonitor.isWorking, let session = keepAwake.session
+            && !claudeMonitor.isWorking, quietActivity == nil, let session = keepAwake.session
         {
             chinWidth += 2 * KeepAwakeActivityView.sideWidth(for: session)
+        } else if !claudeMonitor.isWorking, quietActivity != nil {
+            chinWidth += 2 * IslandActivityView.sideWidth
         } else if !coordinator.expandingView.show && vm.notchState == .closed
             && ((!musicManager.isPlaying && musicManager.isPlayerIdle && Defaults[.showNotHumanFace])
                 || claudeMonitor.isWorking)
@@ -101,6 +111,19 @@ struct ContentView: View {
 
         return chinWidth
     }
+
+    /// What the closed notch is telling now.
+    private var notice: ToolkitNotice? {
+        vm.notchState == .closed && !vm.hideOnClosed ? notices.current : nil
+    }
+
+    private var activity: ToolkitActivity? {
+        vm.notchState == .closed && !vm.hideOnClosed && !coordinator.expandingView.show ? activities.current : nil
+    }
+
+    /// A download or a watched window comes before the music, which an agent at work does not.
+    private var urgentActivity: ToolkitActivity? { activity?.page == .agents ? nil : activity }
+    private var quietActivity: ToolkitActivity? { activity?.page == .agents ? activity : nil }
 
     var body: some View {
         // Calculate scale based on gesture progress only
@@ -113,7 +136,11 @@ struct ContentView: View {
         ZStack(alignment: .top) {
             VStack(spacing: 0) {
                 let mainLayout = NotchLayout()
-                    .frame(alignment: .top)
+                    .frame(
+                        maxWidth: vm.notchState == .open ? .infinity : nil,
+                        maxHeight: vm.notchState == .open ? .infinity : nil,
+                        alignment: .top
+                    )
                     .padding(
                         .horizontal,
                         vm.notchState == .open
@@ -140,7 +167,10 @@ struct ContentView: View {
                     )
                 
                 mainLayout
-                    .frame(height: vm.notchState == .open ? vm.notchSize.height : nil)
+                    .frame(
+                        width: vm.notchState == .open ? vm.notchSize.width : nil,
+                        height: vm.notchState == .open ? vm.notchSize.height : nil
+                    )
                     .conditionalModifier(true) { view in
                         let openAnimation = Animation.spring(response: 0.42, dampingFraction: 0.8, blendDuration: 0)
                         let closeAnimation = Animation.spring(response: 0.45, dampingFraction: 1.0, blendDuration: 0)
@@ -154,7 +184,10 @@ struct ContentView: View {
                         handleHover(hovering)
                     }
                     .onTapGesture {
-                        if isShowingFinishedSession {
+                        if let notice {
+                            notices.dismiss()
+                            notice.activate()
+                        } else if isShowingFinishedSession {
                             claudeMonitor.openFinishedTerminal()
                         } else {
                             doOpen()
@@ -179,7 +212,7 @@ struct ContentView: View {
                                 try? await Task.sleep(for: .milliseconds(100))
                                 guard !Task.isCancelled else { return }
                                 await MainActor.run {
-                                    if self.vm.notchState == .open && !self.isHovering && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
+                                    if self.vm.notchState == .open && !self.isHovering && !self.vm.isBatteryPopoverActive && !self.controller.staysOpen && !SharingStateManager.shared.preventNotchClose {
                                         self.vm.close()
                                     }
                                 }
@@ -200,7 +233,7 @@ struct ContentView: View {
                                 try? await Task.sleep(for: .milliseconds(100))
                                 guard !Task.isCancelled else { return }
                                 await MainActor.run {
-                                    if !self.vm.isBatteryPopoverActive && !self.isHovering && self.vm.notchState == .open && !SharingStateManager.shared.preventNotchClose {
+                                    if !self.vm.isBatteryPopoverActive && !self.isHovering && !self.controller.staysOpen && self.vm.notchState == .open && !SharingStateManager.shared.preventNotchClose {
                                         self.vm.close()
                                     }
                                 }
@@ -229,7 +262,7 @@ struct ContentView: View {
             }
         }
         .padding(.bottom, 8)
-        .frame(maxWidth: windowSize.width, maxHeight: windowSize.height, alignment: .top)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .compositingGroup()
         .scaleEffect(
             x: gestureScale,
@@ -310,6 +343,9 @@ struct ContentView: View {
                             .frame(width: 76, alignment: .trailing)
                         }
                         .frame(height: vm.effectiveClosedNotchHeight, alignment: .center)
+                      } else if let notice {
+                          IslandNoticeView(notice: notice, notchHeight: vm.effectiveClosedNotchHeight)
+                              .transition(.opacity)
                       } else if coordinator.sneakPeek.show && Defaults[.inlineHUD] && (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && vm.notchState == .closed {
                           InlineHUD(type: $coordinator.sneakPeek.type, value: $coordinator.sneakPeek.value, icon: $coordinator.sneakPeek.icon, hoverAnimation: $isHovering, gestureProgress: $gestureProgress)
                               .transition(.opacity)
@@ -332,11 +368,15 @@ struct ContentView: View {
                               isClaudeWorking: claudeMonitor.isWorking, isKeptAwake: keepAwake.session != nil,
                               notchWidth: vm.closedNotchSize.width - cornerRadiusInsets.closed.top,
                               height: vm.effectiveClosedNotchHeight)
+                      } else if let urgentActivity {
+                          islandActivity(urgentActivity)
                       } else if (!coordinator.expandingView.show || coordinator.expandingView.type == .music) && vm.notchState == .closed && (musicManager.isPlaying || !musicManager.isPlayerIdle) && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed {
                           MusicLiveActivity()
                               .frame(alignment: .center)
                       } else if !coordinator.expandingView.show && vm.notchState == .closed && claudeMonitor.isWorking && !vm.hideOnClosed {
                           claudeActivity(.working)
+                      } else if let quietActivity {
+                          islandActivity(quietActivity)
                       } else if !coordinator.expandingView.show && vm.notchState == .closed, let session = keepAwake.session, !vm.hideOnClosed {
                           KeepAwakeActivityView(
                               session: session,
@@ -352,7 +392,7 @@ struct ContentView: View {
                            Rectangle().fill(.clear).frame(width: vm.closedNotchSize.width - 20, height: vm.effectiveClosedNotchHeight)
                        }
 
-                      if coordinator.sneakPeek.show {
+                      if coordinator.sneakPeek.show && notice == nil {
                           if (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && !Defaults[.inlineHUD] && vm.notchState == .closed {
                               SystemEventIndicatorModifier(
                                   eventType: $coordinator.sneakPeek.type,
@@ -395,10 +435,12 @@ struct ContentView: View {
               }
               .zIndex(2)
             if vm.notchState == .open {
-                VStack {
+                Group {
                     switch coordinator.currentView {
                     case .home:
                         NotchHomeView(albumArtNamespace: albumArtNamespace)
+                    case .sections:
+                        IslandSectionsView()
                     case .shelf:
                         ShelfView()
                     case .claude:
@@ -410,9 +452,15 @@ struct ContentView: View {
                     case .system:
                         SystemMonitorView()
                     case .sound:
-                        SoundView()
+                        // One engine at a time holds the sound of the apps.
+                        if ToolkitPage.mixer.isAvailable { ToolkitPageView(.mixer) } else { SoundView() }
+                    case .lyrics, .queue, .notes, .agents, .notifications, .downloads, .captures, .tools, .watch:
+                        if let page = coordinator.currentView.toolkitPage { ToolkitPageView(page) }
                     }
                 }
+                .id(coordinator.currentView)
+                .transition(.blurReplace.animation(.smooth(duration: 0.25)))
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 .transition(
                     .scale(scale: 0.8, anchor: .top)
                     .combined(with: .opacity)
@@ -424,6 +472,13 @@ struct ContentView: View {
             }
         }
         .onDrop(of: [.fileURL, .url, .utf8PlainText, .plainText, .data], delegate: GeneralDropTargetDelegate(isTargeted: $vm.generalDropTargeting))
+    }
+
+    private func islandActivity(_ activity: ToolkitActivity) -> some View {
+        IslandActivityView(
+            activity: activity,
+            notchWidth: vm.closedNotchSize.width - cornerRadiusInsets.closed.top,
+            height: vm.effectiveClosedNotchHeight)
     }
 
     private func claudeActivity(_ activity: ClaudeActivity) -> some View {
@@ -559,8 +614,9 @@ struct ContentView: View {
     var dragDetector: some View {
         if Defaults[.boringShelf] && vm.notchState == .closed {
             Color.clear
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(width: openNotchSize.width, height: openNotchSize.height)
                 .contentShape(Rectangle())
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .onDrop(of: [.fileURL, .url, .utf8PlainText, .plainText, .data], isTargeted: $vm.dragDetectorTargeting) { providers in
             vm.dropEvent = true
             ShelfStateViewModel.shared.load(providers)
@@ -590,6 +646,7 @@ struct ContentView: View {
 
     private func handleHover(_ hovering: Bool) {
         if coordinator.firstLaunch { return }
+        notices.isHovered = hovering && notice != nil
         hoverTask?.cancel()
         
         if hovering {
@@ -603,6 +660,7 @@ struct ContentView: View {
             
             guard vm.notchState == .closed,
                   !isShowingFinishedSession,
+                  notice == nil,
                   !coordinator.sneakPeek.show,
                   Defaults[.openNotchOnHover] else { return }
             
@@ -613,6 +671,7 @@ struct ContentView: View {
                 await MainActor.run {
                     guard self.vm.notchState == .closed,
                           self.isHovering,
+                          self.notice == nil,
                           !self.coordinator.sneakPeek.show else { return }
                     
                     self.doOpen()
@@ -620,20 +679,31 @@ struct ContentView: View {
             }
         } else {
             hoverTask = Task {
-                try? await Task.sleep(for: .milliseconds(100))
-                guard !Task.isCancelled else { return }
+                // A menu, or a page smaller than the last one, leaves a still pointer outside the notch.
+                repeat {
+                    try? await Task.sleep(for: .milliseconds(100))
+                    guard !Task.isCancelled else { return }
+                } while vm.notchState == .open && (controller.isMenuOpen || isPointerWhereThePageChanged)
                 
                 await MainActor.run {
                     withAnimation(animationSpring) {
                         self.isHovering = false
                     }
                     
-                    if self.vm.notchState == .open && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
+                    if self.vm.notchState == .open && !self.vm.isBatteryPopoverActive && !self.controller.staysOpen && !SharingStateManager.shared.preventNotchClose {
                         self.vm.close()
                     }
                 }
             }
         }
+    }
+
+    private var isPointerWhereThePageChanged: Bool {
+        guard let point = vm.pointerAtPageChange else { return false }
+        let pointer = NSEvent.mouseLocation
+        if hypot(pointer.x - point.x, pointer.y - point.y) < 40 { return true }
+        vm.pointerAtPageChange = nil
+        return false
     }
 
     // MARK: - Gesture Handling

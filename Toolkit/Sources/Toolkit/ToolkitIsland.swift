@@ -6,7 +6,7 @@ import SwiftUI
 
 /// The module's pages that live in the island.
 public enum ToolkitPage: String, CaseIterable, Identifiable, Sendable {
-    case notifications, downloads, notes, agents, captures, tools, mixer, watch
+    case notifications, downloads, notes, agents, captures, tools, mixer, watch, lyrics, queue
 
     public var id: String { rawValue }
 
@@ -34,11 +34,36 @@ public enum ToolkitPage: String, CaseIterable, Identifiable, Sendable {
         case .tools: return .tools
         case .mixer: return .mixer
         case .watch: return .watch
+        case .lyrics, .queue: return .music
         }
     }
 
     /// Whether the feature behind the page is on.
-    public var isAvailable: Bool { NotchSupport.modules().contains(module) }
+    public var isAvailable: Bool {
+        switch self {
+        case .lyrics: return NotchLyricsSupport.isEnabled()
+        case .queue: return AppFeature.notchQueue.isAvailable && UserDefaults.standard.bool(forKey: DefaultsKey.notchQueueEnabled)
+        default: return NotchSupport.modules().contains(module)
+        }
+    }
+
+    /// The page's name in the language the person chose.
+    public var title: String {
+        let language = L10n.shared.language
+        switch self {
+        case .lyrics: return FeatureStrings.notchMusicExtras(language).lyrics
+        case .queue: return FeatureStrings.notchMusicExtras(language).queue
+        default: return module.title(language)
+        }
+    }
+
+    public var symbol: String {
+        switch self {
+        case .lyrics: return "quote.bubble"
+        case .queue: return "list.bullet"
+        default: return module.symbol
+        }
+    }
 }
 
 /// Something that just happened, for the closed island to show for a while.
@@ -79,6 +104,8 @@ public extension ToolkitHost {
     static var closeIsland: () -> Void = {}
     /// Shows a notice in the closed island; false when it cannot.
     static var showNotice: (ToolkitNotice) -> Bool = { _ in false }
+    /// Whether the island already shows Claude by itself.
+    static var showsClaude: () -> Bool = { false }
     /// The island's window, so panels opened from it stay above it.
     static var islandWindow: () -> NSWindow? = { nil }
 }

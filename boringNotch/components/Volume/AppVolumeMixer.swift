@@ -8,6 +8,7 @@
 import AppKit
 import CoreAudio
 import Defaults
+import Toolkit
 
 @available(macOS 14.4, *)
 @MainActor
@@ -69,6 +70,11 @@ final class AppVolumeMixer: ObservableObject {
     /// Applies the volumes saved earlier. Does nothing when there are none.
     func restore() {
         if !volumes.isEmpty { start() }
+    }
+
+    /// The Toolkit's mixer is taking over. The volumes stay saved for when it is switched off again.
+    func standDown() {
+        for id in Set(running.keys).union(building.keys) { discard(id) }
     }
 
     func tabOpened() {
@@ -212,7 +218,7 @@ final class AppVolumeMixer: ObservableObject {
     }
 
     private func needsEngine(_ app: AudioApp?) -> Bool {
-        guard let app, permission == .granted, app.canChangeVolume else { return false }
+        guard let app, permission == .granted, app.canChangeVolume, !Toolkit.runs(.appVolumes) else { return false }
         // Back at 100%, the engine stays until the sound ends, because taking it away can click.
         return volumes[app.id] != nil || (app.isPlaying && running[app.id] != nil)
     }
