@@ -6,7 +6,7 @@ import SwiftUI
 
 /// The module's pages that live in the island.
 public enum ToolkitPage: String, CaseIterable, Identifiable, Sendable {
-    case notifications, downloads, notes, agents, captures, tools, mixer, watch, lyrics, queue
+    case notifications, downloads, notes, agents, captures, tools, mixer, watch, lyrics, queue, utilities, controls
 
     public var id: String { rawValue }
 
@@ -35,6 +35,16 @@ public enum ToolkitPage: String, CaseIterable, Identifiable, Sendable {
         case .mixer: return .mixer
         case .watch: return .watch
         case .lyrics, .queue: return .music
+        case .utilities, .controls: return .controls
+        }
+    }
+
+    /// The menu bar panel's section the page shows.
+    var section: PanelSectionID? {
+        switch self {
+        case .utilities: return .utilities
+        case .controls: return .controls
+        default: return nil
         }
     }
 
@@ -43,6 +53,7 @@ public enum ToolkitPage: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .lyrics: return NotchLyricsSupport.isEnabled()
         case .queue: return AppFeature.notchQueue.isAvailable && UserDefaults.standard.bool(forKey: DefaultsKey.notchQueueEnabled)
+        case .utilities, .controls: return section?.isAvailable == true
         default: return NotchSupport.modules().contains(module)
         }
     }
@@ -53,6 +64,7 @@ public enum ToolkitPage: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .lyrics: return FeatureStrings.notchMusicExtras(language).lyrics
         case .queue: return FeatureStrings.notchMusicExtras(language).queue
+        case .utilities, .controls: return section?.title(L10n.shared.s) ?? ""
         default: return module.title(language)
         }
     }
@@ -61,6 +73,7 @@ public enum ToolkitPage: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .lyrics: return "quote.bubble"
         case .queue: return "list.bullet"
+        case .utilities, .controls: return section?.symbolName ?? ""
         default: return module.symbol
         }
     }
@@ -115,4 +128,8 @@ public extension Toolkit {
     static func islandChanged(isOpen: Bool, page: ToolkitPage?) {
         NotchService.shared.islandChanged(expanded: isOpen, page: page?.module)
     }
+
+    /// A tool open in the island works with other windows, or is in the middle
+    /// of something, so a click elsewhere must not close it.
+    static var isUsingIsland: Bool { PanelInteractionState.shared.preventsPopoverDismissal }
 }

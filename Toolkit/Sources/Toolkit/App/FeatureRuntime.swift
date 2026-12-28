@@ -187,7 +187,7 @@ final class FeatureRuntime: ObservableObject {
         return AppFeature.neverSwitchedOn(isAvailable: \.isAvailable,
                                           boolFor: UserDefaults.standard.bool(forKey:),
                                           isSaved: { saved[$0] != nil })
-            .filter { offerableThisSession.contains($0) && !kept.contains($0) }
+            .filter { offerableThisSession.contains($0) && !kept.contains($0) && !$0.installedByDefault }
     }
 
     /// Stops offering these features as unused. A later one that turns out

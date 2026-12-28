@@ -441,11 +441,22 @@ extension AppFeature {
     private static let savedOnEveryMac: Set<String> = [DefaultsKey.scrollInverterHorizontalEnabled]
 
     /// Nothing runs until it is switched on in the Features page. The system
-    /// readings are the exception: they ask for no permission and read only
-    /// while something shows them.
+    /// readings are an exception: they ask for no permission and read only
+    /// while something shows them. So are the tools of the Utilities and
+    /// Controls menus, which are listed from the start: a utility waits for
+    /// its click and a control for its own switch, which starts off.
     var installedByDefault: Bool {
         switch self {
-        case .notch, .monitorCPU, .monitorGPU, .monitorMemory, .monitorNetwork, .monitorDisk, .monitorPower:
+        case .notch, .monitorCPU, .monitorGPU, .monitorMemory, .monitorNetwork, .monitorDisk, .monitorPower,
+             // Utilities
+             .quickLauncher, .cleaner, .homebrew, .appUpdates, .mediaTools, .clipboardHistory, .windowLayout,
+             .uninstaller, .urlCleaner, .cleaningMode, .screenOCR, .colorPicker, .screenshot, .screenRecorder,
+             .cameraPreview, .scratchpad, .commandBar, .portManager,
+             // Controls
+             .scrollInverter, .smoothScroll, .linearScroll, .focusFollowsMouse, .mouseAcceleration, .mouseNavigation,
+             .mouseButtonShortcuts, .switcher, .finderCutPaste, .autoQuit, .shelf, .windowMaximizer, .dockPreview,
+             .keyboardDebounce, .dockClick, .spacesOrder, .middleClick, .textSnippets, .superKey, .radialMenu,
+             .mouseClickDebounce:
             return true
         default:
             return false

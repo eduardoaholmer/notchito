@@ -1177,7 +1177,8 @@ enum Defaults {
         DefaultsKey.mouseButtonExceptions: [String](),
         DefaultsKey.middleClickExceptions: [String](),
         DefaultsKey.superKeyExceptions: [String](),
-        DefaultsKey.switcherEnabled: true,
+        // Listed from the start, so off until its own switch says otherwise.
+        DefaultsKey.switcherEnabled: false,
         DefaultsKey.switcherTakeOverSystemShortcuts: false,
         DefaultsKey.switcherShortcut: "command:48",
         DefaultsKey.switcherWindowShortcut: GlobalShortcut.switcherWindowDefault.storageValue,
@@ -1470,7 +1471,7 @@ enum Defaults {
         DefaultsKey.panelControlSmoothScroll: true,
         DefaultsKey.panelControlMouseClickDebounce: true,
         DefaultsKey.panelControlSpacesOrder: true,
-        DefaultsKey.panelControlWindowsExpanded: false,
+        DefaultsKey.panelControlWindowsExpanded: true,
         DefaultsKey.panelControlInputExpanded: false,
         DefaultsKey.panelControlFilesExpanded: false,
         DefaultsKey.panelShowKeepAwake: true,
@@ -1707,7 +1708,7 @@ enum Defaults {
         DefaultsKey.scratchpadTextSize: ScratchpadSupport.defaultTextSize,
         DefaultsKey.micMuteActive: false,
         DefaultsKey.micMuteMenuBarIndicator: true,  // owner's call: on by default in 3.1.8 (badge only shows while muted)
-        DefaultsKey.quickLauncherShortcutEnabled: true,
+        DefaultsKey.quickLauncherShortcutEnabled: false,
         DefaultsKey.quickLauncherShortcut: GlobalShortcut.quickLauncherDefault.storageValue,
         DefaultsKey.quickLauncherHiddenItems: "",
         DefaultsKey.panelUtilityQuickLauncher: true,

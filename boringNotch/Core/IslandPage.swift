@@ -22,6 +22,8 @@ extension NotchViews {
         case .downloads: return .downloads
         case .captures: return .captures
         case .tools: return .tools
+        case .utilities: return .utilities
+        case .controls: return .controls
         case .watch: return .watch
         case .home, .shelf, .clipboard, .claude, .timer, .system, .sound, .sections: return nil
         }
@@ -93,6 +95,8 @@ extension NotchViews {
         case .downloads: return "d"
         case .captures: return "s"
         case .tools: return "t"
+        case .utilities: return "u"
+        case .controls: return "k"
         case .timer: return "r"
         case .system: return "i"
         case .sound: return "v"
@@ -130,6 +134,7 @@ extension NotchViews {
         case .downloads: return CGSize(width: 600, height: 270)
         case .captures: return CGSize(width: 680, height: 270)
         case .tools: return CGSize(width: 620, height: 280)
+        case .utilities, .controls: return CGSize(width: 660, height: 380)
         case .watch: return CGSize(width: 620, height: 300)
         case .sections: return IslandSectionsView.size(pages: Self.available.count)
         }

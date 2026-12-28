@@ -205,6 +205,7 @@ struct PanelSection<Content: View>: View {
     private let content: (Bool) -> Content
     @State private var collapsed: Bool
     @State private var editing = false
+    @Environment(\.notchPresentation) private var notchPresentation
 
     init(_ id: PanelSectionID, title: String, collapsible: Bool = true,
          @ViewBuilder content: @escaping () -> Content) {
@@ -256,7 +257,8 @@ struct PanelSection<Content: View>: View {
                 }
                 .buttonStyle(.plain)
             } else {
-                sectionTitle(title)
+                // The island already says which page this is.
+                if !notchPresentation { sectionTitle(title) }
                 Spacer(minLength: 0)
             }
             if supportsEditing {

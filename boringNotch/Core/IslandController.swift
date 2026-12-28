@@ -90,6 +90,8 @@ final class IslandController: ObservableObject {
             highlightedPage = nil
         }
         coordinator.currentView = page
+        // Switches and tools are worked through at leisure, so the pointer may wander off.
+        if page == .utilities || page == .controls, isOpen { holdOpen() }
     }
 
     /// To the grid, and from it back to where the person was.
@@ -119,7 +121,10 @@ final class IslandController: ObservableObject {
                 MainActor.assumeIsolated { self?.handle(event) == true ? nil : event }
             },
             NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
-                MainActor.assumeIsolated { self?.close() }
+                MainActor.assumeIsolated {
+                    guard let self, !self.isWorkingElsewhere else { return }
+                    self.close()
+                }
             },
             NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] event in
                 MainActor.assumeIsolated { self?.clicked(event) }
@@ -128,9 +133,12 @@ final class IslandController: ObservableObject {
         ].compactMap { $0 }
     }
 
+    /// One of the utilities is open, and what it needs may be outside of the island.
+    private var isWorkingElsewhere: Bool { coordinator.currentView == .utilities && Toolkit.isUsingIsland }
+
     /// A click in the transparent part of the island's window, or in another window of the app, is a click elsewhere.
     private func clicked(_ event: NSEvent) {
-        guard let island = openIsland, !isMenuOpen else { return }
+        guard let island = openIsland, !isMenuOpen, !isWorkingElsewhere else { return }
         if event.window === island.window {
             if !island.model.isMouseHovering(), !island.model.isMouseNearButtons() { close() }
         } else if let window = event.window, window.level.rawValue < island.window.level.rawValue {

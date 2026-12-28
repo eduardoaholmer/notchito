@@ -17,7 +17,7 @@ public struct ToolkitPageView: View {
     /// and queue have no controls to put there.
     private var hasBand: Bool {
         switch page {
-        case .lyrics, .queue: return false
+        case .lyrics, .queue, .utilities, .controls: return false
         default: return true
         }
     }
@@ -58,6 +58,33 @@ public struct ToolkitPageView: View {
         case .watch: NotchWatchView(size: size)
         case .lyrics: SongPage(extra: .lyrics)
         case .queue: SongPage(extra: .queue)
+        case .utilities: MenuPage(size: size) { UtilitiesPage() }
+        case .controls: MenuPage(size: size) { QuickControlsSection(collapsible: false) }
+        }
+    }
+}
+
+/// One of the menu bar panel's lists, in the island.
+private struct MenuPage<Content: View>: View {
+    let size: CGSize
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        ScrollView {
+            content.frame(width: size.width).padding(.bottom, 4)
+        }
+        .scrollIndicators(.never)
+        .notchScrollEdgeFade()
+    }
+}
+
+private struct UtilitiesPage: View {
+    @State private var mediaHost = MediaWorkspaceHost()
+
+    var body: some View {
+        UtilitiesSection(mediaHost: mediaHost, collapsible: false) {
+            // The lock takes the whole screen.
+            NotchService.shared.perform { CleaningModeManager.shared.activate() }
         }
     }
 }

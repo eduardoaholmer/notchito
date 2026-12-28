@@ -25,7 +25,8 @@ enum IslandButton: Hashable, Identifiable {
         case .right:
             return (Defaults[.settingsIconInNotch] ? [.action(.settings)] : []) + [.page(.sound)]
                 + (Defaults[.colorPickerInNotch] ? [.action(.pickColor)] : [])
-        case .bottom: return [.page(.home)]
+        case .bottom:
+            return [NotchViews.controls, .home, .utilities].filter(\.isAvailable).map(IslandButton.page)
         }
     }
 

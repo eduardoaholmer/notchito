@@ -456,7 +456,7 @@ struct ContentView: View {
                     case .sound:
                         // One engine at a time holds the sound of the apps.
                         if ToolkitPage.mixer.isAvailable { ToolkitPageView(.mixer) } else { SoundView() }
-                    case .lyrics, .queue, .notes, .agents, .notifications, .downloads, .captures, .tools, .watch:
+                    case .lyrics, .queue, .notes, .agents, .notifications, .downloads, .captures, .tools, .watch, .utilities, .controls:
                         if let page = coordinator.currentView.toolkitPage { ToolkitPageView(page) }
                     }
                 }

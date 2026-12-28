@@ -38,6 +38,8 @@ public enum NotchViews: String, CaseIterable, Identifiable {
     case downloads
     case captures
     case tools
+    case utilities
+    case controls
     case timer
     case system
     case sound

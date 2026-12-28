@@ -2327,11 +2327,19 @@ struct PanelRowGroup<Item: Hashable, Row: View>: View {
 
     var body: some View {
         if !items.isEmpty {
-            rows
+            // The island is wide and short: a long list goes in two columns.
+            if notchPresentation, !showsDragHandles, items.count > 3 {
+                HStack(alignment: .top, spacing: 8) {
+                    rows(items.prefix((items.count + 1) / 2))
+                    rows(items.suffix(items.count / 2))
+                }
+            } else {
+                rows(items[...])
+            }
         }
     }
 
-    private var rows: some View {
+    private func rows(_ items: ArraySlice<Item>) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(items.enumerated()), id: \.element) { index, item in
                 if index > 0 {
