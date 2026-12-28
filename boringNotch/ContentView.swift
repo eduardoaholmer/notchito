@@ -134,6 +134,8 @@ struct ContentView: View {
         }()
         
         ZStack(alignment: .top) {
+            // Behind the island, which they come out of.
+            IslandButtonsView()
             VStack(spacing: 0) {
                 let mainLayout = NotchLayout()
                     .frame(
@@ -688,7 +690,7 @@ struct ContentView: View {
                 repeat {
                     try? await Task.sleep(for: .milliseconds(100))
                     guard !Task.isCancelled else { return }
-                } while vm.notchState == .open && (controller.isMenuOpen || isPointerWhereThePageChanged)
+                } while vm.notchState == .open && (controller.isMenuOpen || isPointerWhereThePageChanged || vm.isMouseNearButtons())
                 
                 await MainActor.run {
                     withAnimation(animationSpring) {

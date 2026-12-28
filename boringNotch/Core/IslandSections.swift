@@ -14,9 +14,9 @@ struct IslandSectionsView: View {
     @ObservedObject private var microphone = MicrophoneMute.shared
     @ObservedObject private var keepAwake = KeepAwake.shared
 
-    private static let columns = 7
-    private static let tileHeight: CGFloat = 60
-    private static let spacing: CGFloat = 6
+    static let columns = 6
+    private static let tileHeight: CGFloat = 80
+    private static let spacing: CGFloat = 8
     private static let actionHeight: CGFloat = 30
 
     static func size(pages: Int) -> CGSize {
@@ -30,8 +30,11 @@ struct IslandSectionsView: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Self.spacing), count: Self.columns),
                       spacing: Self.spacing) {
                 ForEach(NotchViews.available) { page in
-                    SectionTile(page: page) { controller.show(page) }
-                        .frame(height: Self.tileHeight)
+                    SectionTile(page: page, isCurrent: page == controller.previousPage,
+                                isHighlighted: page == (controller.highlightedPage ?? controller.previousPage)) {
+                        controller.show(page)
+                    }
+                    .frame(height: Self.tileHeight)
                 }
             }
             HStack(spacing: Self.spacing) {
@@ -57,35 +60,57 @@ struct IslandSectionsView: View {
 
 private struct SectionTile: View {
     let page: NotchViews
+    /// The page the grid was opened from.
+    let isCurrent: Bool
+    /// The page the Return key opens.
+    let isHighlighted: Bool
     let open: () -> Void
     @State private var isHovering = false
 
+    private var tint: Color {
+        switch page {
+        case .home: return .pink
+        case .timer: return .orange
+        default: return .white.opacity(0.85)
+        }
+    }
+
     var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
         Button(action: open) {
             VStack(spacing: 6) {
                 Image(systemName: page.symbol)
-                    .font(.system(size: 17, weight: .medium))
-                    .frame(height: 20)
+                    .font(.system(size: 20, weight: .medium))
+                    .foregroundStyle(tint)
+                    .frame(height: 24)
                 Text(verbatim: page.title)
-                    .font(.system(size: 10, weight: .medium))
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.white)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
+                KeyHint(text: String(page.letter).uppercased())
             }
-            .padding(.horizontal, 4)
-            .padding(.top, 4)
+            .padding(.horizontal, 6)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(.white.opacity(isHovering ? 0.18 : 0.08), in: .rect(cornerRadius: 12))
+            .background(.white.opacity(isHovering ? 0.18 : isHighlighted ? 0.12 : 0.06), in: shape)
+            .overlay { shape.strokeBorder(.white.opacity(isHighlighted ? 0.5 : 0.05), lineWidth: 1) }
             .overlay(alignment: .topTrailing) {
-                KeyCap(text: String(page.letter).uppercased()).padding(5)
+                if isCurrent {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.white.opacity(0.7))
+                        .padding(7)
+                }
             }
-            .contentShape(.rect(cornerRadius: 12))
+            .contentShape(shape)
         }
-        .buttonStyle(.plain)
-        .foregroundStyle(.white)
+        .buttonStyle(IslandPressStyle())
         .onHover { isHovering = $0 }
         .animation(.smooth(duration: 0.15), value: isHovering)
+        .animation(.smooth(duration: 0.15), value: isHighlighted)
         .help(Text(verbatim: [page.title, page.shortcut.keys].compactMap { $0 }.joined(separator: "  ")))
         .accessibilityLabel(Text(verbatim: page.title))
+        .accessibilityAddTraits(isCurrent ? .isSelected : [])
     }
 }
 
@@ -103,14 +128,14 @@ private struct SectionAction: View {
                     .font(.system(size: 11, weight: .medium))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                KeyCap(text: action.shortcut?.keys ?? "\(number)")
+                KeyHint(text: action.shortcut?.keys ?? "\(number)")
             }
             .padding(.horizontal, 6)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(isOn ? Color.yellow.opacity(0.25) : .white.opacity(isHovering ? 0.18 : 0.08), in: .capsule)
+            .background(isOn ? Color.yellow.opacity(0.25) : .white.opacity(isHovering ? 0.18 : 0.06), in: .capsule)
             .contentShape(.capsule)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IslandPressStyle())
         .foregroundStyle(isOn ? .yellow : .white)
         .onHover { isHovering = $0 }
         .animation(.smooth(duration: 0.15), value: isHovering)
@@ -119,55 +144,34 @@ private struct SectionAction: View {
     }
 }
 
-/// A key drawn small, beside what it does.
-struct KeyCap: View {
+/// The key that does the same as the button it is on.
+private struct KeyHint: View {
     let text: String
 
     var body: some View {
         Text(verbatim: text)
-            .font(.system(size: 9, weight: .semibold, design: .rounded))
-            .foregroundStyle(.white.opacity(0.6))
+            .font(.system(size: 10, weight: .medium, design: .rounded))
+            .foregroundStyle(.white.opacity(0.5))
             .lineLimit(1)
             .fixedSize()
-            .padding(.horizontal, 4)
-            .frame(minWidth: 14, minHeight: 14)
-            .background(.white.opacity(0.1), in: .rect(cornerRadius: 4))
             .accessibilityHidden(true)
     }
 }
 
-/// The left side of the open island: the way to the grid, and where the person is.
+/// The left side of the open island: the name of the page, which also leads to the grid.
 struct IslandTitle: View {
     @ObservedObject private var coordinator = BoringViewCoordinator.shared
-    @ObservedObject private var controller = IslandController.shared
-    /// The page to go back to from the grid.
-    @State private var lastPage = NotchViews.home
-
-    private var isGrid: Bool { coordinator.currentView == .sections }
 
     var body: some View {
-        HStack(spacing: 7) {
-            Button { controller.show(isGrid ? lastPage : .sections) } label: {
-                Image(systemName: isGrid ? "square.grid.2x2.fill" : "square.grid.2x2")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(.white)
-                    .frame(width: 30, height: 24)
-                    .background(.white.opacity(isGrid ? 0.2 : 0.1), in: .capsule)
-                    .contentShape(.capsule)
-            }
-            .buttonStyle(.plain)
-            .help(Text(verbatim: [NotchViews.sections.title, NotchViews.sections.shortcut.keys]
-                .compactMap { $0 }.joined(separator: "  ")))
-            .accessibilityLabel(Text(verbatim: NotchViews.sections.title))
+        Button { IslandController.shared.toggleGrid() } label: {
             Text(verbatim: coordinator.currentView.title)
-                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(.white)
                 .lineLimit(1)
-            if let keys = coordinator.currentView.shortcut.keys { KeyCap(text: keys) }
+                .contentTransition(.opacity)
+                .contentShape(.rect)
         }
-        .padding(.leading, 2)
-        .onChange(of: coordinator.currentView, initial: true) { _, page in
-            if page != .sections { lastPage = page }
-        }
+        .buttonStyle(.plain)
+        .padding(.leading, 4)
     }
 }

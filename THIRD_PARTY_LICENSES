@@ -5,7 +5,8 @@ Vorssaint (https://github.com/vorssaint/vorssaint-utils)
 Copyright (C) 2026 Vorssaint
 
 The Toolkit and FinderNewFile folders, and parts of
-boringNotch/components/Volume/MixerRender.swift and AppVolumeEngine.swift, come from
+boringNotch/components/Volume/MixerRender.swift and AppVolumeEngine.swift and of
+boringNotch/Core/IslandButtons.swift, come from
 Vorssaint 3.4.7 and were changed for Notchito in December 2026. They are licensed
 under the GNU General Public License, version 3 or later. See LICENSE. Notchito is
 not affiliated with Vorssaint and does not use its name, logo or icon as its own.

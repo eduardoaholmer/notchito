@@ -23,6 +23,10 @@ final class IslandController: ObservableObject {
     @Published private(set) var staysOpen = false
     /// Menus opened from a page take the pointer away from the island.
     private(set) var isMenuOpen = false
+    /// The page to go back to from the grid.
+    @Published private(set) var previousPage = NotchViews.home
+    /// The page the arrow keys are on in the grid.
+    @Published private(set) var highlightedPage: NotchViews?
 
     private let coordinator = BoringViewCoordinator.shared
     private var monitors: [Any] = []
@@ -81,7 +85,17 @@ final class IslandController: ObservableObject {
     /// Changes the page without touching what keeps the island open.
     func show(_ page: NotchViews) {
         guard coordinator.currentView != page else { return }
+        if page == .sections {
+            previousPage = coordinator.currentView
+            highlightedPage = nil
+        }
         coordinator.currentView = page
+    }
+
+    /// To the grid, and from it back to where the person was.
+    func toggleGrid() {
+        guard coordinator.currentView == .sections else { return show(.sections) }
+        show(previousPage.isAvailable ? previousPage : .home)
     }
 
     func close() {
@@ -118,7 +132,7 @@ final class IslandController: ObservableObject {
     private func clicked(_ event: NSEvent) {
         guard let island = openIsland, !isMenuOpen else { return }
         if event.window === island.window {
-            if !island.model.isMouseHovering() { close() }
+            if !island.model.isMouseHovering(), !island.model.isMouseNearButtons() { close() }
         } else if let window = event.window, window.level.rawValue < island.window.level.rawValue {
             close()
         }
@@ -159,6 +173,16 @@ final class IslandController: ObservableObject {
     }
 
     private func handleSectionKey(_ event: NSEvent) -> Bool {
+        switch event.keyCode {
+        case 123: return moveHighlight(by: -1)
+        case 124: return moveHighlight(by: 1)
+        case 125: return moveHighlight(by: IslandSectionsView.columns)
+        case 126: return moveHighlight(by: -IslandSectionsView.columns)
+        case 36, 76:
+            show(highlightedPage ?? previousPage)
+            return true
+        default: break
+        }
         guard let key = event.charactersIgnoringModifiers?.lowercased().first else { return false }
         if let page = NotchViews.available.first(where: { $0.letter == key }) {
             show(page)
@@ -170,6 +194,13 @@ final class IslandController: ObservableObject {
             return true
         }
         return false
+    }
+
+    private func moveHighlight(by step: Int) -> Bool {
+        let pages = NotchViews.available
+        let index = pages.firstIndex(of: highlightedPage ?? previousPage) ?? 0
+        if pages.indices.contains(index + step) { highlightedPage = pages[index + step] }
+        return true
     }
 
     private func handleMusicKey(_ event: NSEvent) -> Bool {
@@ -208,7 +239,7 @@ final class IslandController: ObservableObject {
     func fitWindow(of model: BoringViewModel, to size: CGSize) {
         guard let window = islands().first(where: { $0.model === model })?.window else { return }
         shrinkTask?.cancel()
-        let height = max(windowSize.height, size.height + shadowPadding)
+        let height = max(windowSize.height, size.height + shadowPadding + IslandButtonLayout.bottomRoom)
         if height > window.frame.height { setHeight(height, of: window) }
     }
 

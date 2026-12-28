@@ -222,6 +222,13 @@ class BoringViewModel: NSObject, ObservableObject {
         return false
     }
 
+    /// Over the buttons around the open island, or on the way to them.
+    @MainActor func isMouseNearButtons(position: NSPoint = NSEvent.mouseLocation) -> Bool {
+        guard notchState == .open, let frame = getScreenFrame(screenUUID) else { return false }
+        return IslandButtonLayout.isNear(CGPoint(x: position.x - frame.midX, y: frame.maxY - position.y),
+                                         island: notchSize, menuBar: closedNotchSize.height)
+    }
+
     func open() {
         let size = pageSize
         IslandController.shared.fitWindow(of: self, to: size)
