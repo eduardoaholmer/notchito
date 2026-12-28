@@ -151,6 +151,9 @@
 		F38DE6482D8243E7008B5C6D /* BatteryActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F38DE6472D8243E2008B5C6D /* BatteryActivityManager.swift */; };
 		ED0A0CC12F00000000C0DE03 /* Toolkit in Frameworks */ = {isa = PBXBuildFile; productRef = ED0A0CC12F00000000C0DE02 /* Toolkit */; };
 		ED0A0CC12F00000000C0DE05 /* NowPlayingAdapter in Embed Frameworks */ = {isa = PBXBuildFile; productRef = ED0A0CC12F00000000C0DE04 /* NowPlayingAdapter */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		ED0A0CD12F00000000C0DE02 /* NotchitoFinderNewFile.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = ED0A0CD12F00000000C0DE03 /* NotchitoFinderNewFile.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		ED0A0CD12F00000000C0DE04 /* FinderNewFileSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0A0CD12F00000000C0DE05 /* FinderNewFileSupport.swift */; };
+		ED0A0CD12F00000000C0DE06 /* FinderNewFileStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0A0CD12F00000000C0DE07 /* FinderNewFileStrings.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -160,6 +163,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 11F7484E2EC9AABA00F841DB;
 			remoteInfo = BoringNotchXPCHelper;
+		};
+		ED0A0CD12F00000000C0DE08 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 14CEF40A2C5CAED200855D72 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = ED0A0CD12F00000000C0DE01;
+			remoteInfo = NotchitoFinderNewFile;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -185,6 +195,17 @@
 				ED0A0CC12F00000000C0DE05 /* NowPlayingAdapter in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED0A0CD12F00000000C0DE09 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				ED0A0CD12F00000000C0DE02 /* NotchitoFinderNewFile.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -323,6 +344,9 @@
 		B1F747F82EC7E94000F841DB /* LottieView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LottieView.swift; sourceTree = "<group>"; };
 		B1FEB4982C7686630066EBBC /* PanGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanGesture.swift; sourceTree = "<group>"; };
 		F38DE6472D8243E2008B5C6D /* BatteryActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryActivityManager.swift; sourceTree = "<group>"; };
+		ED0A0CD12F00000000C0DE03 /* NotchitoFinderNewFile.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotchitoFinderNewFile.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED0A0CD12F00000000C0DE05 /* FinderNewFileSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Toolkit/Sources/Toolkit/Core/FinderNewFileSupport.swift; sourceTree = SOURCE_ROOT; };
+		ED0A0CD12F00000000C0DE07 /* FinderNewFileStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Toolkit/Sources/Toolkit/Core/FinderNewFileStrings.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -333,6 +357,13 @@
 			);
 			target = 11F7484E2EC9AABA00F841DB /* BoringNotchXPCHelper */;
 		};
+		ED0A0CD12F00000000C0DE0A /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = ED0A0CD12F00000000C0DE01 /* NotchitoFinderNewFile */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -342,6 +373,7 @@
 		ED0A0CA42F00000000C0E101 /* Core */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Core; sourceTree = "<group>"; };
 		112FB72F2CCF12CC0015238C /* private */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = private; sourceTree = "<group>"; };
 		11F748502EC9AABA00F841DB /* BoringNotchXPCHelper */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (11F7485C2EC9AABA00F841DB /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = BoringNotchXPCHelper; sourceTree = "<group>"; };
+		ED0A0CD12F00000000C0DE0B /* FinderNewFile */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (ED0A0CD12F00000000C0DE0A /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = FinderNewFile; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -371,6 +403,13 @@
 				111BE95D2ECD71E10079DD4E /* AsyncXPCConnection in Frameworks */,
 				B1628B922CC260C0003D8DF3 /* SwiftUIIntrospect in Frameworks */,
 				ED0A0CC12F00000000C0DE03 /* Toolkit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED0A0CD12F00000000C0DE0C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -571,6 +610,9 @@
 				112B0EB62E30DD0F00562D6C /* mediaremote-adapter */,
 				14CEF4142C5CAED300855D72 /* boringNotch */,
 				11F748502EC9AABA00F841DB /* BoringNotchXPCHelper */,
+				ED0A0CD12F00000000C0DE0B /* FinderNewFile */,
+				ED0A0CD12F00000000C0DE05 /* FinderNewFileSupport.swift */,
+				ED0A0CD12F00000000C0DE07 /* FinderNewFileStrings.swift */,
 				14CEF4132C5CAED300855D72 /* Products */,
 				14D031EC2C689DB70096E6A1 /* Frameworks */,
 			);
@@ -581,6 +623,7 @@
 			children = (
 				14CEF4122C5CAED300855D72 /* Notchito.app */,
 				11F7484F2EC9AABA00F841DB /* BoringNotchXPCHelper.xpc */,
+				ED0A0CD12F00000000C0DE03 /* NotchitoFinderNewFile.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -820,11 +863,13 @@
 				14CEF4102C5CAED300855D72 /* Resources */,
 				B1ECFA062C6FE58A002ACD87 /* Embed Frameworks */,
 				11F748412EC8051E00F841DB /* Embed XPC Services */,
+				ED0A0CD12F00000000C0DE09 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				11F7485A2EC9AABA00F841DB /* PBXTargetDependency */,
+				ED0A0CD12F00000000C0DE0F /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				112FB72F2CCF12CC0015238C /* private */,
@@ -855,6 +900,28 @@
 			productReference = 14CEF4122C5CAED300855D72 /* Notchito.app */;
 			productType = "com.apple.product-type.application";
 		};
+		ED0A0CD12F00000000C0DE01 /* NotchitoFinderNewFile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ED0A0CD12F00000000C0DE10 /* Build configuration list for PBXNativeTarget "NotchitoFinderNewFile" */;
+			buildPhases = (
+				ED0A0CD12F00000000C0DE0E /* Sources */,
+				ED0A0CD12F00000000C0DE0C /* Frameworks */,
+				ED0A0CD12F00000000C0DE0D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				ED0A0CD12F00000000C0DE0B /* FinderNewFile */,
+			);
+			name = NotchitoFinderNewFile;
+			packageProductDependencies = (
+			);
+			productName = NotchitoFinderNewFile;
+			productReference = ED0A0CD12F00000000C0DE03 /* NotchitoFinderNewFile.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -866,6 +933,9 @@
 				LastUpgradeCheck = 1640;
 				TargetAttributes = {
 					11F7484E2EC9AABA00F841DB = {
+						CreatedOnToolsVersion = 16.4;
+					};
+					ED0A0CD12F00000000C0DE01 = {
 						CreatedOnToolsVersion = 16.4;
 					};
 					14CEF4112C5CAED300855D72 = {
@@ -905,6 +975,7 @@
 			targets = (
 				14CEF4112C5CAED300855D72 /* boringNotch */,
 				11F7484E2EC9AABA00F841DB /* BoringNotchXPCHelper */,
+				ED0A0CD12F00000000C0DE01 /* NotchitoFinderNewFile */,
 			);
 		};
 /* End PBXProject section */
@@ -928,6 +999,13 @@
 				B17266E12C6532560031BA0D /* Localizable.xcstrings in Resources */,
 				E5A1C0022F0A000100C0DE00 /* InfoPlist.xcstrings in Resources */,
 				14A7E5972C65FD31008C1BE9 /* boring.m4a in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED0A0CD12F00000000C0DE0D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1067,6 +1145,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		ED0A0CD12F00000000C0DE0E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED0A0CD12F00000000C0DE04 /* FinderNewFileSupport.swift in Sources */,
+				ED0A0CD12F00000000C0DE06 /* FinderNewFileStrings.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -1074,6 +1161,11 @@
 			isa = PBXTargetDependency;
 			target = 11F7484E2EC9AABA00F841DB /* BoringNotchXPCHelper */;
 			targetProxy = 11F748592EC9AABA00F841DB /* PBXContainerItemProxy */;
+		};
+		ED0A0CD12F00000000C0DE0F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = ED0A0CD12F00000000C0DE01 /* NotchitoFinderNewFile */;
+			targetProxy = ED0A0CD12F00000000C0DE08 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1361,6 +1453,64 @@
 			};
 			name = Release;
 		};
+		ED0A0CD12F00000000C0DE11 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = FinderNewFile/FinderNewFile.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FinderNewFile/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Notchito · New File";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.eduardoaholmer.notchito.finder-new-file";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		ED0A0CD12F00000000C0DE12 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = FinderNewFile/FinderNewFile.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FinderNewFile/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Notchito · New File";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.eduardoaholmer.notchito.finder-new-file";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1387,6 +1537,15 @@
 			buildConfigurations = (
 				14CEF4222C5CAED400855D72 /* Debug */,
 				14CEF4232C5CAED400855D72 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		ED0A0CD12F00000000C0DE10 /* Build configuration list for PBXNativeTarget "NotchitoFinderNewFile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED0A0CD12F00000000C0DE11 /* Debug */,
+				ED0A0CD12F00000000C0DE12 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

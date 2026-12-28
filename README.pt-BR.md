@@ -30,6 +30,15 @@ Mudanças feitas desde dezembro de 2026, a partir do commit [`b7611bb`](https://
 - **Um volume para cada app.** Abaixe ou silencie um app sem mexer nos outros. Precisa do macOS 14.4 e da permissão de Gravação de Áudio do Sistema, que é como o macOS permite isso. Nada é salvo nem enviado.
 - **Microfone e saída de som.** Silencie todos os microfones pelo notch ou com um atalho que você escolhe, e defina onde o som toca. O notch fechado mostra quando o microfone está mudo e avisa se o que está em uso não pode ser silenciado, como o de um iPhone.
 - **Histórico de copiados.** Vem desativado, fica só na memória e ignora gerenciadores de senha.
+- **Uma ilha que muda de tamanho.** Cada página abre no tamanho dela. ⌥⌘M abre a música e ⌥⌘G abre a grade de seções, que mostra a letra de cada uma. Os atalhos podem ser trocados em **Ajustes > Atalhos**.
+- **Central de funções.** Mais de 70 funções adaptadas do Vorssaint, quase todas desligadas até você ligar. Função desligada não é carregada, e as permissões só são pedidas quando você liga algo que precisa delas.
+  - Janelas e Dock: alternador de janelas, encaixe nas bordas, prévias no Dock, ordem fixa dos Espaços e proteção contra ⌘Q sem querer.
+  - Mouse e teclado: rolagem, botões, gestos, textos prontos e tecla super.
+  - Arquivos e busca: barra de comando, painel rápido, menu radial, links limpos, instalador de DMG e "Novo arquivo" no Finder.
+  - Captura e mídia: captura com anotações, texto e QR da tela, gravação com editor e conversão de mídia.
+  - Manutenção: limpeza, desinstalador, atualizações de apps, Homebrew, portas, brilho de monitores e alertas do sistema.
+  - Ilha: notificações, downloads, letras, fila da música, notas e outros agentes de IA.
+- **Painel na barra de menu.** Clique no ícone para ver as leituras e os botões das funções ligadas.
 - **Identidade própria.** Nome, ícone e identificador do app novos. O atualizador automático do projeto original está desativado.
 
 ### Como funciona a integração com o Claude Code
@@ -49,6 +58,8 @@ Para conectar, abra **Ajustes > Claude**, copie a configuração dos hooks e jun
 - O volume do Zoom, do Teams, do Discord e de apps de produção musical não pode ser mudado, para não atrapalhar o compartilhamento de tela e o tempo do áudio neles.
 - O mudo age nos controles do microfone. A Siri e alguns apps de chamada podem contornar esses controles, então confira na chamada se você está mudo.
 - Dois apps mudando o volume do mesmo app, como o Notchito e o Vorssaint, fazem o som dele tocar duas vezes.
+- O mesmo vale para as outras funções: se o Vorssaint e o Notchito usarem a mesma tecla ou o mesmo gesto, os dois respondem. Desligue a função em um deles.
+- Os links temporários de captura e o controle de ventoinhas do Vorssaint não foram trazidos.
 - Ir para o terminal traz o app para a frente, não a janela ou aba exata.
 
 ## Como compilar
@@ -72,7 +83,8 @@ xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -configuration Rel
 - O [Boring Notch](https://github.com/TheBoredTeam/boring.notch), do TheBoredTeam e de quem contribuiu com ele, é a base deste app.
 - O [MediaRemoteAdapter](https://github.com/ungive/mediaremote-adapter) e o [NotchDrop](https://github.com/Lakr233/NotchDrop) são usados pelo projeto original.
 - A [libwebp](https://chromium.googlesource.com/webm/libwebp), do Google, grava os arquivos WEBP.
-- O [Vorssaint](https://github.com/vorssaint/vorssaint-utils), sob a GPL-3.0-or-later, é a origem de parte do código de áudio do volume por app. O Notchito não tem vínculo com ele.
+- O [Vorssaint](https://github.com/vorssaint/vorssaint-utils), sob a GPL-3.0-or-later, é a origem das pastas `Toolkit` e `FinderNewFile` e de parte do código de áudio do volume por app. O Notchito não tem vínculo com ele.
+- O [cgif](https://github.com/dloebl/cgif) grava os GIFs, e os documentos em branco do "Novo arquivo" são do [MenuWish](https://github.com/Goonwb/MenuWish).
 
 Veja os avisos completos em [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
 

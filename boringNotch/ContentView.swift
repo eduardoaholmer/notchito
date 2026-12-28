@@ -573,7 +573,12 @@ struct ContentView: View {
                 )
 
             HStack {
-                if useMusicVisualizer {
+                if useMusicVisualizer, ToolkitEqualizerBars.isAvailable {
+                    ToolkitEqualizerBars(
+                        isPlaying: musicManager.isPlaying,
+                        tint: Defaults[.coloredSpectrogram] ? Color(nsColor: musicManager.avgColor) : .gray)
+                        .matchedGeometryEffect(id: "spectrum", in: albumArtNamespace)
+                } else if useMusicVisualizer {
                     Rectangle()
                         .fill(
                             Defaults[.coloredSpectrogram]

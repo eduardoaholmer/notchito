@@ -23,7 +23,8 @@ let package = Package(
         .target(
             name: "Toolkit",
             dependencies: ["VMStatisticsCompat", "HIDEventSystem", "CoreAudioTapCompat", "RecorderGIFCodec"],
-            resources: [.copy("Resources/agent-prices.json"), .copy("Resources/now-playing.pl")]
+            resources: [.copy("Resources/agent-prices.json"), .copy("Resources/now-playing.pl"),
+                        .copy("Resources/FinderNewFileTemplates")]
         ),
         .target(name: "NowPlayingAdapter")
     ]

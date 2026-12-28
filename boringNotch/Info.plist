@@ -2,6 +2,19 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleAllowMixedLocalizations</key>
+	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>io.github.eduardoaholmer.notchito.finder-new-file</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>notchito-new-file</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
@@ -9,24 +22,24 @@
 	</dict>
 	<key>NSAudioCaptureUsageDescription</key>
 	<string>Notchito changes the volume of each app. Nothing is saved or sent.</string>
-	<key>CFBundleAllowMixedLocalizations</key>
-	<true/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Notchito shows the accessories you connect and turns Bluetooth off during sleep if you ask it to.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Notchito shows your calendar events.</string>
-	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>Notchito shows your reminders in the calendar.</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Notchito records your voice only when you turn the microphone on in a screen recording.</string>
+	<key>NSCameraUseContinuityCameraDeviceType</key>
+	<true/>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>Notchito opens and saves the files you choose on the Desktop.</string>
 	<key>NSDocumentsFolderUsageDescription</key>
 	<string>Notchito opens and saves the files you choose in Documents.</string>
 	<key>NSDownloadsFolderUsageDescription</key>
 	<string>Notchito shows finished downloads and organizes the ones you ask it to.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Notchito records your voice only when you turn the microphone on in a screen recording.</string>
 	<key>NSNetworkVolumesUsageDescription</key>
 	<string>Notchito opens the files you choose on network drives.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Notchito shows your reminders in the calendar.</string>
 	<key>NSRemovableVolumesUsageDescription</key>
 	<string>Notchito opens the files you choose on external drives.</string>
 	<key>SUEnableAutomaticChecks</key>
@@ -35,6 +48,17 @@
 	<true/>
 	<key>SUEnableInstallerLauncherService</key>
 	<true/>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.eduardoaholmer.notchito.finder-new-file.reorder</string>
+		</dict>
+	</array>
 	<key>UTImportedTypeDeclarations</key>
 	<array>
 		<dict/>

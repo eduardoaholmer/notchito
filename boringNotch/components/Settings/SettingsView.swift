@@ -55,6 +55,9 @@ struct SettingsView: View {
                 NavigationLink(value: "Claude") {
                     Label("Claude", systemImage: "terminal")
                 }
+                NavigationLink(value: "Tools") {
+                    Label("Tools", systemImage: "square.grid.2x2")
+                }
                 NavigationLink(value: "Shortcuts") {
                     Label("Shortcuts", systemImage: "keyboard")
                 }
@@ -91,6 +94,8 @@ struct SettingsView: View {
                     Shelf()
                 case "Claude":
                     ClaudeSettings()
+                case "Tools":
+                    ToolHubSettings()
                 case "Shortcuts":
                     Shortcuts()
                 case "Extensions":
@@ -130,6 +135,26 @@ struct SettingsView: View {
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("AccentColorChanged"))) { _ in
             accentColorUpdateTrigger = UUID()
         }
+    }
+}
+
+struct ToolHubSettings: View {
+    var body: some View {
+        Form {
+            Section {
+                Button("Open the tool hub") { Toolkit.openSettings() }
+            } header: {
+                Text("Tool hub")
+            } footer: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Switch each tool on or off, choose its shortcuts and see the permissions it needs. A tool that is off is not loaded.")
+                    Text("It also opens from the menu bar icon.")
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("Tools")
     }
 }
 

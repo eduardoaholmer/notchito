@@ -7,13 +7,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This app uses AppleEvents to control music"
+            "value" : "Notchito controls music players, the Finder and the system switches you use. Nothing is sent."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Notchito usa eventos da Apple para controlar a música"
+            "value" : "O Notchito controla os apps de música, o Finder e os ajustes do sistema que você usa. Nada é enviado."
           }
         }
       }
@@ -24,6 +24,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Notchito muda o volume de cada app. Nada é salvo nem enviado."
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito mostra os acessórios que você conecta e desliga o Bluetooth no repouso, se você pedir."
+          }
+        }
+      }
+    },
+    "NSCalendarsFullAccessUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito mostra os eventos do seu calendário."
           }
         }
       }
@@ -62,6 +82,66 @@
         }
       }
     },
+    "NSDesktopFolderUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito abre e salva os arquivos que você escolhe na Mesa."
+          }
+        }
+      }
+    },
+    "NSDocumentsFolderUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito abre e salva os arquivos que você escolhe em Documentos."
+          }
+        }
+      }
+    },
+    "NSDownloadsFolderUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito mostra os downloads concluídos e organiza os que você pedir."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito grava a sua voz só quando você liga o microfone em uma gravação de tela."
+          }
+        }
+      }
+    },
+    "NSNetworkVolumesUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito abre os arquivos que você escolhe em discos de rede."
+          }
+        }
+      }
+    },
+    "NSRemindersFullAccessUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito mostra os seus lembretes no calendário."
+          }
+        }
+      }
+    },
     "NSRemindersUsageDescription" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -75,6 +155,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Notchito usa os Lembretes para mostrá-los junto com o calendário"
+          }
+        }
+      }
+    },
+    "NSRemovableVolumesUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito abre os arquivos que você escolhe em discos externos."
           }
         }
       }

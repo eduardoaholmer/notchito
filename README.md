@@ -30,6 +30,15 @@ Changes since December 2026, on top of upstream commit [`b7611bb`](https://githu
 - **A volume for each app.** Turn down or mute one app without changing the others. Needs macOS 14.4 and the System Audio Recording permission, which is how macOS lets an app do this. Nothing is saved or sent.
 - **Microphone and sound output.** Mute every microphone from the notch or with a shortcut you choose, and pick where the sound plays. The closed notch shows when the microphone is muted, and warns you if the one in use can't be, such as an iPhone.
 - **Clipboard history.** Off by default, kept in memory only, and skips password managers.
+- **An island that changes size.** Each page opens at its own size. ⌥⌘M opens music and ⌥⌘G opens the grid of sections, which shows the letter for each one. Shortcuts can be changed in **Settings > Shortcuts**.
+- **Tool hub.** More than 70 tools adapted from Vorssaint, almost all of them off until you switch them on. A tool that is off is not loaded, and permissions are only requested when you switch on something that needs them.
+  - Windows and Dock: window switcher, edge snapping, Dock previews, fixed Space order and protection against an accidental ⌘Q.
+  - Mouse and keyboard: scrolling, buttons, gestures, text snippets and a super key.
+  - Files and search: command bar, quick panel, radial menu, clean links, DMG installer and "New File" in the Finder.
+  - Capture and media: annotated screenshots, text and QR codes from the screen, recording with an editor and media conversion.
+  - Maintenance: cleaner, uninstaller, app updates, Homebrew, ports, monitor brightness and system alerts.
+  - Island: notifications, downloads, lyrics, music queue, notes and other AI agents.
+- **Menu bar panel.** Click the icon for the readings and buttons of the tools that are on.
 - **Its own identity.** New name, icon and bundle identifier. The upstream automatic updater is turned off.
 
 ### How the Claude Code integration works
@@ -49,6 +58,8 @@ To connect it, open **Settings > Claude**, copy the hook configuration and merge
 - The volume of Zoom, Teams, Discord and music production apps can't be changed, so that screen sharing and audio timing keep working in them.
 - Muting works on the controls of the microphone. Siri and some call apps can work around them, so check in the call that you are muted.
 - Two apps that change the volume of the same app, such as Notchito and Vorssaint, make its sound play twice.
+- The same goes for the other tools: if Vorssaint and Notchito use the same key or gesture, both respond. Switch the tool off in one of them.
+- Vorssaint's temporary capture links and fan control were not brought over.
 - Going to the terminal brings the app to the front, not the exact window or tab.
 
 ## Building
@@ -72,7 +83,8 @@ xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -configuration Rel
 - [Boring Notch](https://github.com/TheBoredTeam/boring.notch), by TheBoredTeam and its contributors, is the base of this app.
 - [MediaRemoteAdapter](https://github.com/ungive/mediaremote-adapter) and [NotchDrop](https://github.com/Lakr233/NotchDrop) are used by the original project.
 - [libwebp](https://chromium.googlesource.com/webm/libwebp), by Google, writes WEBP files.
-- [Vorssaint](https://github.com/vorssaint/vorssaint-utils), licensed under GPL-3.0-or-later, is where part of the audio code for the volume of each app comes from. Notchito is not affiliated with it.
+- [Vorssaint](https://github.com/vorssaint/vorssaint-utils), licensed under GPL-3.0-or-later, is where the `Toolkit` and `FinderNewFile` folders and part of the audio code for the volume of each app come from. Notchito is not affiliated with it.
+- [cgif](https://github.com/dloebl/cgif) writes the GIFs, and the blank documents of "New File" come from [MenuWish](https://github.com/Goonwb/MenuWish).
 
 See [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES) for the full notices.
 

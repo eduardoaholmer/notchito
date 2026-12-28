@@ -84,6 +84,11 @@ public enum Toolkit {
         AppDelegate.current?.refreshMenuBarIcon()
     }
 
+    /// Requests from the "New File" menu of the Finder extension.
+    public static func open(_ urls: [URL]) {
+        FinderNewFileService.handleOpenURLs(urls)
+    }
+
     public static func openSettings() {
         AppDelegate.current?.openSettingsWindow()
     }

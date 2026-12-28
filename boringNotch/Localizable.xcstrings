@@ -1231,6 +1231,16 @@
         }
       }
     },
+    "It also opens from the menu bar icon." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ela também abre pelo ícone na barra de menu."
+          }
+        }
+      }
+    },
     "Keep awake" : {
       "localizations" : {
         "pt-BR" : {
@@ -1461,6 +1471,16 @@
         }
       }
     },
+    "Open the tool hub" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir a central de funções"
+          }
+        }
+      }
+    },
     "Play sound here" : {
       "localizations" : {
         "pt-BR" : {
@@ -1551,6 +1571,16 @@
         }
       }
     },
+    "Switch each tool on or off, choose its shortcuts and see the permissions it needs. A tool that is off is not loaded." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligue ou desligue cada função, escolha os atalhos dela e veja as permissões de que precisa. Função desligada não é carregada."
+          }
+        }
+      }
+    },
     "The screen can turn off" : {
       "localizations" : {
         "pt-BR" : {
@@ -1597,6 +1627,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este microfone não pode ser silenciado"
+          }
+        }
+      }
+    },
+    "Tool hub" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Central de funções"
+          }
+        }
+      }
+    },
+    "Tools" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferramentas"
           }
         }
       }

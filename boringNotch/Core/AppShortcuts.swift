@@ -88,11 +88,11 @@ struct IslandShortcutsView: View {
                 KeyboardShortcuts.Recorder(for: command.name) { _ in changes += 1 }
             }
             if let owner = AppShortcuts.conflict(for: command.name) {
-                Label("Already used by \\(owner)", systemImage: "exclamationmark.triangle.fill")
+                Label("Already used by \(owner)", systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
                     .foregroundStyle(.orange)
             }
         }
-        .id("\\(command.id)-\\(changes)")
+        .id("\(command.id)-\(changes)")
     }
 }

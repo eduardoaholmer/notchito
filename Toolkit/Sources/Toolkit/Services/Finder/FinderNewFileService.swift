@@ -212,7 +212,7 @@ enum FinderNewFileService {
             do {
                 _ = try FinderNewFileCreator.create(item, in: directory,
                     templateDirectory: FinderNewFileTemplateStore.directory,
-                    bundledTemplates: Bundle.main.resourceURL?.appendingPathComponent("FinderNewFileTemplates", isDirectory: true))
+                    bundledTemplates: Bundle.module.resourceURL?.appendingPathComponent("FinderNewFileTemplates", isDirectory: true))
             } catch {
                 // Do not open a new modal alert while AppKit is quitting.
                 NSLog("Notchito Finder New File: creation failed: %@", error.localizedDescription)
