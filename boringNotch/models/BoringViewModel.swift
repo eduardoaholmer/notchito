@@ -77,25 +77,20 @@ class BoringViewModel: NSObject, ObservableObject {
     /// Where the pointer was when the notch last changed size by itself.
     var pointerAtPageChange: NSPoint?
 
-    private func pageSize(_ page: NotchViews? = nil, isCameraExpanded: Bool? = nil) -> CGSize {
-        let isCameraExpanded = isCameraExpanded ?? self.isCameraExpanded
-        return (page ?? coordinator.currentView)
-            .size(isCameraExpanded: isCameraExpanded && webcamManager.cameraAvailable)
+    private var pageSize: CGSize {
+        coordinator.currentView.size(isCameraExpanded: isCameraExpanded && webcamManager.cameraAvailable)
     }
 
     private func setupPageObserver() {
-        // These publish just before the property changes, hence the values are passed on.
-        coordinator.$currentView.dropFirst().removeDuplicates()
-            .sink { [weak self] page in
+        // These publish just before the property changes. Resizing right there would draw the old page
+        // once more and leave it on screen, so it waits for the change to be made.
+        coordinator.$currentView.dropFirst().removeDuplicates().map { _ in }
+            .merge(with: $isCameraExpanded.dropFirst().removeDuplicates().map { _ in })
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] in
                 guard let self, self.notchState == .open else { return }
-                self.resize(to: self.pageSize(page))
-                DispatchQueue.main.async { IslandController.shared.pageDidChange() }
-            }
-            .store(in: &cancellables)
-        $isCameraExpanded.dropFirst().removeDuplicates()
-            .sink { [weak self] isExpanded in
-                guard let self, self.notchState == .open else { return }
-                self.resize(to: self.pageSize(isCameraExpanded: isExpanded))
+                self.resize(to: self.pageSize)
+                IslandController.shared.pageDidChange()
             }
             .store(in: &cancellables)
     }
@@ -228,7 +223,7 @@ class BoringViewModel: NSObject, ObservableObject {
     }
 
     func open() {
-        let size = pageSize()
+        let size = pageSize
         IslandController.shared.fitWindow(of: self, to: size)
         self.pointerAtPageChange = nil
         self.notchSize = size

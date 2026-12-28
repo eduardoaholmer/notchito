@@ -1081,12 +1081,32 @@
         }
       }
     },
+    "Actions" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ações"
+          }
+        }
+      }
+    },
     "Allow it under System Audio Recording, in Privacy & Security." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permita em Gravação de Áudio do Sistema, em Privacidade e Segurança."
+          }
+        }
+      }
+    },
+    "Already used by %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já está em uso por: %@"
           }
         }
       }
@@ -1101,12 +1121,52 @@
         }
       }
     },
+    "Awake" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acordado"
+          }
+        }
+      }
+    },
     "Back" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voltar"
+          }
+        }
+      }
+    },
+    "Camera" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmera"
+          }
+        }
+      }
+    },
+    "Captures" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capturas"
+          }
+        }
+      }
+    },
+    "Color" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cor"
           }
         }
       }
@@ -1157,6 +1217,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Forçar"
+          }
+        }
+      }
+    },
+    "Functions" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funções"
           }
         }
       }
@@ -1221,12 +1291,32 @@
         }
       }
     },
+    "Microphone" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Microfone"
+          }
+        }
+      }
+    },
     "Microphone muted" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Microfone mudo"
+          }
+        }
+      }
+    },
+    "Music" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Música"
           }
         }
       }
@@ -1311,12 +1401,32 @@
         }
       }
     },
+    "Notch" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilha"
+          }
+        }
+      }
+    },
     "Notchito can't change the volume of apps" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Notchito não pode mudar o volume dos apps"
+          }
+        }
+      }
+    },
+    "Notes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas"
           }
         }
       }
@@ -1337,6 +1447,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ligado até você desligar"
+          }
+        }
+      }
+    },
+    "Open the notch" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir a ilha"
           }
         }
       }
@@ -1371,6 +1491,16 @@
         }
       }
     },
+    "Sections" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seções"
+          }
+        }
+      }
+    },
     "See the use of each program" : {
       "localizations" : {
         "pt-BR" : {
@@ -1397,6 +1527,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar conta-gotas no notch"
+          }
+        }
+      }
+    },
+    "Show the song" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar a música"
           }
         }
       }
@@ -1437,6 +1577,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O volume por app precisa do macOS 14.4."
+          }
+        }
+      }
+    },
+    "These work from any app. With the grid open, the letter on each section is enough, and Esc closes the notch." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funcionam em qualquer app. Com a grade aberta, basta a letra de cada seção, e Esc fecha a ilha."
           }
         }
       }

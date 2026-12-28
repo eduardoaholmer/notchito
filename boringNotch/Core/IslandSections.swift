@@ -163,11 +163,10 @@ struct IslandTitle: View {
                 .font(.system(size: 12, weight: .semibold, design: .rounded))
                 .foregroundStyle(.white)
                 .lineLimit(1)
-                .contentTransition(.opacity)
             if let keys = coordinator.currentView.shortcut.keys { KeyCap(text: keys) }
         }
         .padding(.leading, 2)
-        .onChange(of: coordinator.currentView, initial: true) { old, page in
+        .onChange(of: coordinator.currentView, initial: true) { _, page in
             if page != .sections { lastPage = page }
         }
     }

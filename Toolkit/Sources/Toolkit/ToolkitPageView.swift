@@ -71,19 +71,19 @@ private struct CapturesPage: View {
     var body: some View {
         RecentCapturesView(onClose: nil, notchSize: size)
             .notchBand(leading: {
-                HStack(spacing: 4) {
+                HStack(spacing: 6) {
                     if AppFeature.screenshot.isAvailable {
-                        NotchPillButton(title: FeatureStrings.screenshot(l10n.language).pageTitle) {
+                        NotchPillButton(title: FeatureStrings.screenshot(l10n.language).pageTitle, prominent: true) {
                             NotchService.shared.perform { ScreenshotService.shared.capture() }
                         }
                     }
                     if AppFeature.screenRecorder.isAvailable {
-                        NotchPillButton(title: FeatureStrings.recorder(l10n.language).pageTitle) {
+                        NotchPillButton(title: FeatureStrings.recorder(l10n.language).pageTitle, prominent: true) {
                             NotchService.shared.perform { ScreenRecorderService.shared.toggle() }
                         }
                     }
                     if AppFeature.screenOCR.isAvailable {
-                        NotchPillButton(title: AppFeature.screenOCR.hubTitle(l10n.s, hub: FeatureStrings.hub(l10n.language), language: l10n.language)) {
+                        NotchPillButton(title: AppFeature.screenOCR.hubTitle(l10n.s, hub: FeatureStrings.hub(l10n.language), language: l10n.language), prominent: true) {
                             NotchService.shared.perform { ScreenTextService.shared.capture() }
                         }
                     }

@@ -219,6 +219,7 @@ struct MusicControlsView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .center)
+        .overlay(alignment: .trailing) { SongPages() }
     }
 
     private var activeSlots: [MusicControlButton] {
@@ -294,6 +295,19 @@ struct MusicControlsView: View {
             return .primary
         case .all, .one:
             return .red
+        }
+    }
+}
+
+/// The words of the song and what plays next, when those functions are on.
+private struct SongPages: View {
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach([NotchViews.lyrics, .queue].filter(\.isAvailable)) { page in
+                HoverButton(icon: page.symbol, scale: .medium) { IslandController.shared.show(page) }
+                    .help(Text(verbatim: page.title))
+                    .accessibilityLabel(Text(verbatim: page.title))
+            }
         }
     }
 }

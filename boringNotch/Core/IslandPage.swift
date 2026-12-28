@@ -58,6 +58,8 @@ extension NotchViews {
         case .system: return String(localized: "System")
         case .sound: return String(localized: "Sound")
         case .sections: return String(localized: "Sections")
+        case .notes: return String(localized: "Notes")
+        case .captures: return String(localized: "Captures")
         default: return toolkitPage?.title ?? ""
         }
     }
@@ -119,7 +121,7 @@ extension NotchViews {
         case .timer: return CGSize(width: 580, height: 180)
         case .claude: return CGSize(width: 640, height: 240)
         case .clipboard: return CGSize(width: 680, height: 230)
-        case .system: return CGSize(width: 660, height: 250)
+        case .system: return CGSize(width: 660, height: 225)
         case .sound: return CGSize(width: 640, height: 250)
         case .lyrics, .queue: return CGSize(width: 580, height: 300)
         case .notes: return CGSize(width: 580, height: 330)
@@ -127,7 +129,7 @@ extension NotchViews {
         case .notifications: return CGSize(width: 580, height: 310)
         case .downloads: return CGSize(width: 600, height: 270)
         case .captures: return CGSize(width: 680, height: 270)
-        case .tools: return CGSize(width: 620, height: 300)
+        case .tools: return CGSize(width: 620, height: 280)
         case .watch: return CGSize(width: 620, height: 300)
         case .sections: return IslandSectionsView.size(pages: Self.available.count)
         }
