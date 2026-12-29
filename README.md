@@ -31,6 +31,13 @@ Changes since December 2026, on top of upstream commit [`b7611bb`](https://githu
 - **Microphone and sound output.** Mute every microphone from the notch or with a shortcut you choose, and pick where the sound plays. The closed notch shows when the microphone is muted, and warns you if the one in use can't be, such as an iPhone.
 - **Clipboard history.** Off by default, kept in memory only, and skips password managers.
 - **An island that changes size.** Each page opens at its own size. ⌥⌘M opens music and ⌥⌘G opens the grid of sections, which shows the letter for each one. Shortcuts can be changed in **Settings > Shortcuts**.
+- **Start page.** Small cards such as clock, weather, music, next events, tasks and apps, in profiles you arrange yourself. A profile can change by the hour or with a Focus.
+- **Agenda and tasks.** The calendars and reminders of the Mac, with a month, a day line, search, a warning before each event and a button to join the call.
+- **Weather.** Forecast by Open-Meteo under a drawn sky, for a city you type or for where you are. Only an approximate place is sent.
+- **Screen time and wellbeing.** Time per app, breaks, water, breathing and stretching. Off until you start them, and the numbers stay on the Mac.
+- **Translation.** On the Mac with Apple's languages (macOS 15 or later), or through a server you choose, such as Ollama or OpenAI.
+- **Code.** Reviews, builds and issues from GitHub, GitLab, Bitbucket and Jira, with tokens of your own kept in the keychain.
+- **Windows of their own.** Agenda, tasks, notes, translation and lyrics can leave the notch and stay in a glass window.
 - **Tool hub.** More than 70 tools adapted from Vorssaint, almost all of them off until you switch them on. A tool that is off is not loaded, and permissions are only requested when you switch on something that needs them.
   - Windows and Dock: window switcher, edge snapping, Dock previews, fixed Space order and protection against an accidental ⌘Q.
   - Mouse and keyboard: scrolling, buttons, gestures, text snippets and a super key.
