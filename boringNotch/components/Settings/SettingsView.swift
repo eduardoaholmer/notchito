@@ -900,6 +900,16 @@ struct About: View {
                     Text("Version info")
                 }
 
+                Section {
+                    aboutLink("Guide", "book", "#readme")
+                    aboutLink("Source code", "chevron.left.forwardslash.chevron.right", "")
+                    aboutLink("Licenses of what Notchito uses", "doc.text", "/blob/main/THIRD_PARTY_LICENSES")
+                } header: {
+                    Text("Help and licenses")
+                } footer: {
+                    Text("Notchito is free, with no trial, account or key.")
+                }
+
                 HStack(spacing: 30) {
                     Spacer(minLength: 0)
                     Button {
@@ -938,6 +948,10 @@ struct About: View {
             //            .controlSize(.extraLarge)
         }
         .navigationTitle("About")
+    }
+
+    private func aboutLink(_ title: LocalizedStringKey, _ symbol: String, _ path: String) -> some View {
+        Link(destination: URL(string: "https://github.com/eduardoaholmer/notchito" + path)!) { Label(title, systemImage: symbol) }
     }
 }
 

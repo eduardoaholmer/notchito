@@ -35,6 +35,7 @@ Changes since December 2026, on top of upstream commit [`b7611bb`](https://githu
 - **Agenda and tasks.** The calendars and reminders of the Mac, with a month, a day line, search, a warning before each event and a button to join the call.
 - **Weather.** Forecast by Open-Meteo under a drawn sky, for a city you type or for where you are. Only an approximate place is sent.
 - **Screen time and wellbeing.** Time per app, breaks, water, breathing and stretching. Off until you start them, and the numbers stay on the Mac.
+- **Apple Health.** A small iPhone app, in `NotchitoPhone`, sends your activity rings, steps, water, sleep, resting heart rate and workouts to the Wellbeing page. Water logged on one shows on the other. You pair them with a code; they talk only on the local network, encrypted, with no account and no server.
 - **Translation.** On the Mac with Apple's languages (macOS 15 or later), or through a server you choose, such as Ollama or OpenAI.
 - **Code.** Reviews, builds and issues from GitHub, GitLab, Bitbucket and Jira, with tokens of your own kept in the keychain.
 - **Windows of their own.** Agenda, tasks, notes, translation and lyrics can leave the notch and stay in a glass window.
@@ -84,6 +85,12 @@ Without an Apple developer certificate, a Release build must have Hardened Runti
 xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -configuration Release \
   CODE_SIGN_IDENTITY=- ENABLE_HARDENED_RUNTIME=NO build
 ```
+
+### The iPhone app
+
+1. Create `NotchitoPhone/Team.xcconfig` with the line `DEVELOPMENT_TEAM = ` and your Apple team. A free account works, but iOS then asks you to install the app again every 7 days.
+2. Open `NotchitoPhone/NotchitoPhone.xcodeproj`, choose your iPhone and press Run. It needs iOS 17 or later.
+3. On the Mac, open Settings → Panels → Pair an iPhone, and read the code with the iPhone.
 
 ## Credits and license
 

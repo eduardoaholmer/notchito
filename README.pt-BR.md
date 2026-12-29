@@ -31,6 +31,21 @@ Mudanças feitas desde dezembro de 2026, a partir do commit [`b7611bb`](https://
 - **Microfone e saída de som.** Silencie todos os microfones pelo notch ou com um atalho que você escolhe, e defina onde o som toca. O notch fechado mostra quando o microfone está mudo e avisa se o que está em uso não pode ser silenciado, como o de um iPhone.
 - **Histórico de copiados.** Vem desativado, fica só na memória e ignora gerenciadores de senha.
 - **Uma ilha que muda de tamanho.** Cada página abre no tamanho dela. ⌥⌘M abre a música e ⌥⌘G abre a grade de seções, que mostra a letra de cada uma. Os atalhos podem ser trocados em **Ajustes > Atalhos**.
+- **Início.** Cartões pequenos, como relógio, clima, música, próximos eventos, tarefas e apps, em perfis que você organiza.
+  O perfil pode trocar por horário ou com um Foco.
+- **Agenda e tarefas.** Os calendários e lembretes do Mac, com mês, linha do dia, busca, aviso antes de cada evento e
+  botão para entrar na reunião.
+- **Clima.** Previsão do Open-Meteo sob um céu desenhado, para uma cidade digitada ou para onde você está. Só um lugar
+  aproximado é enviado.
+- **Tempo de tela e bem-estar.** Tempo por app, pausas, água, respiração e alongamento. Desligados até você começar, e os
+  números ficam no Mac.
+- **Apple Saúde.** Um app pequeno de iPhone, em `NotchitoPhone`, envia anéis de atividade, passos, água, sono, batimento em
+  repouso e treinos para a página Bem-estar. A água anotada em um aparece no outro. O pareamento é por código, e os dois
+  conversam só pela rede local, com criptografia, sem conta nem servidor.
+- **Tradução.** No próprio Mac, com os idiomas da Apple (macOS 15 ou mais novo), ou por um servidor que você escolhe, como
+  Ollama ou OpenAI.
+- **Código.** Revisões, builds e tarefas do GitHub, GitLab, Bitbucket e Jira, com tokens seus guardados nas Chaves.
+- **Janelas próprias.** Agenda, tarefas, notas, tradução e letra podem sair do notch e ficar em uma janela de vidro.
 - **Central de funções.** Mais de 70 funções adaptadas do Vorssaint, quase todas desligadas até você ligar. Função desligada não é carregada, e as permissões só são pedidas quando você liga algo que precisa delas.
   - Janelas e Dock: alternador de janelas, encaixe nas bordas, prévias no Dock, ordem fixa dos Espaços e proteção contra ⌘Q sem querer.
   - Mouse e teclado: rolagem, botões, gestos, textos prontos e tecla super.
@@ -77,6 +92,13 @@ Sem um certificado de desenvolvedor da Apple, um build Release só abre com o Ha
 xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -configuration Release \
   CODE_SIGN_IDENTITY=- ENABLE_HARDENED_RUNTIME=NO build
 ```
+
+### O app de iPhone
+
+1. Crie `NotchitoPhone/Team.xcconfig` com a linha `DEVELOPMENT_TEAM = ` e a sua equipe da Apple. A conta gratuita serve,
+   mas o iOS pede para instalar o app de novo a cada 7 dias.
+2. Abra `NotchitoPhone/NotchitoPhone.xcodeproj`, escolha o seu iPhone e aperte Run. Precisa do iOS 17 ou mais novo.
+3. No Mac, abra Ajustes → Painéis → Parear um iPhone e leia o código com o iPhone.
 
 ## Créditos e licença
 

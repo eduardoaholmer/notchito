@@ -112,6 +112,16 @@
         }
       }
     },
+    "NSLocalNetworkUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito recebe os dados do Apple Saúde do iPhone que você parear, pela sua rede local."
+          }
+        }
+      }
+    },
     "NSLocationUsageDescription" : {
       "localizations" : {
         "pt-BR" : {

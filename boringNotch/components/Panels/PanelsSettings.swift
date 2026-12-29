@@ -73,6 +73,7 @@ struct PanelsSettings: View {
                 Stepper("Water a day: \(goals.water) ml", value: $goals.water, in: 500...5000, step: 250)
                 Stepper("Breathing a day: \(goals.mindfulMinutes) min", value: $goals.mindfulMinutes, in: 1...30)
             }
+            if wellbeing || PhoneHealth.shared.isPaired { PhoneHealthSettings() }
             TranslationSettings()
             CodeSettingsSection()
             Section {

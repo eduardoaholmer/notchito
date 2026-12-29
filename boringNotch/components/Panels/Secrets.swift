@@ -9,7 +9,7 @@ import Foundation
 import Security
 
 enum Secrets {
-    enum Name: String, CaseIterable { case translation, github, gitlab, bitbucket, jira }
+    enum Name: String, CaseIterable { case translation, github, gitlab, bitbucket, jira, phone }
 
     private static func query(_ name: Name) -> [String: Any] {
         [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: (Bundle.main.bundleIdentifier ?? "Notchito") + ".tokens",

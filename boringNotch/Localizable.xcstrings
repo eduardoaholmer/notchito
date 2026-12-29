@@ -1433,6 +1433,16 @@
         }
       }
     },
+    "Apple Health" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Saúde"
+          }
+        }
+      }
+    },
     "Apple, on this Mac" : {
       "localizations" : {
         "pt-BR" : {
@@ -1459,6 +1469,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os apps aparecem aqui quando usam som."
+          }
+        }
+      }
+    },
+    "At the desk" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No computador"
           }
         }
       }
@@ -1933,6 +1953,16 @@
         }
       }
     },
+    "Connected" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado"
+          }
+        }
+      }
+    },
     "Copied %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -1959,6 +1989,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copiar…"
+          }
+        }
+      }
+    },
+    "Core training" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treino de core"
           }
         }
       }
@@ -2049,6 +2089,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Criação"
+          }
+        }
+      }
+    },
+    "Cycling" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciclismo"
+          }
+        }
+      }
+    },
+    "Dance" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dança"
           }
         }
       }
@@ -2253,6 +2313,16 @@
         }
       }
     },
+    "Elliptical" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elíptico"
+          }
+        }
+      }
+    },
     "Empty the trash" : {
       "localizations" : {
         "pt-BR" : {
@@ -2319,6 +2389,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eventos"
+          }
+        }
+      }
+    },
+    "Exercise" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercício"
           }
         }
       }
@@ -2493,12 +2573,42 @@
         }
       }
     },
+    "Guide" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guia"
+          }
+        }
+      }
+    },
+    "Help and licenses" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuda e licenças"
+          }
+        }
+      }
+    },
     "High %@ · Low %@" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Máx. %1$@ · Mín. %2$@"
+          }
+        }
+      }
+    },
+    "Hiking" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trilha"
           }
         }
       }
@@ -2553,6 +2663,36 @@
         }
       }
     },
+    "Interval training" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treino intervalado"
+          }
+        }
+      }
+    },
+    "iPhone" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone"
+          }
+        }
+      }
+    },
+    "iPhone connected" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone conectado"
+          }
+        }
+      }
+    },
     "Issues" : {
       "localizations" : {
         "pt-BR" : {
@@ -2569,6 +2709,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ela também abre pelo ícone na barra de menu."
+          }
+        }
+      }
+    },
+    "Its readings are in the Wellbeing page." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados dele estão na página Bem-estar."
           }
         }
       }
@@ -2699,6 +2849,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deixar o notch descansar"
+          }
+        }
+      }
+    },
+    "Licenses of what Notchito uses" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licenças do que o Notchito usa"
           }
         }
       }
@@ -2963,6 +3123,16 @@
         }
       }
     },
+    "Movement" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimento"
+          }
+        }
+      }
+    },
     "Moving windows needs the Accessibility permission. The lock screen uses a part of macOS that Apple does not document, so an update may break it." : {
       "localizations" : {
         "pt-BR" : {
@@ -3049,6 +3219,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pescoço"
+          }
+        }
+      }
+    },
+    "Needs the Notchito app on the iPhone. The two talk only on your local network, encrypted with the key in the pairing code. There is no account and no server." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa do app Notchito no iPhone. Os dois conversam só pela sua rede local, com a chave que vai no código de pareamento. Não há conta nem servidor."
           }
         }
       }
@@ -3173,12 +3353,32 @@
         }
       }
     },
+    "None today" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum hoje"
+          }
+        }
+      }
+    },
     "Not available on this version of macOS" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não disponível nesta versão do macOS"
+          }
+        }
+      }
+    },
+    "Not connected" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não conectado"
           }
         }
       }
@@ -3209,6 +3409,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Notchito conta quanto tempo cada app fica na frente, a partir de agora. Os números ficam neste Mac."
+          }
+        }
+      }
+    },
+    "Notchito is free, with no trial, account or key." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito é gratuito, sem período de teste, conta ou chave."
           }
         }
       }
@@ -3343,6 +3553,16 @@
         }
       }
     },
+    "On the iPhone, open Notchito and point the camera at this code. It works for five minutes and only once." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No iPhone, abra o Notchito e aponte a câmera para este código. Ele vale por cinco minutos e uma única vez."
+          }
+        }
+      }
+    },
     "On this profile, in order" : {
       "localizations" : {
         "pt-BR" : {
@@ -3399,6 +3619,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Ajustes de idioma"
+          }
+        }
+      }
+    },
+    "Open Notchito on the iPhone, on the same Wi-Fi as this Mac." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o Notchito no iPhone, no mesmo Wi-Fi deste Mac."
           }
         }
       }
@@ -3483,6 +3713,36 @@
         }
       }
     },
+    "Pair an iPhone" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parear um iPhone"
+          }
+        }
+      }
+    },
+    "Pair an iPhone…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parear um iPhone…"
+          }
+        }
+      }
+    },
+    "Pairing code" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de pareamento"
+          }
+        }
+      }
+    },
     "Panels" : {
       "localizations" : {
         "pt-BR" : {
@@ -3519,6 +3779,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pegar uma cor"
+          }
+        }
+      }
+    },
+    "Pilates" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilates"
           }
         }
       }
@@ -3703,6 +3973,16 @@
         }
       }
     },
+    "Resting" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em repouso"
+          }
+        }
+      }
+    },
     "Restore" : {
       "localizations" : {
         "pt-BR" : {
@@ -3769,6 +4049,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gire os ombros para trás devagar, em círculos grandes."
+          }
+        }
+      }
+    },
+    "Rowing" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remo"
+          }
+        }
+      }
+    },
+    "Run" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrida"
           }
         }
       }
@@ -3933,6 +4233,16 @@
         }
       }
     },
+    "Show another code" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar outro código"
+          }
+        }
+      }
+    },
     "Show buttons around the notch" : {
       "localizations" : {
         "pt-BR" : {
@@ -4053,6 +4363,16 @@
         }
       }
     },
+    "Sleep" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sono"
+          }
+        }
+      }
+    },
     "Sleep in %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -4083,6 +4403,16 @@
         }
       }
     },
+    "Soccer" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Futebol"
+          }
+        }
+      }
+    },
     "Song and buttons on the lock screen" : {
       "localizations" : {
         "pt-BR" : {
@@ -4099,6 +4429,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Som"
+          }
+        }
+      }
+    },
+    "Source code" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código-fonte"
+          }
+        }
+      }
+    },
+    "Stairs" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escada"
+          }
+        }
+      }
+    },
+    "Stand" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em pé"
           }
         }
       }
@@ -4123,12 +4483,42 @@
         }
       }
     },
+    "Steps" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passos"
+          }
+        }
+      }
+    },
+    "Stop getting Apple Health from this iPhone?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar de receber o Apple Saúde deste iPhone?"
+          }
+        }
+      }
+    },
     "Storm" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tempestade"
+          }
+        }
+      }
+    },
+    "Strength training" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musculação"
           }
         }
       }
@@ -4179,6 +4569,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inverter os idiomas"
+          }
+        }
+      }
+    },
+    "Swimming" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natação"
           }
         }
       }
@@ -4263,6 +4663,16 @@
         }
       }
     },
+    "Tennis" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tênis"
+          }
+        }
+      }
+    },
     "The address must start with https." : {
       "localizations" : {
         "pt-BR" : {
@@ -4279,6 +4689,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não deu para ler a resposta."
+          }
+        }
+      }
+    },
+    "The code expired" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O código venceu"
           }
         }
       }
@@ -4309,6 +4729,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A previsão vem do Open-Meteo, que só recebe um lugar aproximado, nunca o seu endereço."
+          }
+        }
+      }
+    },
+    "The iPhone is paired" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O iPhone está pareado"
           }
         }
       }
@@ -4709,6 +5139,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ativar som"
+          }
+        }
+      }
+    },
+    "Unpair" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desparear"
+          }
+        }
+      }
+    },
+    "Unpair…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desparear…"
           }
         }
       }
@@ -27811,6 +28261,16 @@
         }
       }
     },
+    "Waiting for the iPhone" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando o iPhone"
+          }
+        }
+      }
+    },
     "Wake the notch, resting until %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -27827,6 +28287,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Andar"
+          }
+        }
+      }
+    },
+    "Walking" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caminhada"
           }
         }
       }
@@ -28461,6 +28931,26 @@
         }
       }
     },
+    "Workout" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treino"
+          }
+        }
+      }
+    },
+    "Workouts" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treinos"
+          }
+        }
+      }
+    },
     "Works with most media apps, including browsers, to detect what's playing. Note: This may be removed in a future macOS version." : {
       "localizations" : {
         "pt-BR" : {
@@ -28497,6 +28987,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ontem"
+          }
+        }
+      }
+    },
+    "Yoga" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ioga"
           }
         }
       }

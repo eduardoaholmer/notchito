@@ -167,6 +167,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         _ = AgendaStore.shared
         _ = ScreenTimeStore.shared
         _ = WellbeingStore.shared
+        PhoneHealth.shared.start()
         _ = ClosedRotation.shared
         LockScreenPlayer.shared.start()
         ProfileStore.shared.start()

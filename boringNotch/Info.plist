@@ -24,6 +24,10 @@
 	<string>Notchito changes the volume of each app. Nothing is saved or sent.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Notchito shows the accessories you connect and turns Bluetooth off during sleep if you ask it to.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_notchito-health._tcp</string>
+	</array>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Notchito shows your calendar events.</string>
 	<key>NSCameraUseContinuityCameraDeviceType</key>
@@ -34,6 +38,8 @@
 	<string>Notchito opens and saves the files you choose in Documents.</string>
 	<key>NSDownloadsFolderUsageDescription</key>
 	<string>Notchito shows finished downloads and organizes the ones you ask it to.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Notchito gets the Apple Health readings of the iPhone you pair, on your local network.</string>
 	<key>NSLocationUsageDescription</key>
 	<string>Notchito asks for the forecast of an approximate place. Your exact location is never sent.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

@@ -186,7 +186,19 @@ final class WellbeingStore: ObservableObject {
 
     func addWater(_ amount: Int) {
         turnDay(.now)
+        if PhoneHealth.shared.isPaired {
+            PhoneHealth.shared.addWater(amount)
+            return waterChanged()
+        }
         withAnimation(.smooth) { today.water = max(0, today.water + amount) }
+        save()
+    }
+
+    /// With an iPhone, the water is the one in Apple Health.
+    func waterChanged() {
+        guard PhoneHealth.shared.isPaired else { return }
+        turnDay(.now)
+        withAnimation(.smooth) { today.water = PhoneHealth.shared.water }
         save()
     }
 
@@ -407,6 +419,7 @@ struct WellbeingPage: View {
     @ObservedObject private var store = WellbeingStore.shared
     @Default(.wellbeing) private var isOn
     @Default(.compactPages) private var compactPages
+    @ObservedObject private var phone = PhoneHealth.shared
 
     var body: some View {
         if !isOn {
@@ -419,6 +432,8 @@ struct WellbeingPage: View {
             case .breathe: BreatheSession(session: session)
             default: StretchSession(session: session)
             }
+        } else if phone.isPaired, phone.isShowingBody {
+            BodyView()
         } else {
             HStack(spacing: 18) {
                 HealthRings(rings: store.rings).frame(width: 128, height: 128)
@@ -428,6 +443,7 @@ struct WellbeingPage: View {
                     legend("wind", "Breathing", "\(Int(store.today.mindful / 60))/\(store.goals.mindfulMinutes) min", PanelColor.mindful)
                     HStack(spacing: 5) {
                         RoundIconButton(symbol: "minus", title: "Remove a glass", tint: PanelColor.water) { store.addWater(-250) }
+                            .disabled(phone.isPaired && !phone.canRemoveWater)
                         PillButton(title: "250 ml", symbol: "cup.and.saucer.fill", tint: PanelColor.water) { store.addWater(250) }
                         PillButton(title: "500 ml", symbol: "waterbottle.fill", tint: PanelColor.water) { store.addWater(500) }
                     }

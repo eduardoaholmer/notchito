@@ -50,7 +50,9 @@ struct IslandHeaderActions: View {
     @ObservedObject private var agenda = AgendaStore.shared
     @ObservedObject private var tasks = TasksPageModel.shared
     @ObservedObject private var code = CodeStore.shared
+    @ObservedObject private var phone = PhoneHealth.shared
     @Default(.compactPages) private var compactPages
+    @Default(.wellbeing) private var countsWellbeing
 
     var body: some View {
         HStack(spacing: 5) {
@@ -79,6 +81,10 @@ struct IslandHeaderActions: View {
             case .code where !code.connected.isEmpty:
                 RoundIconButton(symbol: "arrow.clockwise", title: "Update", diameter: 22, action: code.refresh)
                 RoundIconButton(symbol: "gearshape", title: "Settings", diameter: 22) { SettingsWindowController.shared.showWindow(tab: "Panels") }
+            case .health where phone.isPaired && countsWellbeing:
+                RoundIconButton(symbol: phone.isShowingBody ? "desktopcomputer" : "figure", title: phone.isShowingBody ? "At the desk" : "Apple Health", diameter: 22) {
+                    withAnimation(.smooth(duration: 0.3)) { phone.isShowingBody.toggle() }
+                }
             case .translation:
                 RoundIconButton(symbol: "gearshape", title: "Settings", diameter: 22) { SettingsWindowController.shared.showWindow(tab: "Panels") }
             case .home:

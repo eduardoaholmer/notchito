@@ -53,3 +53,5 @@ build/
 *.xcarchive
 *.dSYM
 
+# The Apple team of whoever builds the iPhone app
+NotchitoPhone/Team.xcconfig

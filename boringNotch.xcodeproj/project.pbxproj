@@ -369,6 +369,7 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		ED0A0CA42F00000000C0DE01 /* Claude */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Claude; sourceTree = "<group>"; };
 		ED0A0CA42F00000000C0DF01 /* Tools */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Tools; sourceTree = "<group>"; };
+		ED0A0CA42F00000000C0E301 /* HealthLink */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = HealthLink; sourceTree = "<group>"; };
 		ED0A0CA42F00000000C0E201 /* Panels */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Panels; sourceTree = "<group>"; };
 		ED0A0CA42F00000000C0E001 /* Volume */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Volume; sourceTree = "<group>"; };
 		ED0A0CA42F00000000C0E101 /* Core */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Core; sourceTree = "<group>"; };
@@ -612,6 +613,7 @@
 				112B0EB62E30DD0F00562D6C /* mediaremote-adapter */,
 				14CEF4142C5CAED300855D72 /* boringNotch */,
 				11F748502EC9AABA00F841DB /* BoringNotchXPCHelper */,
+				ED0A0CA42F00000000C0E301 /* HealthLink */,
 				ED0A0CD12F00000000C0DE0B /* FinderNewFile */,
 				ED0A0CD12F00000000C0DE05 /* FinderNewFileSupport.swift */,
 				ED0A0CD12F00000000C0DE07 /* FinderNewFileStrings.swift */,
@@ -878,6 +880,7 @@
 				ED0A0CA42F00000000C0DE01 /* Claude */,
 				ED0A0CA42F00000000C0DF01 /* Tools */,
 				ED0A0CA42F00000000C0E201 /* Panels */,
+				ED0A0CA42F00000000C0E301 /* HealthLink */,
 				ED0A0CA42F00000000C0E001 /* Volume */,
 				ED0A0CA42F00000000C0E101 /* Core */,
 			);
