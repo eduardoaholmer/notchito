@@ -161,6 +161,18 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// The agenda reads what it is already allowed to; the counters only count once turned on.
+    @MainActor private func startPanels() {
+        guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
+        _ = AgendaStore.shared
+        _ = ScreenTimeStore.shared
+        _ = WellbeingStore.shared
+        _ = ClosedRotation.shared
+        LockScreenPlayer.shared.start()
+        ProfileStore.shared.start()
+        WindowSnap.shared.start()
+    }
+
     private func cleanupDragDetectors() {
         dragDetectors.values.forEach { detector in
             detector.stopMonitoring()
@@ -285,6 +297,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 if change.newValue { ClipboardHistory.shared.start() } else { ClipboardHistory.shared.stop() }
             }
         connectToolkit()
+        startPanels()
         if #available(macOS 14.4, *), !Toolkit.runs(.appVolumes) { AppVolumeMixer.shared.restore() }
         MicrophoneMute.shared.restoreAfterCrash()
         claudeIntegrationCancellable = Defaults.publisher(.claudeIntegration)

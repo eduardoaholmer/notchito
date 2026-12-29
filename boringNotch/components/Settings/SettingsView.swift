@@ -40,6 +40,9 @@ struct SettingsView: View {
                 NavigationLink(value: "Calendar") {
                     Label("Calendar", systemImage: "calendar")
                 }
+                NavigationLink(value: "Panels") {
+                    Label("Panels", systemImage: "rectangle.grid.2x2")
+                }
                 NavigationLink(value: "HUD") {
                     Label("HUDs", systemImage: "dial.medium.fill")
                 }
@@ -86,6 +89,8 @@ struct SettingsView: View {
                     Media()
                 case "Calendar":
                     CalendarSettings()
+                case "Panels":
+                    PanelsSettings()
                 case "HUD":
                     HUD()
                 case "Battery":
@@ -132,6 +137,9 @@ struct SettingsView: View {
         .background(Color(NSColor.windowBackgroundColor))
         .tint(.effectiveAccent)
         .id(accentColorUpdateTrigger)
+        .onReceive(NotificationCenter.default.publisher(for: SettingsWindowController.tabRequested)) { note in
+            if let tab = note.object as? String { selectedTab = tab }
+        }
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("AccentColorChanged"))) { _ in
             accentColorUpdateTrigger = UUID()
         }

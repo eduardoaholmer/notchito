@@ -66,6 +66,15 @@ class SettingsWindowController: NSWindowController {
         window.delegate = self
     }
     
+    /// Which tab the window is asked to show.
+    static let tabRequested = Notification.Name("NotchitoSettingsTabRequested")
+
+    func showWindow(tab: String) {
+        IslandController.shared.close()
+        showWindow()
+        NotificationCenter.default.post(name: Self.tabRequested, object: tab)
+    }
+
     func showWindow() {
         // Set app to regular mode first
         NSApp.setActivationPolicy(.regular)

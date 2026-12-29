@@ -112,6 +112,26 @@
         }
       }
     },
+    "NSLocationUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito busca a previsão de um lugar aproximado. A sua localização exata nunca é enviada."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchito busca a previsão de um lugar aproximado. A sua localização exata nunca é enviada."
+          }
+        }
+      }
+    },
     "NSMicrophoneUsageDescription" : {
       "localizations" : {
         "pt-BR" : {
@@ -137,7 +157,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Notchito mostra os seus lembretes no calendário."
+            "value" : "O Notchito mostra os seus lembretes e altera os que você cria, edita ou conclui."
           }
         }
       }

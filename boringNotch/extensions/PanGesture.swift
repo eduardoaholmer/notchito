@@ -104,6 +104,16 @@ private struct ScrollMonitor: NSViewRepresentable {
             endTask = nil
         }
 
+        /// Something under the pointer has more to show in this direction.
+        private func isOverList(_ event: NSEvent) -> Bool {
+            var view = event.window?.contentView.flatMap { $0.hitTest($0.superview?.convert(event.locationInWindow, from: nil) ?? event.locationInWindow) }
+            while let current = view {
+                if let list = current as? NSScrollView, let content = list.documentView, content.frame.height > list.contentView.bounds.height + 1 { return true }
+                view = current.superview
+            }
+            return false
+        }
+
         private func handleScroll(_ event: NSEvent) {
             if event.phase == .ended || event.momentumPhase == .ended {
                 if active {
@@ -123,6 +133,8 @@ private struct ScrollMonitor: NSViewRepresentable {
             let axisDominanceFactor: CGFloat = 1.5
             let isAxisDominant: Bool = direction.isHorizontal ? (absDX >= axisDominanceFactor * absDY) : (absDY >= axisDominanceFactor * absDX)
             guard isAxisDominant else { return }
+            // Over a list, scrolling is for the list.
+            if !direction.isHorizontal, isOverList(event) { return }
 
             // Scale non-precise (mouse wheel) scrolling deltas so they feel similar to
             // trackpad gestures.

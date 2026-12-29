@@ -27,6 +27,14 @@ public enum NotchState {
 /// The pages of the open island, in the order the grid shows them.
 public enum NotchViews: String, CaseIterable, Identifiable {
     case home
+    case dashboard
+    case calendar
+    case tasks
+    case weather
+    case screenTime
+    case health
+    case translation
+    case code
     case lyrics
     case queue
     case shelf

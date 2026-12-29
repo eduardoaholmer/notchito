@@ -85,7 +85,8 @@ class BoringViewModel: NSObject, ObservableObject {
         // These publish just before the property changes. Resizing right there would draw the old page
         // once more and leave it on screen, so it waits for the change to be made.
         coordinator.$currentView.dropFirst().removeDuplicates().map { _ in }
-            .merge(with: $isCameraExpanded.dropFirst().removeDuplicates().map { _ in })
+            .merge(with: $isCameraExpanded.dropFirst().removeDuplicates().map { _ in },
+                   Defaults.publisher(.compactPages, options: []).map { _ in })
             .receive(on: DispatchQueue.main)
             .sink { [weak self] in
                 guard let self, self.notchState == .open else { return }
@@ -258,7 +259,8 @@ class BoringViewModel: NSObject, ObservableObject {
     if !ShelfStateViewModel.shared.isEmpty && Defaults[.openShelfByDefault] {
             coordinator.currentView = .shelf
         } else if !coordinator.openLastTabByDefault || coordinator.currentView == .sections {
-            coordinator.currentView = .home
+            let start = NotchViews(rawValue: Defaults[.startPage]) ?? .home
+            coordinator.currentView = start.isAvailable ? start : .home
         }
         IslandController.shared.islandDidClose()
     }

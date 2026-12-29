@@ -32,6 +32,9 @@ struct ContentView: View {
     @ObservedObject var controller = IslandController.shared
     @ObservedObject var notices = IslandNotices.shared
     @ObservedObject var activities = ToolkitActivityCenter.shared
+    @ObservedObject var agendaAlerts = EventAlerts.shared
+    @ObservedObject var breakReminder = BreakReminder.shared
+    @ObservedObject var rotation = ClosedRotation.shared
     @State private var hoverTask: Task<Void, Never>?
     @State private var isHovering: Bool = false
     @State private var anyDropDebounceTask: Task<Void, Never>?
@@ -76,6 +79,10 @@ struct ContentView: View {
             chinWidth = 640
         } else if notice != nil {
             chinWidth = IslandNoticeView.width
+        } else if agendaAlert != nil {
+            chinWidth = AgendaAlertView.width
+        } else if sittingTooLong != nil {
+            chinWidth = BreakReminderView.width
         } else if !coordinator.expandingView.show && vm.notchState == .closed
             && claudeMonitor.alert != nil && !vm.hideOnClosed
         {
@@ -90,6 +97,8 @@ struct ContentView: View {
             chinWidth += 2 * MicrophoneActivityView.sideWidth
         } else if urgentActivity != nil {
             chinWidth += 2 * IslandActivityView.sideWidth
+        } else if let quietInformation {
+            chinWidth += 2 * quietInformation.sideWidth
         } else if (!coordinator.expandingView.show || coordinator.expandingView.type == .music)
             && vm.notchState == .closed && (musicManager.isPlaying || !musicManager.isPlayerIdle)
             && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed
@@ -110,6 +119,24 @@ struct ContentView: View {
         }
 
         return chinWidth
+    }
+
+    private var isClosedAndShown: Bool { vm.notchState == .closed && !vm.hideOnClosed }
+    private var agendaAlert: AgendaAlert? { isClosedAndShown ? agendaAlerts.current : nil }
+    private var sittingTooLong: TimeInterval? { isClosedAndShown && agendaAlert == nil ? breakReminder.sitting : nil }
+
+    /// When hovering does not open the notch, it offers the buttons of the song instead.
+    private var showsMusicButtons: Bool {
+        isClosedAndShown && isHovering && !Defaults[.openNotchOnHover] && !IslandSnooze.shared.isOn && !coordinator.sneakPeek.show
+            && !coordinator.expandingView.show && notice == nil && agendaAlert == nil && sittingTooLong == nil && claudeMonitor.alert == nil
+            && (musicManager.isPlaying || !musicManager.isPlayerIdle) && coordinator.musicLiveActivityEnabled
+    }
+
+    /// The next event or the weather, when it is their turn.
+    private var quietInformation: ClosedRotation.Item? {
+        guard isClosedAndShown, !coordinator.expandingView.show, !claudeMonitor.isWorking else { return nil }
+        let hasMusic = (musicManager.isPlaying || !musicManager.isPlayerIdle) && coordinator.musicLiveActivityEnabled
+        return rotation.item(hasMusic: hasMusic)
     }
 
     /// What the closed notch is telling now.
@@ -151,8 +178,12 @@ struct ContentView: View {
                         : cornerRadiusInsets.closed.bottom
                     )
                     .padding([.horizontal, .bottom], vm.notchState == .open ? 12 : 0)
-                    .background(.black)
+                    .background {
+                        IslandBackdrop(isOpen: vm.notchState == .open, page: coordinator.currentView, sideInset: topCornerRadius,
+                                       bottomRadius: Defaults[.cornerRadiusScaling] ? cornerRadiusInsets.opened.bottom : cornerRadiusInsets.closed.bottom)
+                    }
                     .clipShape(currentNotchShape)
+                    .overlay { IslandRim(shape: currentNotchShape, isOpen: vm.notchState == .open) }
                     .overlay(alignment: .top) {
                         Rectangle()
                             .fill(.black)
@@ -250,6 +281,8 @@ struct ContentView: View {
                             }
                         }
                         .keyboardShortcut(KeyEquivalent(","), modifiers: .command)
+                        IslandSnoozeMenu()
+                        Menu("Put the Mac to sleep later") { SleepTimerMenu() }
                         //                    Button("Edit") { // Doesnt work....
                         //                        let dn = DynamicNotch(content: EditPanelView())
                         //                        dn.toggle()
@@ -348,6 +381,12 @@ struct ContentView: View {
                       } else if let notice {
                           IslandNoticeView(notice: notice, notchHeight: vm.effectiveClosedNotchHeight)
                               .transition(.opacity)
+                      } else if let agendaAlert {
+                          AgendaAlertView(alert: agendaAlert, notchHeight: vm.effectiveClosedNotchHeight)
+                              .transition(.opacity)
+                      } else if let sittingTooLong {
+                          BreakReminderView(sitting: sittingTooLong, notchHeight: vm.effectiveClosedNotchHeight)
+                              .transition(.opacity)
                       } else if coordinator.sneakPeek.show && Defaults[.inlineHUD] && (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && vm.notchState == .closed {
                           InlineHUD(type: $coordinator.sneakPeek.type, value: $coordinator.sneakPeek.value, icon: $coordinator.sneakPeek.icon, hoverAnimation: $isHovering, gestureProgress: $gestureProgress)
                               .transition(.opacity)
@@ -372,6 +411,11 @@ struct ContentView: View {
                               height: vm.effectiveClosedNotchHeight)
                       } else if let urgentActivity {
                           islandActivity(urgentActivity)
+                      } else if let quietInformation {
+                          QuietInformationView(
+                              item: quietInformation,
+                              notchWidth: vm.closedNotchSize.width - cornerRadiusInsets.closed.top,
+                              height: vm.effectiveClosedNotchHeight)
                       } else if (!coordinator.expandingView.show || coordinator.expandingView.type == .music) && vm.notchState == .closed && (musicManager.isPlaying || !musicManager.isPlayerIdle) && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed {
                           MusicLiveActivity()
                               .frame(alignment: .center)
@@ -394,7 +438,9 @@ struct ContentView: View {
                            Rectangle().fill(.clear).frame(width: vm.closedNotchSize.width - 20, height: vm.effectiveClosedNotchHeight)
                        }
 
-                      if coordinator.sneakPeek.show && notice == nil {
+                      if showsMusicButtons { ClosedMusicButtons().transition(.opacity) }
+
+                      if coordinator.sneakPeek.show && notice == nil && agendaAlert == nil && sittingTooLong == nil {
                           if (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && !Defaults[.inlineHUD] && vm.notchState == .closed {
                               SystemEventIndicatorModifier(
                                   eventType: $coordinator.sneakPeek.type,
@@ -443,6 +489,22 @@ struct ContentView: View {
                         NotchHomeView(albumArtNamespace: albumArtNamespace)
                     case .sections:
                         IslandSectionsView()
+                    case .dashboard:
+                        DashboardPage()
+                    case .calendar:
+                        CalendarPage()
+                    case .tasks:
+                        TasksPage()
+                    case .weather:
+                        WeatherPage()
+                    case .screenTime:
+                        ScreenTimePage()
+                    case .health:
+                        WellbeingPage()
+                    case .translation:
+                        TranslationPage()
+                    case .code:
+                        CodePage()
                     case .shelf:
                         ShelfView()
                     case .claude:
@@ -654,6 +716,7 @@ struct ContentView: View {
     private func handleHover(_ hovering: Bool) {
         if coordinator.firstLaunch { return }
         notices.isHovered = hovering && notice != nil
+        let hasCard = agendaAlert != nil || sittingTooLong != nil
         hoverTask?.cancel()
         
         if hovering {
@@ -666,8 +729,10 @@ struct ContentView: View {
             }
             
             guard vm.notchState == .closed,
+                  !IslandSnooze.shared.isOn,
                   !isShowingFinishedSession,
                   notice == nil,
+                  !hasCard,
                   !coordinator.sneakPeek.show,
                   Defaults[.openNotchOnHover] else { return }
             
@@ -678,7 +743,7 @@ struct ContentView: View {
                 await MainActor.run {
                     guard self.vm.notchState == .closed,
                           self.isHovering,
-                          self.notice == nil,
+                          self.notice == nil, self.agendaAlert == nil, self.sittingTooLong == nil,
                           !self.coordinator.sneakPeek.show else { return }
                     
                     self.doOpen()

@@ -26,6 +26,7 @@ enum IslandButton: Hashable, Identifiable {
             return (Defaults[.settingsIconInNotch] ? [.action(.settings)] : []) + [.page(.sound)]
                 + (Defaults[.colorPickerInNotch] ? [.action(.pickColor)] : [])
         case .bottom:
+            guard !Defaults[.moduleBar] else { return [] }
             return [NotchViews.controls, .home, .utilities].filter(\.isAvailable).map(IslandButton.page)
         }
     }
@@ -95,7 +96,11 @@ enum IslandButtonLayout {
 
     /// The buttons and the way to them, so the island does not close under a pointer that is going there.
     @MainActor static func isNear(_ point: CGPoint, island: CGSize, menuBar: CGFloat) -> Bool {
-        IslandButton.Side.allCases.contains { side in
+        if Defaults[.moduleBar], BoringViewCoordinator.shared.alwaysShowTabs {
+            let bar = CGRect(x: -ModuleBar.width / 2, y: island.height, width: ModuleBar.width, height: gap + ModuleBar.height)
+            if bar.insetBy(dx: -hoverMargin, dy: -hoverMargin).contains(point) { return true }
+        }
+        return IslandButton.Side.allCases.contains { side in
             let count = IslandButton.buttons(on: side).count
             guard count > 0 else { return false }
             let radius = diameter / 2
@@ -120,12 +125,19 @@ struct IslandButtonsView: View {
     @Default(.settingsIconInNotch) private var showSettings
     @Default(.colorPickerInNotch) private var showColorPicker
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Default(.moduleBar) private var moduleBar
     @State private var progress: CGFloat = 0
 
     private var isVisible: Bool { vm.notchState == .open && !coordinator.helloAnimationRunning && !coordinator.firstLaunch }
 
     var body: some View {
         ZStack(alignment: .top) {
+            if moduleBar, coordinator.alwaysShowTabs {
+                ModuleBar()
+                    .scaleEffect(0.7 + 0.3 * progress, anchor: .top)
+                    .opacity(min(1, max(0, progress)))
+                    .offset(y: vm.notchSize.height + IslandButtonLayout.gap - 30 * (1 - progress))
+            }
             ForEach(IslandButton.Side.allCases, id: \.self) { side in
                 let buttons = IslandButton.buttons(on: side)
                 ForEach(Array(buttons.enumerated()), id: \.element) { index, button in

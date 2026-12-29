@@ -34,12 +34,16 @@
 	<string>Notchito opens and saves the files you choose in Documents.</string>
 	<key>NSDownloadsFolderUsageDescription</key>
 	<string>Notchito shows finished downloads and organizes the ones you ask it to.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Notchito asks for the forecast of an approximate place. Your exact location is never sent.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Notchito asks for the forecast of an approximate place. Your exact location is never sent.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Notchito records your voice only when you turn the microphone on in a screen recording.</string>
 	<key>NSNetworkVolumesUsageDescription</key>
 	<string>Notchito opens the files you choose on network drives.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>Notchito shows your reminders in the calendar.</string>
+	<string>Notchito shows your reminders and changes the ones you add, edit or tick.</string>
 	<key>NSRemovableVolumesUsageDescription</key>
 	<string>Notchito opens the files you choose on external drives.</string>
 	<key>SUEnableAutomaticChecks</key>

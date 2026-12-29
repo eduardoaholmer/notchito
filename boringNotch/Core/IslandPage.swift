@@ -25,7 +25,8 @@ extension NotchViews {
         case .utilities: return .utilities
         case .controls: return .controls
         case .watch: return .watch
-        case .home, .shelf, .clipboard, .claude, .timer, .system, .sound, .sections: return nil
+        case .home, .shelf, .clipboard, .claude, .timer, .system, .sound, .sections,
+             .dashboard, .calendar, .tasks, .weather, .screenTime, .health, .translation, .code: return nil
         }
     }
 
@@ -53,6 +54,14 @@ extension NotchViews {
     var title: String {
         switch self {
         case .home: return String(localized: "Music")
+        case .dashboard: return String(localized: "Overview")
+        case .calendar: return String(localized: "Agenda")
+        case .tasks: return String(localized: "Tasks")
+        case .weather: return String(localized: "Weather")
+        case .screenTime: return String(localized: "Screen Time")
+        case .health: return String(localized: "Wellbeing")
+        case .translation: return String(localized: "Translation")
+        case .code: return String(localized: "Code")
         case .shelf: return String(localized: "Shelf")
         case .claude: return String(localized: "Claude")
         case .clipboard: return String(localized: "Clipboard")
@@ -69,6 +78,14 @@ extension NotchViews {
     var symbol: String {
         switch self {
         case .home: return "music.note"
+        case .dashboard: return "house.fill"
+        case .calendar: return "calendar"
+        case .tasks: return "checklist"
+        case .weather: return "cloud.sun.fill"
+        case .screenTime: return "hourglass"
+        case .health: return "heart.fill"
+        case .translation: return "translate"
+        case .code: return "chevron.left.forwardslash.chevron.right"
         case .shelf: return "tray.fill"
         case .claude: return "asterisk"
         case .clipboard: return "doc.on.clipboard"
@@ -84,6 +101,14 @@ extension NotchViews {
     var letter: Character {
         switch self {
         case .home: return "m"
+        case .dashboard: return "h"
+        case .calendar: return "a"
+        case .tasks: return "e"
+        case .weather: return "w"
+        case .screenTime: return "x"
+        case .health: return "z"
+        case .translation: return "y"
+        case .code: return "j"
         case .lyrics: return "l"
         case .queue: return "q"
         case .shelf: return "f"
@@ -101,7 +126,8 @@ extension NotchViews {
         case .system: return "i"
         case .sound: return "v"
         case .watch: return "o"
-        case .sections: return "h"
+        // The grid does not list itself.
+        case .sections: return " "
         }
     }
 
@@ -114,14 +140,31 @@ extension NotchViews {
         }
     }
 
+    /// Pages that also have a smaller size, which a button in the header changes.
+    var hasCompactSize: Bool {
+        switch self {
+        case .dashboard, .calendar, .weather, .screenTime, .health: return true
+        default: return false
+        }
+    }
+
     /// The size of the open island on this page.
     func size(isCameraExpanded: Bool) -> CGSize {
+        let isCompact = hasCompactSize && Defaults[.compactPages].contains(rawValue)
         switch self {
+        case .dashboard: return CGSize(width: 680, height: isCompact ? 200 : 330)
+        case .calendar: return CGSize(width: 680, height: isCompact ? 215 : 350)
+        case .tasks: return CGSize(width: 620, height: 340)
+        case .weather: return CGSize(width: 660, height: isCompact ? 220 : 330)
+        case .screenTime: return CGSize(width: 660, height: isCompact ? 215 : 300)
+        case .health: return CGSize(width: 660, height: isCompact ? 225 : 260)
+        case .translation: return CGSize(width: 660, height: 280)
+        case .code: return CGSize(width: 680, height: 320)
         case .home:
             let calendar: CGFloat = Defaults[.showCalendar] ? 160 : 0
             let camera: CGFloat = isCameraExpanded && Defaults[.showMirror] ? 130 : 0
             return CGSize(width: min(740, 580 + calendar + camera), height: 190)
-        case .shelf: return CGSize(width: 640, height: 190)
+        case .shelf: return openNotchSize
         case .timer: return CGSize(width: 580, height: 180)
         case .claude: return CGSize(width: 640, height: 240)
         case .clipboard: return CGSize(width: 680, height: 230)

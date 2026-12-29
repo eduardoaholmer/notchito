@@ -341,6 +341,11 @@ class MusicManager: ObservableObject {
     }
 
     // MARK: - Lyrics
+    /// After lyrics are turned on in the middle of a song.
+    func reloadLyrics() {
+        fetchLyricsIfAvailable(bundleIdentifier: bundleIdentifier, title: songTitle, artist: artistName)
+    }
+
     private func fetchLyricsIfAvailable(bundleIdentifier: String?, title: String, artist: String) {
         guard Defaults[.enableLyrics], !title.isEmpty else {
             DispatchQueue.main.async {

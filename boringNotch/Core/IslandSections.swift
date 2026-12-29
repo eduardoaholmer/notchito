@@ -15,7 +15,7 @@ struct IslandSectionsView: View {
     @ObservedObject private var keepAwake = KeepAwake.shared
 
     static let columns = 6
-    private static let tileHeight: CGFloat = 80
+    private static let tileHeight: CGFloat = 74
     private static let spacing: CGFloat = 8
     private static let actionHeight: CGFloat = 30
 
@@ -71,6 +71,10 @@ private struct SectionTile: View {
         switch page {
         case .home: return .pink
         case .timer: return .orange
+        case .calendar, .weather: return PanelColor.water
+        case .tasks: return PanelColor.move
+        case .health: return PanelColor.warning
+        case .screenTime: return PanelColor.mindful
         default: return .white.opacity(0.85)
         }
     }
@@ -164,12 +168,15 @@ struct IslandTitle: View {
 
     var body: some View {
         Button { IslandController.shared.toggleGrid() } label: {
-            Text(verbatim: coordinator.currentView.title)
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(.white)
-                .lineLimit(1)
-                .contentTransition(.opacity)
-                .contentShape(.rect)
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(verbatim: coordinator.currentView.title)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white)
+                IslandSubtitle(page: coordinator.currentView)
+            }
+            .lineLimit(1)
+            .contentTransition(.opacity)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .padding(.leading, 4)

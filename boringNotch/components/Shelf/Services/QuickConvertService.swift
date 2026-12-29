@@ -36,10 +36,24 @@ final class QuickConvertService: ObservableObject {
             if let url = await provider.extractFileURL() { urls.append(url) } else { allSucceeded = false }
         }
         // These take all the files at once. The others go one by one, so one bad file doesn't stop the rest.
-        let batches = action == .mergePDF || action == .copyText ? [urls] : urls.map { [$0] }
+        var folder: URL?
+        if action == .move || action == .copy {
+            folder = urls.isEmpty ? nil : chooseFolder(for: action)
+            if folder == nil {
+                status[action] = .idle
+                return
+            }
+        }
+        let batches = action.isForAll ? [urls] : urls.map { [$0] }
         for batch in batches where !batch.isEmpty {
             do {
-                try await perform(action, on: batch)
+                if let folder {
+                    try await Self.withAccess(to: batch) {
+                        if action == .move { try FileActions.move(batch[0], to: folder) } else { try FileActions.copy(batch[0], to: folder) }
+                    }
+                } else {
+                    try await perform(action, on: batch)
+                }
             } catch {
                 NSLog("File action failed: \(error)")
                 allSucceeded = false
@@ -62,7 +76,7 @@ final class QuickConvertService: ObservableObject {
             return
         }
         let work: @Sendable () throws -> Void = {
-            if action == .mergePDF { _ = try FileActions.mergePDF(urls) } else { try FileActions.run(action, on: urls[0]) }
+            if action == .mergePDF { _ = try FileActions.mergePDF(urls) } else if action == .zip { try FileActions.zip(urls) } else { try FileActions.run(action, on: urls[0]) }
         }
         do {
             try await Self.withAccess(to: urls, work)
@@ -88,6 +102,17 @@ final class QuickConvertService: ObservableObject {
     }
 
     // MARK: - Folder access
+
+    private func chooseFolder(for action: FileAction) -> URL? {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = true
+        panel.message = action == .move ? String(localized: "Where should the files be moved to?") : String(localized: "Where should the files be copied to?")
+        panel.prompt = action == .move ? String(localized: "Move") : String(localized: "Copy")
+        NSApp.activate(ignoringOtherApps: true)
+        return panel.runModal() == .OK ? panel.url : nil
+    }
 
     private func savedAccess(to folder: URL) -> URL? {
         Defaults[.convertFolderBookmarks].lazy

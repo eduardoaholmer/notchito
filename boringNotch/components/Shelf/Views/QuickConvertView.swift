@@ -17,6 +17,7 @@ struct QuickConvertView: View {
         HStack(spacing: 10) {
             grid(QuickConvertFormat.allCases.map(FileAction.convert), columns: 3).frame(width: 144)
             grid(FileAction.tools, columns: 2).frame(width: 138)
+            grid(FileAction.organizers, columns: 2).frame(width: 116)
         }
         .onChange(of: targeted) { vm.convertZoneTargeting = !targeted.isEmpty }
         .onDisappear { vm.convertZoneTargeting = false }
@@ -86,6 +87,12 @@ struct QuickConvertView: View {
         case .removeBackground: return "person.crop.rectangle"
         case .mergePDF: return "doc.on.doc"
         case .copyText: return "text.viewfinder"
+        case .zip: return "archivebox"
+        case .unzip: return "shippingbox"
+        case .move: return "folder"
+        case .copy: return "plus.square.on.square"
+        case .cloud: return "icloud"
+        case .trash: return "trash"
         }
     }
 
@@ -97,6 +104,12 @@ struct QuickConvertView: View {
         case .removeBackground: return Text("Cut out")
         case .mergePDF: return Text("Merge PDF")
         case .copyText: return Text("Copy text")
+        case .zip: return Text("Zip")
+        case .unzip: return Text("Unzip")
+        case .move: return Text("Move to…")
+        case .copy: return Text("Copy to…")
+        case .cloud: return Text(verbatim: "iCloud")
+        case .trash: return Text("Trash")
         }
     }
 
@@ -109,6 +122,12 @@ struct QuickConvertView: View {
         case .removeBackground: return Text("Drop images here to remove the background")
         case .mergePDF: return Text("Drop PDFs and images here together to join them in one PDF")
         case .copyText: return Text("Drop images or PDFs here to copy the text in them")
+        case .zip: return Text("Drop files here to put them in one ZIP")
+        case .unzip: return Text("Drop a ZIP here to open it in a folder")
+        case .move: return Text("Drop files here to move them to a folder")
+        case .copy: return Text("Drop files here to copy them to a folder")
+        case .cloud: return Text("Drop files here to copy them to iCloud Drive")
+        case .trash: return Text("Drop files here to move them to the Trash")
         }
     }
 

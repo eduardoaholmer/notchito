@@ -20,12 +20,18 @@ enum FileAction: Hashable, Sendable {
     case removeBackground
     case mergePDF
     case copyText
+    case zip, unzip, move, copy, cloud, trash
 
     static let tools: [FileAction] = [
         .compress, .copyText,
         .resize(width: 1080, height: 1350), .removeBackground,
         .resize(width: 1080, height: 1920), .mergePDF,
     ]
+    /// These work with any file or folder.
+    static let organizers: [FileAction] = [.zip, .move, .unzip, .copy, .cloud, .trash]
+
+    /// Takes all the files at once instead of one by one.
+    var isForAll: Bool { switch self { case .mergePDF, .copyText, .zip: true; default: false } }
 }
 
 enum FileActions {
@@ -38,7 +44,10 @@ enum FileActions {
         case .compress: _ = try compress(source)
         case .resize(let width, let height): _ = try resize(source, width: width, height: height)
         case .removeBackground: _ = try removeBackground(source)
-        case .mergePDF, .copyText: throw ImageFileConverterError.unsupported
+        case .unzip: try unzip(source)
+        case .trash: try FileManager.default.trashItem(at: source, resultingItemURL: nil)
+        case .cloud: try copy(source, to: cloudFolder())
+        case .mergePDF, .copyText, .zip, .move, .copy: throw ImageFileConverterError.unsupported
         }
     }
 
@@ -139,6 +148,80 @@ enum FileActions {
 
     static func text(in sources: [URL]) throws -> String {
         try sources.map(ImageFileConverter.text).joined(separator: "\n\n")
+    }
+
+    // MARK: - Files as they are
+
+    /// A name nobody is using in the folder: "Photo", "Photo 2", "Photo 3".
+    static func freeURL(_ name: String, in folder: URL) -> URL {
+        let base = (name as NSString).deletingPathExtension, type = (name as NSString).pathExtension
+        var url = folder.appendingPathComponent(name), count = 2
+        while (try? url.checkResourceIsReachable()) == true || (try? FileManager.default.attributesOfItem(atPath: url.path)) != nil {
+            url = folder.appendingPathComponent(type.isEmpty ? "\(base) \(count)" : "\(base) \(count).\(type)")
+            count += 1
+        }
+        return url
+    }
+
+    static func copy(_ source: URL, to folder: URL) throws {
+        try FileManager.default.copyItem(at: source, to: freeURL(source.lastPathComponent, in: folder))
+    }
+
+    static func move(_ source: URL, to folder: URL) throws {
+        // Already there: moving would only change its name.
+        guard source.deletingLastPathComponent().standardizedFileURL != folder.standardizedFileURL else { return }
+        try FileManager.default.moveItem(at: source, to: freeURL(source.lastPathComponent, in: folder))
+    }
+
+    private static func cloudFolder() throws -> URL {
+        let folder = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs")
+        guard FileManager.default.fileExists(atPath: folder.path) else { throw CocoaError(.fileNoSuchFile) }
+        return folder
+    }
+
+    @discardableResult
+    static func zip(_ sources: [URL]) throws -> URL {
+        guard let first = sources.first else { throw CocoaError(.fileNoSuchFile) }
+        let folder = first.deletingLastPathComponent()
+        let name = sources.count == 1 ? first.lastPathComponent : String(localized: "Archive")
+        let result = freeURL(name + ".zip", in: folder)
+        if sources.count == 1 {
+            // For a lone file "parent" would mean the folder it is in.
+            let isFolder = try first.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true
+            try ditto(["-c", "-k", "--sequesterRsrc"] + (isFolder ? ["--keepParent"] : []) + [first.path, result.path])
+        } else {
+            // Files from several places are gathered first. Copies on the same disk take no room.
+            let gathered = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            try FileManager.default.createDirectory(at: gathered, withIntermediateDirectories: true)
+            defer { try? FileManager.default.removeItem(at: gathered) }
+            for source in sources { try copy(source, to: gathered) }
+            try ditto(["-c", "-k", "--sequesterRsrc", gathered.path, result.path])
+        }
+        return result
+    }
+
+    @discardableResult
+    static func unzip(_ source: URL) throws -> URL {
+        guard try source.resourceValues(forKeys: [.contentTypeKey]).contentType?.conforms(to: .zip) == true else { throw ImageFileConverterError.unsupported }
+        // Always into a folder of its own, so it cannot mix with what is there.
+        let result = freeURL(source.deletingPathExtension().lastPathComponent, in: source.deletingLastPathComponent())
+        do { try ditto(["-x", "-k", source.path, result.path]) } catch {
+            try? FileManager.default.removeItem(at: result)
+            throw error
+        }
+        return result
+    }
+
+    private static func ditto(_ arguments: [String]) throws {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/ditto")
+        process.arguments = arguments
+        process.standardError = FileHandle.nullDevice
+        process.standardOutput = FileHandle.nullDevice
+        process.standardInput = FileHandle.nullDevice
+        try process.run()
+        process.waitUntilExit()
+        guard process.terminationStatus == 0 else { throw CocoaError(.fileWriteUnknown) }
     }
 
     // MARK: - Helpers
