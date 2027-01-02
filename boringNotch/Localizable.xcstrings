@@ -6043,16 +6043,6 @@
         }
       }
     },
-    "Add it to ~/.claude/settings.json, then restart your Claude Code sessions." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicione a ~/.claude/settings.json e reinicie suas sessões do Claude Code."
-          }
-        }
-      }
-    },
     "Add manually" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -15054,16 +15044,6 @@
         }
       }
     },
-    "Go to the terminal" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ir para o terminal"
-          }
-        }
-      }
-    },
     "Got it!" : {
       "localizations" : {
         "ar" : {
@@ -23618,16 +23598,6 @@
         }
       }
     },
-    "Set it up in Settings › Claude" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configure em Ajustes › Claude"
-          }
-        }
-      }
-    },
     "Settings" : {
       "localizations" : {
         "ar" : {
@@ -29467,6 +29437,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "· bate com o anterior"
+          }
+        }
+      }
+    },
+    "Has a question" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fez uma pergunta"
+          }
+        }
+      }
+    },
+    "Claude has a question" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Claude fez uma pergunta"
+          }
+        }
+      }
+    },
+    "Go to %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ir para %@"
+          }
+        }
+      }
+    },
+    "Needs you" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa de você"
+          }
+        }
+      }
+    },
+    "Test the light" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testar a luz"
+          }
+        }
+      }
+    },
+    "Only needed to answer requests from the notch. Add it to ~/.claude/settings.json, then restart your Claude Code sessions." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só é necessária para responder aos pedidos pelo notch. Adicione a ~/.claude/settings.json e reinicie suas sessões do Claude Code."
+          }
+        }
+      }
+    },
+    "Two quick blinks: it needs you. One short blink: it finished and you have not seen it. Caps Lock itself is never turned on. Only the built-in keyboard." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duas piscadas rápidas: precisa de você. Uma piscada curta: terminou e você ainda não viu. O Caps Lock em si nunca é ligado. Só no teclado interno."
+          }
+        }
+      }
+    },
+    "Blink the Caps Lock light when Claude needs you or finishes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piscar a luz do Caps Lock quando o Claude precisar de você ou terminar"
           }
         }
       }

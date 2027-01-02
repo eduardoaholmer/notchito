@@ -12,7 +12,7 @@ extension ClaudeSession {
         switch state {
         case .idle: return .gray
         case .working: return ClaudeBurst.coral
-        case .needsApproval: return .orange
+        case .needsApproval, .asking: return .orange
         case .finished: return .green
         }
     }
@@ -21,8 +21,9 @@ extension ClaudeSession {
         switch state {
         case .idle: return Text("Waiting for a prompt")
         case .working: return Text("Working…")
-        case .needsApproval(let tool?, _): return Text("Needs your approval: \(tool)")
-        case .needsApproval(nil, _): return Text("Needs your approval")
+        case .needsApproval(let tool?): return Text("Needs your approval: \(tool)")
+        case .needsApproval(nil): return Text("Needs your approval")
+        case .asking: return Text("Has a question")
         case .finished: return Text("Finished")
         }
     }
@@ -34,7 +35,7 @@ struct ClaudeSessionsView: View {
 
     private var sessions: [ClaudeSession] {
         monitor.list.sessions.sorted {
-            $0.needsApproval == $1.needsApproval ? $0.updatedAt > $1.updatedAt : $0.needsApproval
+            $0.needsUser == $1.needsUser ? $0.updatedAt > $1.updatedAt : $0.needsUser
         }
     }
 
@@ -46,8 +47,6 @@ struct ClaudeSessionsView: View {
                 ClaudeBurst().frame(width: 26, height: 26)
                 Text("No Claude Code sessions")
                     .font(.system(.title3, design: .rounded).weight(.medium))
-                Text("Set it up in Settings › Claude")
-                    .font(.caption)
             }
             .foregroundStyle(.gray)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -58,27 +57,40 @@ struct ClaudeSessionsView: View {
                 }
             }
             .scrollIndicators(.never)
+            .onAppear { monitor.refreshHerdrTabs() }
         }
     }
 
     private func row(_ session: ClaudeSession) -> some View {
         Button { monitor.openTerminal(of: session) } label: { rowLabel(session) }
             .buttonStyle(.plain)
-            .disabled(session.terminal == nil)
-            .help(session.terminal == nil ? Text(verbatim: "") : Text("Go to the terminal"))
+            .disabled(session.place.bundleID == nil)
+            .help(session.place.name.map { Text("Go to \($0)") } ?? Text(verbatim: ""))
+    }
+
+    /// Where it runs, with the tab when Herdr tells it.
+    private func placeText(_ session: ClaudeSession) -> String {
+        var parts = [session.place.name].compactMap { $0 }
+        if case .herdr(let terminal?) = session.place { parts.append(monitor.herdrTabs[terminal] ?? terminal) }
+        if session.folder != session.name { parts.append(session.folder) }
+        return parts.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
     private func rowLabel(_ session: ClaudeSession) -> some View {
         HStack(spacing: 10) {
-            ClaudeBurst(color: session.color, animated: session.state == .working || session.needsApproval)
+            ClaudeBurst(color: session.color, animated: session.state == .working || session.needsUser)
                 .frame(width: 16, height: 16)
-            Text(verbatim: session.project)
+            Text(verbatim: session.name)
                 .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(.white)
+            Text(verbatim: placeText(session))
+                .font(.caption)
+                .foregroundStyle(.gray)
             Spacer()
             session.statusText
+                .layoutPriority(1)
                 .font(.callout)
-                .foregroundStyle(session.needsApproval ? .orange : .gray)
+                .foregroundStyle(session.needsUser ? .orange : .gray)
         }
         .lineLimit(1)
         .padding(.horizontal, 12)
@@ -170,16 +182,33 @@ struct ClaudeSettings: View {
                     Text("Allow or deny requests from the notch")
                 }
                 .disabled(!enabled)
-                LabeledContent {
-                    monitor.isListening ? Text("Ready") : Text("Off")
-                } label: {
-                    Text("Status")
-                }
             } footer: {
                 Text("Sessions and requests stay on this Mac and are not saved. Nothing is allowed without your click; after a minute the question goes to the terminal.")
                     .foregroundStyle(.secondary)
             }
             Section {
+                Defaults.Toggle(key: .claudeLight) {
+                    Text("Blink the Caps Lock light when Claude needs you or finishes")
+                }
+                LabeledContent {
+                    HStack {
+                        testButton(Text("Needs you"), .needsUser)
+                        testButton(Text("Finished"), .finished)
+                    }
+                } label: {
+                    Text("Test the light")
+                }
+            } footer: {
+                Text("Two quick blinks: it needs you. One short blink: it finished and you have not seen it. Caps Lock itself is never turned on. Only the built-in keyboard.")
+                    .foregroundStyle(.secondary)
+            }
+            .disabled(!enabled)
+            Section {
+                LabeledContent {
+                    monitor.isListening ? Text("Ready") : Text("Off")
+                } label: {
+                    Text("Status")
+                }
                 Button {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(ClaudeMonitor.hookSettings(token: token), forType: .string)
@@ -191,11 +220,16 @@ struct ClaudeSettings: View {
                 }
                 .disabled(!enabled || token.isEmpty)
             } footer: {
-                Text("Add it to ~/.claude/settings.json, then restart your Claude Code sessions.")
+                Text("Only needed to answer requests from the notch. Add it to ~/.claude/settings.json, then restart your Claude Code sessions.")
                     .foregroundStyle(.secondary)
             }
         }
         .accentColor(.effectiveAccent)
         .navigationTitle("Claude")
+    }
+
+    private func testButton(_ title: Text, _ signal: ClaudeSignal) -> some View {
+        Button { monitor.testLight(signal) } label: { title }
+            .foregroundStyle(monitor.testedSignal == signal ? Color.effectiveAccent : .primary)
     }
 }

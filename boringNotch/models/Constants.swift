@@ -196,6 +196,7 @@ extension Defaults.Keys {
     static let claudeIntegration = Key<Bool>("claudeIntegration", default: true)
     static let claudeSounds = Key<Bool>("claudeSounds", default: true)
     static let claudeApprovals = Key<Bool>("claudeApprovals", default: true)
+    static let claudeLight = Key<Bool>("claudeLight", default: true)
     static let claudeHookToken = Key<String>("claudeHookToken", default: "")
     
     // MARK: Tools

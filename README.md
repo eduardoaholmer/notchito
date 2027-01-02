@@ -21,7 +21,8 @@ Changes since December 2026, on top of upstream commit [`b7611bb`](https://githu
   - Images (PNG, JPG, HEIC, WEBP, AVIF, TIFF, GIF, BMP, PSD and more) to PNG, JPG, HEIC, WEBP, TIFF, GIF, BMP or PDF.
   - PDF pages to any of those image formats, or the text of a PDF or image to TXT.
 - **File tools.** Compress an image, crop it to 1080×1350 or 1080×1920, remove its background, join PDFs and images in one PDF, or copy the text in a picture or scanned PDF. Everything runs on the Mac.
-- **Claude Code status.** The closed notch shows when a session is working, needs your approval or has finished, with optional sounds. Click the notice to go to the terminal.
+- **Claude Code status.** The closed notch shows when a session is working, needs your approval or has finished, with optional sounds. It follows sessions in Herdr, in a terminal or editor and in the Claude app. Click the notice to go there.
+- **Caps Lock light.** The light of the built-in keyboard gives two quick blinks when Claude needs you and one short blink for a finished turn you have not seen.
 - **Approve from the notch.** A permission request shows the whole command, with buttons to allow it, deny it or answer in the terminal.
 - **Study timer.** Focus and break countdown in the closed notch.
 - **Keep awake.** Stops the Mac from sleeping on its own for a set time or until you turn it off, with or without the screen on. Closing the lid still puts it to sleep.
@@ -51,11 +52,13 @@ Changes since December 2026, on top of upstream commit [`b7611bb`](https://githu
 
 ### How the Claude Code integration works
 
-[Claude Code hooks](https://code.claude.com/docs/en/hooks) send events to a small HTTP listener inside the app. It accepts connections only from this Mac (`127.0.0.1`) and requires a random token created on first launch.
+Claude Code keeps one small file for each open session in `~/.claude/sessions`, with its state and no conversation. The app only reads them, so the status and the light need no setup. That format is not documented: a future Claude Code could change it. In the Claude app, only Code sessions have such a file.
+
+Answering permission requests from the notch does need setup. [Claude Code hooks](https://code.claude.com/docs/en/hooks) send events to a small HTTP listener inside the app. It accepts connections only from this Mac (`127.0.0.1`) and requires a random token created on first launch.
 
 For a permission request, the hook waits up to a minute for a click in the notch. Without one, or if the app is closed, Claude Code asks in the terminal as usual. Requests too long to be shown in full can't be allowed from the notch, and hidden characters are made visible.
 
-To connect it, open **Settings > Claude**, copy the hook configuration and merge it into `~/.claude/settings.json`. That configuration contains your token, so do not publish it.
+To set that up, open **Settings > Claude**, copy the hook configuration and merge it into `~/.claude/settings.json`. That configuration contains your token, so do not publish it.
 
 ## Known limits
 

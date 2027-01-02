@@ -10,6 +10,7 @@ import SwiftUI
 enum ClaudeActivity: Equatable {
     case working
     case needsApproval(project: String, tool: String?)
+    case asking(project: String)
     case finished(project: String)
 }
 
@@ -78,6 +79,10 @@ struct ClaudeActivityView: View {
                 trailing(
                     tool.map { Text("Approve \($0)?") } ?? Text("Needs approval"),
                     icon: "exclamationmark.circle.fill", color: .orange)
+            case .asking(let project):
+                leading(project, color: .orange, animated: true)
+                notch
+                trailing(Text("Has a question"), icon: "questionmark.circle.fill", color: .orange)
             case .finished(let project):
                 leading(project, color: ClaudeBurst.coral, animated: false)
                 notch
@@ -120,6 +125,7 @@ struct ClaudeActivityView: View {
         switch activity {
         case .working: return Text("Claude is working")
         case .needsApproval: return Text("Claude needs your approval")
+        case .asking: return Text("Claude has a question")
         case .finished: return Text("Claude finished")
         }
     }

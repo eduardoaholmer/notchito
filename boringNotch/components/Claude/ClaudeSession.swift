@@ -2,10 +2,131 @@
 //  ClaudeSession.swift
 //  boringNotch
 //
-//  What the notch knows about each Claude Code session, built from hook events.
+//  What the notch knows about each Claude Code session, built from the files that
+//  Claude Code keeps in ~/.claude/sessions, one for each open session.
 //
 
 import Foundation
+
+/// The fields the notch uses. The file has no conversation in it.
+struct ClaudeSessionFile: Decodable, Equatable, Sendable {
+    var pid: Int32
+    var sessionId: String
+    var cwd: String?
+    var name: String?
+    var entrypoint: String?
+    var status: String?
+    var waitingFor: String?
+    var startedAt: Double?
+    var statusUpdatedAt: Double?
+
+    /// Scripts that call `claude -p` are not sessions anyone follows, and one without a status is still starting.
+    var isFollowed: Bool { status != nil && entrypoint?.hasPrefix("sdk") != true }
+
+    /// After a crash the file stays, and its pid can go to another program, which then started after the session.
+    func belongs(toProcessStartedAt start: Date) -> Bool {
+        guard let startedAt else { return true }
+        return start.timeIntervalSince1970 <= startedAt / 1000 + 5
+    }
+}
+
+struct ClaudeSession: Identifiable, Equatable, Sendable {
+    enum State: Equatable, Sendable {
+        case idle
+        case working
+        case needsApproval(tool: String?)
+        case asking
+        /// Done, and not seen yet.
+        case finished
+    }
+
+    let id: String
+    let pid: Int32
+    /// Where it runs.
+    let place: ClaudePlace
+    var name: String
+    var folder: String
+    var state: State
+    var updatedAt: Date
+    fileprivate var busySince: Date?
+
+    var needsUser: Bool {
+        switch state {
+        case .needsApproval, .asking: return true
+        default: return false
+        }
+    }
+}
+
+struct ClaudeSessionList: Equatable, Sendable {
+    /// Closing a session and local commands look busy for a moment. Anything shorter than this is not a turn.
+    static let shortestTurn: TimeInterval = 2
+
+    private(set) var sessions: [ClaudeSession] = []
+
+    /// Returns the sessions that have just finished a turn.
+    @discardableResult
+    mutating func update(
+        _ files: [ClaudeSessionFile], now: Date = .now, place: (ClaudeSessionFile) -> ClaudePlace
+    ) -> [ClaudeSession] {
+        let known = Dictionary(sessions.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        var finished: [ClaudeSession] = []
+        sessions = files.filter(\.isFollowed).map { file in
+            let changed = file.statusUpdatedAt.map { Date(timeIntervalSince1970: $0 / 1000) } ?? now
+            let folder = file.cwd.map { URL(fileURLWithPath: $0).lastPathComponent } ?? ""
+            var session = known[file.sessionId].flatMap { $0.pid == file.pid ? $0 : nil } ?? ClaudeSession(
+                id: file.sessionId, pid: file.pid, place: place(file), name: "", folder: folder, state: .idle,
+                updatedAt: changed)
+            session.folder = folder
+            session.name = [file.name, folder].compactMap { $0 }.first { !$0.isEmpty } ?? "Claude"
+
+            let state = Self.nextState(of: session, file: file, changed: changed)
+            switch state {
+            case .working, .needsApproval, .asking: session.busySince = session.busySince ?? changed
+            case .idle, .finished: session.busySince = nil
+            }
+            if state != session.state {
+                session.state = state
+                session.updatedAt = changed
+                if state == .finished { finished.append(session) }
+            }
+            return session
+        }
+        return finished
+    }
+
+    private static func nextState(
+        of session: ClaudeSession, file: ClaudeSessionFile, changed: Date
+    ) -> ClaudeSession.State {
+        switch file.status {
+        case "busy":
+            return .working
+        case "waiting" where file.waitingFor == "permission prompt":
+            // Keeps the name of the tool, which only the hook knows.
+            if case .needsApproval = session.state { return session.state }
+            return .needsApproval(tool: nil)
+        case "waiting":
+            return .asking
+        default:
+            // "idle", and whatever a later version may add: when in doubt, nothing is going on.
+            guard let began = session.busySince else { return session.state == .finished ? .finished : .idle }
+            return changed.timeIntervalSince(began) >= shortestTurn ? .finished : .idle
+        }
+    }
+
+    mutating func setTool(_ tool: String?, of id: ClaudeSession.ID) {
+        guard let index = sessions.firstIndex(where: { $0.id == id }),
+              case .needsApproval = sessions[index].state else { return }
+        sessions[index].state = .needsApproval(tool: tool)
+    }
+
+    /// Only the notice of a finished turn goes away by being seen. A request stays until it is answered.
+    mutating func markSeen(where matches: (ClaudeSession) -> Bool) {
+        for index in sessions.indices where sessions[index].state == .finished && matches(sessions[index]) {
+            sessions[index].state = .idle
+        }
+    }
+}
 
 /// The few hook fields the notch uses. Prompts and tool output are never decoded, and the tool
 /// input only for a permission request, to show what is being asked.
@@ -35,89 +156,5 @@ struct ClaudeHookEvent: Decodable, Equatable, Sendable {
         agentID = try container.decodeIfPresent(String.self, forKey: .agentID)
         toolInput = name == "PermissionRequest"
             ? try container.decodeIfPresent(JSONValue.self, forKey: .toolInput) : nil
-    }
-}
-
-struct ClaudeSession: Identifiable, Equatable, Sendable {
-    enum State: Equatable, Sendable {
-        case idle
-        case working
-        case needsApproval(tool: String?, agentID: String?)
-        case finished
-    }
-
-    let id: String
-    var project: String
-    var state: State
-    var updatedAt: Date
-    /// Bundle identifier of the app the session runs in.
-    var terminal: String?
-
-    var needsApproval: Bool {
-        if case .needsApproval = state { return true }
-        return false
-    }
-}
-
-struct ClaudeSessionList: Equatable, Sendable {
-    /// A session killed without a SessionEnd event is dropped after this long in silence.
-    static let expiry: TimeInterval = 2 * 60 * 60
-
-    private(set) var sessions: [ClaudeSession] = []
-
-    mutating func apply(_ event: ClaudeHookEvent, terminal: String? = nil, at now: Date = .now) {
-        if event.name == "SessionEnd" {
-            sessions.removeAll { $0.id == event.sessionID }
-            return
-        }
-
-        let index = sessions.firstIndex { $0.id == event.sessionID }
-        let current = index.map { sessions[$0].state }
-        guard let state = Self.nextState(from: current, event: event) else { return }
-
-        if let index {
-            sessions[index].state = state
-            sessions[index].updatedAt = now
-            sessions[index].terminal = terminal ?? sessions[index].terminal
-        } else {
-            let folder = event.cwd.map { URL(fileURLWithPath: $0).lastPathComponent } ?? ""
-            sessions.append(ClaudeSession(
-                id: event.sessionID, project: folder.isEmpty ? "Claude" : folder, state: state, updatedAt: now,
-                terminal: terminal))
-        }
-    }
-
-    /// The request was answered, so the session goes on until its next event.
-    mutating func resume(_ id: ClaudeSession.ID) {
-        guard let index = sessions.firstIndex(where: { $0.id == id }), sessions[index].needsApproval else { return }
-        sessions[index].state = .working
-    }
-
-    mutating func removeExpired(at now: Date = .now) {
-        sessions.removeAll { now.timeIntervalSince($0.updatedAt) > Self.expiry }
-    }
-
-    private static func nextState(
-        from current: ClaudeSession.State?, event: ClaudeHookEvent
-    ) -> ClaudeSession.State? {
-        switch event.name {
-        case "SessionStart":
-            // Also sent after compaction, in the middle of a turn.
-            return current ?? .idle
-        case "UserPromptSubmit":
-            return .working
-        case "PermissionRequest":
-            return .needsApproval(tool: event.toolName, agentID: event.agentID)
-        case "PostToolBatch":
-            // Another agent finishing its tools does not answer this request.
-            if case .needsApproval(_, let agentID)? = current, agentID != event.agentID { return current }
-            return .working
-        case "Stop":
-            return .finished
-        case "Interrupt":
-            return .idle
-        default:
-            return nil
-        }
     }
 }

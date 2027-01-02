@@ -21,7 +21,8 @@ Mudanças feitas desde dezembro de 2026, a partir do commit [`b7611bb`](https://
   - Imagens (PNG, JPG, HEIC, WEBP, AVIF, TIFF, GIF, BMP, PSD e outras) para PNG, JPG, HEIC, WEBP, TIFF, GIF, BMP ou PDF.
   - Páginas de PDF para qualquer um desses formatos de imagem, ou o texto de um PDF ou de uma imagem para TXT.
 - **Ferramentas de arquivo.** Comprima uma imagem, corte em 1080×1350 ou 1080×1920, remova o fundo, junte PDFs e imagens em um só PDF ou copie o texto de uma foto ou de um PDF escaneado. Tudo roda no Mac.
-- **Status do Claude Code.** O notch fechado mostra quando uma sessão está trabalhando, precisa da sua aprovação ou terminou, com sons opcionais. Clique no aviso para ir ao terminal.
+- **Status do Claude Code.** O notch fechado mostra quando uma sessão está trabalhando, precisa da sua aprovação ou terminou, com sons opcionais. Acompanha sessões no Herdr, no terminal ou editor e no app do Claude. Clique no aviso para ir até lá.
+- **Luz do Caps Lock.** A luz do teclado interno pisca duas vezes quando o Claude precisa de você e dá uma piscada curta quando terminou e você ainda não viu.
 - **Aprovação pelo notch.** O pedido de permissão mostra o comando inteiro, com botões para permitir, negar ou responder no terminal.
 - **Timer de estudo.** Contagem regressiva de foco e pausa no notch fechado.
 - **Manter acordado.** Impede o Mac de entrar em repouso sozinho por um tempo definido ou até você desligar, com ou sem a tela ligada. Fechar a tampa ainda coloca o Mac em repouso.
@@ -58,11 +59,13 @@ Mudanças feitas desde dezembro de 2026, a partir do commit [`b7611bb`](https://
 
 ### Como funciona a integração com o Claude Code
 
-Os [hooks do Claude Code](https://code.claude.com/docs/en/hooks) enviam eventos para um pequeno servidor HTTP dentro do app. Ele só aceita conexões deste Mac (`127.0.0.1`) e exige um token aleatório, criado na primeira abertura.
+O Claude Code mantém um arquivo pequeno para cada sessão aberta em `~/.claude/sessions`, com o estado e sem a conversa. O app só lê esses arquivos, então o status e a luz não precisam de configuração. O formato não é documentado: uma versão futura do Claude Code pode mudá-lo. No app do Claude, só as sessões de Código têm esse arquivo.
+
+Para responder permissões pelo notch, aí sim é preciso configurar. Os [hooks do Claude Code](https://code.claude.com/docs/en/hooks) enviam eventos para um pequeno servidor HTTP dentro do app. Ele só aceita conexões deste Mac (`127.0.0.1`) e exige um token aleatório, criado na primeira abertura.
 
 Em um pedido de permissão, o hook espera até um minuto por um clique no notch. Sem clique, ou com o app fechado, o Claude Code pergunta no terminal, como sempre. Pedidos longos demais para aparecer inteiros não podem ser permitidos pelo notch, e caracteres ocultos ficam visíveis.
 
-Para conectar, abra **Ajustes > Claude**, copie a configuração dos hooks e junte com o seu `~/.claude/settings.json`. Essa configuração contém o seu token, então não a publique.
+Para configurar, abra **Ajustes > Claude**, copie a configuração dos hooks e junte com o seu `~/.claude/settings.json`. Essa configuração contém o seu token, então não a publique.
 
 ## Limitações conhecidas
 
